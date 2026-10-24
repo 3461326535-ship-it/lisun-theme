@@ -57,6 +57,9 @@
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         margin-left: clamp(-110px, -5.4vw, -80px) !important;
+        margin-top: -24px !important;
+        padding-top: 0 !important;
+        min-height: 40px !important;
         box-sizing: border-box !important;
     }
 
