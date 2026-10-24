@@ -42,6 +42,10 @@
         box-sizing: border-box !important;
     }
 
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form {
+        margin-top: -68px !important;
+    }
+
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         max-width: none !important;
