@@ -26,6 +26,24 @@
         box-sizing: border-box !important;
     }
 
+    /* The shared sidebar rules center WPForms with auto margins. On the
+       Chinese product archive that shifts the whole enquiry card toward the
+       product grid; keep the card and its form aligned to the sidebar's left
+       edge, as on the English archive. */
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form,
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap,
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-container-full,
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-form {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        box-sizing: border-box !important;
+    }
+
     .left_right_wrap > .content_wrap > .right_wrap {
         width: 75% !important;
         flex: none !important;
