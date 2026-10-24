@@ -113,6 +113,23 @@
 
         var measure = function () {
             if (token !== state.measureToken) return;
+
+            // The shared mega-menu animates its width when switching panels.
+            // Measuring during that transition can capture a temporarily narrow
+            // product layout and leave that larger height on the content shell.
+            var widthTransitions = els.megaContent.getAnimations
+                ? els.megaContent.getAnimations().filter(function (animation) {
+                    return animation.playState === 'running' &&
+                        (animation.transitionProperty === 'width' || animation.transitionProperty === 'max-width');
+                })
+                : [];
+            if (widthTransitions.length) {
+                Promise.all(widthTransitions.map(function (animation) {
+                    return animation.finished.catch(function () {});
+                })).then(measure);
+                return;
+            }
+
             state.measureFrame = requestAnimationFrame(function () {
                 state.measureFrame = requestAnimationFrame(function () {
                     state.measureFrame = null;
