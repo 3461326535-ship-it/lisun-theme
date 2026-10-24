@@ -16,7 +16,7 @@ lisun_render_archive_page(
 		'document_title'          => 'LISUN Standards',
 		'description'             => $description,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
-	'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261023-taxonomy-layout2',
+	'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261025-standard-taxonomy-layout19',
 		'stylesheet'              => 'standards.css?20261023-taxonomy-standards1',
 		'script'                  => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'           => 'standards_info standards_archive_info',
@@ -25,6 +25,7 @@ lisun_render_archive_page(
 		'posts_per_page'          => 9,
 		'intro'                   => $archive_text,
 		'intro_zh'                => $archive_text,
+		'intro_above_layout'      => true,
 		'breadcrumb_parent_label' => 'Standards',
 		'breadcrumb_parent_url'   => home_url( '/standards/' ),
 		'image'                   => array(
