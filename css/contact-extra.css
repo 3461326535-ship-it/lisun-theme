@@ -1,0 +1,128 @@
+
+	   *, *:before, *:after {
+  box-sizing: border-box;
+} 
+	 .formwrap{	
+		padding: 14px 18px;
+		border: 1px solid #eaeaea;
+		border-radius: 4px;
+		border-top: 4px solid #08c
+	 }
+	  .formwrap .wpforms-field{
+		  padding: 4px 0px !important;
+	  }
+	 .formwrap input, textarea{	
+		font-size: var(--size-sm) !important;
+	 }
+	 .formwrap button[type="submit"]{	
+		padding: 0 !important;
+		width: 98px !important;
+		height: 34px !important;
+		border-radius: 34px !important;
+		line-height: 34px !important;
+		margin-top: 30px !important;
+		background: #08c !important;
+		border: none !important;
+		color: #fff !important;
+		cursor: pointer !important;
+		    margin-top: 0 !important;
+	 }
+	 .formwrap h3 {
+		width: 100%;
+		font-size: var(--size-sm);
+		font-weight: 800;
+     }
+	 .formwrap p {
+		width: 100%;
+		color: #666;
+		padding: 14px 0 10px;
+    }
+	.formwrap .wpforms-container{
+		margin-top:0
+	}
+	
+	.wpforms-captcha-equation{
+		position:relative !important;
+        top: -9px;
+	}
+	
+	div.wpforms-container-full .wpforms-form .wpforms-captcha-math input {
+
+      width: 90px !important
+  
+}
+.wpforms-submit-container{
+	text-align:right;
+
+}
+.wpforms-submit-container button{
+		top:-22px;
+		position:relative !important;
+
+}
+
+
+.wpforms-captcha-math{
+	    position: relative !important;
+    top: 28px;
+}
+.wpforms-captcha-math{
+	width:50%;
+	z-index:999
+}
+
+div.wpforms-container-full .wpforms-form .wpforms-submit-container {
+    padding: 10px 0 0 0;
+    clear: both;
+    position: relative;
+    width: 50%;
+    float: right;
+    z-index: 9999;
+}
+#wpforms-8874-field_12-error{
+	position:absolute
+}
+
+.formwrap .wpforms-container {
+    padding-bottom: 10px;
+}
+@media only screen and (max-width: 768px) {
+ 
+    div.wpforms-container-full .wpforms-form .wpforms-field>* {
+       max-width: 103% !important;
+    }
+
+	
+	 .wpforms-submit-container button{
+		top:-22px;
+		position:unset !important;
+
+}
+
+
+.wpforms-captcha-math{
+	    position: unset !important;
+    top: 28px;
+}
+.wpforms-captcha-math{
+	width:100%;
+	z-index:999
+}
+
+div.wpforms-container-full .wpforms-form .wpforms-submit-container {
+  
+    width: 100%;
+   
+}
+	.wpforms-submit-container{
+	text-align:left;
+
+}
+
+#wpforms-8874-field_12-error{
+	position:unset
+}
+  
+  }
+	
+	.smicode{width:124px;}

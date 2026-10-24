@@ -1,0 +1,120 @@
+.footer_info {
+  background-color: #0169ab;
+
+  .content_wrap {
+    padding: 20px 0;
+    // overflow: hidden;
+
+    .menu-footer-menu-container {
+      width: 38%;
+      float: left;
+
+      ul {
+        li {
+          float: left;
+
+          a {
+            line-height: 36px;
+            height: 36px;
+            color: #fff;
+            padding: 0 10px;
+            text-transform: capitalize;
+          }
+
+          a:after {
+            content: "|";
+            float: right;
+          }
+        }
+
+        li:last-child {
+          a:after {
+            content: "";
+          }
+        }
+      }
+    }
+
+    .sns {
+      width: 24%;
+      float: left;
+      text-align: center;
+
+      a {
+        color: #fff;
+        line-height: 36px;
+
+        img {
+          width: 20px;
+          height: auto;
+          margin: 0px 4px 9px 2px;
+        }
+      }
+
+      .wechat1:after {
+        content: "|";
+        color: #fff;
+        margin-left: 10px;
+      }
+
+      .tel {
+        color: #fff;
+        position: relative;
+        margin-right: 10px;
+        line-height: 36px;
+        text-align: center;
+
+        svg {
+          text-align: center;
+          margin-bottom: 7px;
+        }
+
+        img {
+          position: absolute;
+          width: auto;
+          height: 90px;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          margin: auto;
+          overflow: hidden;
+          opacity: 0;
+        }
+      }
+
+      .tel:hover {
+        color: #ebd9d9;
+
+        img {
+          z-index: 99;
+          opacity: 1;
+          transform: translateY(-100%);
+          -ms-transform: translateY(-100%);
+          -webkit-transform: translateY(-100%);
+          -webkit-transform-origin: 0 0 0;
+          -moz-transform-origin: 0 0 0;
+          transform-origin: 0 0 0;
+          -webkit-transition: all .5s ease 0s;
+          -moz-transition: all .5s ease 0s;
+          transition: all .5s ease 0s;
+        }
+      }
+    }
+
+    .copyright {
+      width: 38%;
+      display: block;
+      float: left;
+      color: #fff;
+      line-height: 36px;
+      height: 36px;
+      text-align: right;
+
+      a {
+        color: #fff;
+      }
+    }
+  }
+}
+
+@import "../m/footer.less";

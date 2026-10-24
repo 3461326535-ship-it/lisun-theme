@@ -1,0 +1,1932 @@
+        /* =============================================
+           PRODUCT DETAIL PAGE �?Sticky布局 v8
+           核心：左侧栏直接 sticky，min-height 保底
+           解决右侧内容短时左侧上浮 + 表单错位
+           版本: 2026-05-21
+        ============================================= */
+
+        /* ── 0. 全局重置 ── */
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Some production responses incorrectly add the WordPress wp_die
+           `error-page` id to the product body. Its default max-width:700px
+           wrapper compresses the otherwise normal product layout. */
+        body#error-page {
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+
+        /* ── 1. 导航栏固定：下滑不消�?── */
+        .site-header,
+        header,
+        .main-nav,
+        .navbar,
+        #header,
+        .header-wrap,
+        .out_wrap.nav_wrap,
+        .nav_wrap {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 9999 !important;
+        }
+
+        /* ── 2. 面包屑：随页面滚动，不固�?── */
+        .out_wrap.breadcrumb_info {
+            position: static !important;
+            background: #f5f5f5 !important;
+            border-bottom: 1px solid #eee !important;
+        }
+
+        /* ── 3. 主内容区 ── */
+        .product_info {
+            padding-top: 10px !important; 
+        }
+        .product_info > .content_wrap {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: stretch !important;
+            flex-wrap: nowrap !important;
+            width: 100% !important;
+            max-width: 1320px !important;
+            margin: 0 auto !important;
+            padding: 0 20px !important;
+            box-sizing: border-box !important;
+            overflow: visible !important;
+            position: static !important;
+        }
+
+        /* ── 4. 左侧�?�?position:sticky ── */
+        .product_info .left_col_sticky {
+            position: sticky !important;
+            top: 110px !important;
+            width: 30% !important;
+            min-width: 256px !important;
+            max-width: 336px !important;
+            flex: 0 0 30% !important;
+            align-self: flex-start !important;
+            min-height: auto !important;
+            padding: 20px 20px 10px 20px !important;
+            box-sizing: border-box !important;
+            z-index: 100 !important;
+        }
+
+        /* ── 4b. 左侧内部：普�?block，不需�?sticky ── */
+        .product_info .left_col_sticky .right_wrap {
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+            background: transparent !important;
+        }
+
+        
+
+        /* 🟡 响应式：平板竖屏 768px-1023px（左侧竖条分隔线�?*/
+        @media (max-width: 1023px) {
+            .product_info > .content_wrap {
+                padding: 0 20px !important;
+                flex-direction: row !important;
+            }
+            
+            .product_info .left_col_sticky {
+                position: static !important;
+                width: 20% !important;
+                min-width: 160px !important;
+                max-width: 220px !important;
+                flex: 0 0 20% !important;
+                padding: 16px 20px 40px 20px !important;
+                margin-right: 0 !important;
+                border-right: none !important;
+                align-self: flex-start !important;
+                min-height: auto !important;
+            }
+            
+            .product_info .right_col_scroll {
+                flex: 1 1 82% !important;
+                padding: 0 15px 40px 15px !important;
+                min-width: auto !important;
+            }
+        }
+
+        /* 🟢 响应式：手机 < 768px，完全堆�?*/
+        /* 🔵 超小手机�? 414px，极限缩减左�?*/
+        /* ── 4b. 左侧内部：普�?block，不需�?sticky ── */
+        .product_info .left_col_sticky .right_wrap {
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+            background: transparent !important;
+        }
+        /* Desktop only: offset for sidebar alignment */
+        @media (min-width: 768px) {
+            .product_info .left_col_sticky .right_wrap {
+                transform: none !important;
+            }
+        }
+        /* Mobile: explicitly kill any transform */
+        /* ── 5. 右侧�?�?70%（桌面端�?── */
+        @media (min-width: 768px) {
+            .product_info .right_col_scroll {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                width: auto !important;
+                /* 生产站 >1440px 的实际规则 */
+                padding: 0 20px 20px !important;
+                box-sizing: border-box !important;
+                overflow: visible !important;
+                position: static !important;
+            }
+        }
+
+        /* 📐 桌面端响应式：≤1440px */
+        @media (max-width: 1440px) {
+            .product_info > .content_wrap {
+                padding: 0 20px !important;
+            }
+            .product_info .left_col_sticky {
+                width: 24% !important;
+                min-width: 220px !important;
+                max-width: 280px !important;
+                flex: 0 0 24% !important;
+                padding: 20px 20px 40px 20px !important;
+            }
+            .product_info .left_col_sticky .right_wrap {
+                width: 125% !important;
+                transform: none !important;
+                overflow: hidden !important; /* Fix: 防止溢出边缘落在小数像素产生幽灵�?*/
+            }
+            .product_info .right_col_scroll {
+                padding: 0 20px 40px 80px !important;
+            }
+        }
+
+        /* 响应式：768px-1023px */
+        @media (max-width: 1023px) {
+            .product_info .right_col_scroll {
+                flex: 1 1 75% !important;
+                padding: 0 15px 40px 15px !important;
+                min-width: 0 !important;
+            }
+        }
+
+        /* Wide desktop: match production's 20px gap between the two columns. */
+        @media (min-width: 1441px) {
+            .product_info .right_col_scroll {
+                padding-left: 20px !important;
+            }
+        }
+
+        /* 响应式：< 768px */
+        /* ── 6. 右侧 title_info：普通流式，不固�?── */
+        .right_col_scroll .title_info {
+            padding-top: 16px !important;
+            padding-bottom: 12px !important;
+        }
+        .right_col_scroll .title_info h1 {
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+            margin: 0 0 10px 0 !important;
+            color: #333 !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+        .right_col_scroll .title_info .desc {
+            font-size: var(--size-sm) !important;
+            color: #666 !important;
+            margin: 0 0 0 0 !important;
+        }
+
+        /* ── 6b. Tab 栏单独固�?── */
+        .right_col_scroll .right_header_sticky {
+            position: sticky !important;
+            top: 120px !important;
+            z-index: 100 !important;
+            background: #fff !important;
+            padding: 10px 0 8px 0 !important;
+            margin: 0 0 10px 0 !important;
+            
+            width: 100% !important;
+            box-sizing: border-box !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(0,136,204,0.4) transparent !important;
+        }
+        .right_col_scroll .right_header_sticky::-webkit-scrollbar {
+            height: 4px !important;
+            display: block !important;
+        }
+        .right_col_scroll .right_header_sticky::-webkit-scrollbar-thumb {
+            background: rgba(0,136,204,0.4) !important;
+            border-radius: 2px !important;
+        }
+        .right_header_sticky::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,136,204,0.6) !important;
+        }
+        .right_col_scroll .right_header_sticky::before {
+            content: "" !important;
+            position: absolute !important;
+            top: -15px !important;
+            left: 0 !important;
+            right: 0 !important;
+            height: 20px !important;
+            background: #fff !important;
+        }
+
+        .tab_content {
+            padding-top: 0 !important; 
+            display: block !important;
+        }
+        /* CLS Fix: �?tab_content_wrap 保底高度，防止内容加载时塌陷 */
+        .tab_content_wrap {
+            min-height: 300px !important;
+            padding-bottom: 60px !important;
+        }
+
+        /* ── 方案20 · 图标微剧情动�?Tab ── */
+        .right_header_sticky .tab_nav {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 4px !important;
+            display: inline-flex !important;
+            flex-wrap: nowrap !important;
+            gap: 3px !important;
+            border-bottom: none !important;
+            background: #f1f5f9 !important;
+            border-radius: 10px !important;
+            width: auto !important;
+            box-sizing: border-box !important;
+            overflow-x: visible !important;
+            overflow-y: visible !important;
+            -webkit-overflow-scrolling: touch !important;
+            scrollbar-width: thin !important;
+        }
+        .right_header_sticky .tab_nav li {
+            display: flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+            padding: 8px 14px !important;
+            font-size: var(--font-size-detail-control) !important;
+            cursor: pointer !important;
+            color: #64748b !important;
+            background: transparent !important;
+            border-radius: 7px !important;
+            transition: all 0.2s ease !important;
+            white-space: nowrap !important;
+            font-weight: 500 !important;
+            border: none !important;
+            user-select: none !important;
+            flex-shrink: 0 !important;
+        }
+        .right_header_sticky .tab_nav li:hover {
+            background: rgba(255,255,255,0.7) !important;
+            color: #334155 !important;
+        }
+        .right_header_sticky .tab_nav li.active {
+            background: #ffffff !important;
+            color: #0088cc !important;
+            font-weight: 600 !important;
+            box-shadow: 0 1px 6px rgba(0,136,204,0.12) !important;
+        }
+        /* Tab 图标 SVG */
+        .right_header_sticky .tab_nav li .tab-icon {
+            width: 14px !important;
+            height: 14px !important;
+            flex-shrink: 0 !important;
+            fill: none !important;
+            stroke: currentColor !important;
+            stroke-width: 2 !important;
+            stroke-linecap: round !important;
+            stroke-linejoin: round !important;
+            transform-origin: center !important;
+            display: block !important;
+            will-change: transform !important;
+        }
+        /* 动画定义 */
+        .tab-icon.anim-bounce { animation: tabIconBounce 0.6s cubic-bezier(0.25,1,0.5,1) both; }
+        .tab-icon.anim-zoom   { animation: tabIconZoom   0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+        .tab-icon.anim-swing  { animation: tabIconSwing  0.6s ease-in-out both; }
+        .tab-icon.anim-spin   { animation: tabIconSpin   0.7s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+        @keyframes tabIconBounce {
+            0%,100% { transform: translateY(0) scale(1); }
+            30%     { transform: translateY(-5px) scale(0.9,1.1); }
+            60%     { transform: translateY(2px)  scale(1.1,0.9); }
+        }
+        @keyframes tabIconZoom {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.45); }
+            70%  { transform: scale(0.88); }
+            100% { transform: scale(1); }
+        }
+        @keyframes tabIconSwing {
+            0%,100% { transform: rotate(0); }
+            20%     { transform: rotate(16deg); }
+            40%     { transform: rotate(-13deg); }
+            60%     { transform: rotate(8deg); }
+            80%     { transform: rotate(-4deg); }
+        }
+        @keyframes tabIconSpin {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* 平板 */
+        @media (max-width: 1023px) and (min-width: 768px) {
+            .right_header_sticky .tab_nav {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                gap: 3px !important;
+            }
+            .right_header_sticky .tab_nav li {
+                padding: 8px 12px !important;
+                font-size: var(--font-size-detail-control) !important;
+                flex-shrink: 0 !important;
+            }
+        }
+        /* 移动�?*/
+        /* ── 7. 右侧正文�?── */
+        .right_col_scroll .tab_content_wrap {
+            padding-top: 0 !important;
+            padding-bottom: 60px !important;
+        }
+        .right_col_scroll .tab_content {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            /* Fix #1: 防止内容裸露闪烁，JS ready 后淡�?*/
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .right_col_scroll .tab_content.content-ready {
+            opacity: 1;
+        }
+        .right_col_scroll .tab_content > li {
+            display: none !important;
+        }
+        .right_col_scroll .tab_content > li.active {
+            display: block !important;
+            padding: 16px 20px 20px 20px !important;
+            border: 1px solid #e5e5e5 !important;
+            border-radius: 8px !important;
+            background: #ffffff !important;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
+            box-sizing: border-box !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_cards {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 18px 24px !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 8px !important;
+            background: #fff !important;
+            box-sizing: border-box !important;
+            color: #333 !important;
+            overflow: hidden !important;
+            cursor: pointer !important;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+            pointer-events: auto !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card:hover {
+            border-color: #0088cc !important;
+            box-shadow: 0 4px 14px rgba(0,136,204,0.10) !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card_with_image {
+            display: flex !important;
+            align-items: center !important;
+            gap: 22px !important;
+            min-height: 118px !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card_thumb {
+            width: 132px !important;
+            height: 92px !important;
+            flex: 0 0 132px !important;
+            overflow: hidden !important;
+            border-radius: 8px !important;
+            background: #f5f7fa !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card_thumb a,
+        .right_col_scroll .tab_content > li.active .related_card_thumb img,
+        .right_col_scroll .tab_content > li.active .related_card_no_image {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card_thumb img {
+            object-fit: cover !important;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            max-width: none !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card_no_image {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #9ca3af !important;
+            font-size: var(--size-xs) !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card_body {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card h3 {
+            margin: 0 0 8px 0 !important;
+            padding: 0 !important;
+            font-size: var(--size-md) !important;
+            line-height: 1.45 !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card h3 a,
+        .right_col_scroll .tab_content > li.active .related_card .std-title-link,
+        .right_col_scroll .tab_content > li.active .related_card .app-title-link,
+        .right_col_scroll .tab_content > li.active .related_card .portfolio-title-link,
+        .right_col_scroll .tab_content > li.active .related_card .tech-title-link {
+            color: #111827 !important;
+            text-decoration: none !important;
+            font-weight: 700 !important;
+            pointer-events: auto !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card h3 a:hover,
+        .right_col_scroll .tab_content > li.active .related_card .std-title-link:hover,
+        .right_col_scroll .tab_content > li.active .related_card .app-title-link:hover,
+        .right_col_scroll .tab_content > li.active .related_card .portfolio-title-link:hover,
+        .right_col_scroll .tab_content > li.active .related_card .tech-title-link:hover {
+            color: #0088cc !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card:hover h3 a,
+        .right_col_scroll .tab_content > li.active .related_card:hover .std-title-link,
+        .right_col_scroll .tab_content > li.active .related_card:hover .app-title-link,
+        .right_col_scroll .tab_content > li.active .related_card:hover .portfolio-title-link,
+        .right_col_scroll .tab_content > li.active .related_card:hover .tech-title-link {
+            color: #0088cc !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card time {
+            display: block !important;
+            margin: 0 0 4px 0 !important;
+            color: #8a8f98 !important;
+            font-size: var(--size-sm) !important;
+            line-height: 1.45 !important;
+        }
+
+        .right_col_scroll .tab_content > li.active .related_card p {
+            margin: 0 !important;
+            color: #333 !important;
+            font-size: var(--size-sm) !important;
+            line-height: 1.55 !important;
+        }
+
+        @media (max-width: 767px) {
+            .right_col_scroll .tab_content > li.active {
+                padding: 12px !important;
+            }
+
+            .right_col_scroll .tab_content > li.active .related_card {
+                padding: 14px !important;
+            }
+
+            .right_col_scroll .tab_content > li.active .related_card_with_image {
+                align-items: flex-start !important;
+                gap: 12px !important;
+                min-height: 0 !important;
+            }
+
+            .right_col_scroll .tab_content > li.active .related_card_thumb {
+                width: 92px !important;
+                height: 72px !important;
+                flex-basis: 92px !important;
+            }
+
+            .right_col_scroll .tab_content > li.active .related_card h3 {
+                font-size: var(--size-sm) !important;
+            }
+        }
+
+        /* Related Products */
+        .product_info .right_col_scroll .relate_info {
+            width: 100% !important;
+            float: none !important;
+            clear: both !important;
+            position: relative !important;
+            z-index: 1 !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin-top: 20px !important;
+            padding-top: 28px !important;
+            padding-bottom: 40px !important;
+            border-top: none !important;
+            overflow: visible !important;
+        }
+        .product_info .right_col_scroll .relate_info h2 {
+            width: 100% !important;
+            float: left !important;
+            clear: both !important;
+            position: static !important;
+            display: block !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            line-height: 1.4 !important;
+            margin: 0 0 0 0 !important;
+            padding: 0 0 26px 0 !important;
+            font-size: var(--size-md) !important;
+            font-weight: 600 !important;
+            color: #333 !important;
+            overflow: visible !important;
+            pointer-events: none !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap {
+            width: 100% !important;
+            float: left !important;
+            clear: both !important;
+            position: relative !important;
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            padding-bottom: 20px !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_item {
+            padding: 0 1% !important;
+            display: none !important;
+            width: 25% !important;
+            float: left !important;
+            z-index: 5 !important;
+            position: static !important;
+            height: auto !important;
+            min-height: 0 !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_item.active {
+            display: inline-block !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_item > a {
+            width: 100% !important;
+            float: left !important;
+            border: 2px solid #08c !important;
+            box-sizing: border-box !important;
+            display: block !important;
+            line-height: 0 !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_item > a img {
+            width: 100% !important;
+            height: auto !important;
+            display: block !important;
+            position: static !important;
+            transform: none !important;
+            top: auto !important;
+            left: auto !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_item h3 {
+            width: 100% !important;
+            float: left !important;
+            text-align: center !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            height: auto !important;
+            min-height: 0 !important;
+            font-weight: normal !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_item h3 a {
+            border: none !important;
+            padding-top: 14px !important;
+            font-size: var(--size-sm) !important;
+            display: block !important;
+            line-height: 1.4 !important;
+            color: #333 !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav {
+            z-index: 3 !important;
+            width: 100% !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: auto !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            pointer-events: none !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav a {
+            width: 1% !important;
+            height: 100% !important;
+            min-height: 184px !important;
+            font-size: var(--font-size-carousel-control) !important;
+            text-align: center !important;
+            color: #08c !important;
+            pointer-events: auto !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav .prev {
+            float: left !important;
+            margin-left: -1% !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav .next {
+            float: right !important;
+            margin-right: -1% !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav .prev:before {
+            content: "\f104" !important;
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            height: 20px !important;
+            margin: auto !important;
+        }
+        .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav .next:before {
+            content: "\f105" !important;
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            right: 0 !important;
+            height: 20px !important;
+            margin: auto !important;
+        }
+        @media screen and (max-width: 766px) {
+            .product_info .right_col_scroll .relate_info .switch_wrap .switch_item {
+                width: 50% !important;
+            }
+            .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav .prev {
+                margin-left: -2% !important;
+            }
+            .product_info .right_col_scroll .relate_info .switch_wrap .switch_nav .next {
+                margin-right: -2% !important;
+            }
+        }
+
+        /* ── 7b. 新增：右�?Video 标签下的封面播放按钮完美正中心居�?── */
+        .right_col_scroll .rich_text .vedio {
+            position: relative !important;
+            display: block !important;
+            width: 100% !important;
+            max-width: 800px !important;
+            margin: 15px 0 !important;
+            cursor: pointer !important;
+            overflow: hidden !important;
+        }
+        .right_col_scroll .rich_text .vedio img {
+            width: 100% !important;
+            height: auto !important;
+            display: block !important;
+        }
+        .right_col_scroll .rich_text .vedio .vedio_play {
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            z-index: 10 !important;
+            margin: 0 !important;
+            transition: transform 0.2s ease, opacity 0.2s ease !important;
+        }
+        .right_col_scroll .rich_text .vedio:hover .vedio_play {
+            transform: translate(-50%, -50%) scale(1.1) !important;
+        }
+
+        /* ── 8. 左侧图片区域适配 ── */
+        @media (min-width: 768px) {
+            .left_col_sticky .img_info {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin-bottom: 12px !important;
+            }
+            .left_col_sticky .img_info .swiper-wrapper {
+                width: 100% !important;
+            }
+        }
+        .left_col_sticky .img_info .switch_item,
+        .left_col_sticky .img_info .switch_item.heightauto {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            position: relative !important;
+        }
+        .left_col_sticky .img_info .switch_item img {
+            width: 100% !important;
+            height: auto !important;
+            transform: none !important;
+            top: auto !important;
+            left: auto !important;
+            position: static !important;
+            display: block !important;
+        }
+        .left_col_sticky .img_nav {
+            width: 100% !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 6px !important;
+            margin-top: 10px !important;
+        }
+        .left_col_sticky .img_nav a {
+            width: 60px !important;
+            height: 60px !important;
+            overflow: hidden !important;
+            flex-shrink: 0 !important;
+            position: relative !important;
+            border: 2px solid transparent !important;
+            border-radius: 4px !important;
+            transition: border-color 0.2s !important;
+            cursor: pointer !important;
+        }
+        .left_col_sticky .img_nav a:hover,
+        .left_col_sticky .img_nav a.active {
+            border-color: #0088cc !important;
+        }
+        .left_col_sticky .img_nav a img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            transform: none !important;
+            top: auto !important;
+            left: auto !important;
+            position: static !important;
+        }
+
+        /* ── 9. 左侧表单区域 ── */
+        .left_col_sticky .message_form {
+            margin-top: 8px !important;
+            display: block !important;
+            clear: both !important;
+            position: relative !important;
+            padding: 0 4px !important;
+        }
+
+        /* ── 【核心修改点】：通过原有标题标签注入步进式流光环绕效�?── */
+        .message_form h2, 
+        .message_form h3,
+        .message_form .wpforms-title,
+        .message_form .form-title-neon-target {
+            position: relative !important;
+            display: block !important;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 8px 0 !important;
+            margin: 0 0 10px 0 !important;
+            overflow: visible !important;
+            color: #0088cc !important;
+            font-size: var(--font-size-form-title) !important;
+            font-weight: 600 !important;
+            text-align: center !important;
+        }
+
+        /* 原生 SVG 流光画布承载�?*/
+        .form-neon-box {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            pointer-events: none !important;
+            z-index: 1 !important;
+            width: 100% !important;
+            height: 100% !important;
+            overflow: visible !important;
+        }
+        .form-neon-rect {
+            fill: none !important;
+            stroke: #0088cc !important;
+            stroke-width: 2.5 !important;
+            rx: 8px !important;
+            ry: 8px !important;
+            filter: drop-shadow(0 0 5px rgba(0, 136, 204, 0.65)) !important;
+            stroke-dasharray: 70 240 !important;
+            animation: formNeonFlow 2.4s linear infinite !important;
+        }
+        @keyframes formNeonFlow {
+            0% { stroke-dashoffset: 310; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        /* ── 10. 左侧 SNS 分享区域 ── */
+        .left_col_sticky .sns_share_wrap {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            clear: both !important;
+            margin-top: 6px !important;
+            padding-top: 6px !important;
+            padding-left: 2px !important;
+            border-top: none !important;
+            position: relative !important;
+            min-height: 36px !important; 
+        }
+        .left_col_sticky .sns_share_wrap .sharethis-inline-share-buttons {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            flex-wrap: nowrap !important;
+            gap: 4px !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            min-width: 0 !important;
+            overflow: visible !important;
+        }
+        .left_col_sticky .sns_share_wrap .sharethis-inline-share-buttons[style*="display: none"] {
+            display: flex !important;
+        }
+        .left_col_sticky .sns_share_wrap .sharethis-inline-share-buttons > * {
+            flex-shrink: 0 !important;
+            display: inline-block !important;
+        }
+        .left_col_sticky .sns_share_wrap [id^="st-"] .st-btn,
+        .left_col_sticky .sns_share_wrap .st-btn {
+            margin-left: 3px !important;
+            margin-right: 3px !important;
+        }
+
+        /* ── 11. 清理旧浮动结�?── */
+        .product_info .clearfix {
+            display: none !important;
+        }
+        .product_info .left_wrap.sidebar {
+            display: none !important;
+        }
+
+        /* ── 12. 页脚区域 ── */
+        footer,
+        .site-footer,
+        .footer-wrap,
+        #footer {
+            position: relative !important;
+            z-index: 200 !important;
+            background: #fff !important;
+        }
+
+        /* ── 13. 响应式：平板�?768px�?023px ── */
+        @media (max-width: 1023px) and (min-width: 768px) {
+            /* 左侧栏容器宽�?*/
+            .product_info .left_col_sticky {
+                width: 20% !important;
+                flex: 0 0 40% !important;
+                min-width: 160px !important;
+                max-width: 240px !important;
+                padding: 16px 20px 32px 20px !important;
+                overflow: visible !important;
+            }
+            /* 关键：right_wrap 向外扩展�?125%，统一百分比控�?*/
+            .product_info .left_col_sticky .right_wrap {
+                width: 125% !important;
+                transform: none !important;
+                overflow: hidden !important; /* Fix: 防止溢出边缘落在小数像素产生幽灵�?*/
+            }
+            /* 右侧主内容区：左侧留 80px 缩进给展开的表单留空间 */
+            .product_info .right_col_scroll {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                padding: 0 20px 40px 80px !important;
+            }
+            .right_header_sticky .tab_nav li {
+                padding: 8px 12px !important;
+                font-size: var(--font-size-content) !important;
+            }
+            /* 平板端：验证码行 �?强制单行，不换行（与全局规则保持一致） */
+            #wpforms-9600 .wpforms-field-captcha {
+                display: flex !important;
+                flex-wrap: nowrap !important;   /* Fix: 平板端绝不换行，保持单行 */
+                align-items: center !important;
+                gap: 3px !important;
+                overflow: visible !important;   /* Fix: 不裁剪输入框 */
+            }
+            #wpforms-9600 .wpforms-captcha-math {
+                flex-shrink: 1 !important;
+                min-width: 0 !important;
+                white-space: nowrap !important;
+                font-size: var(--size-xs) !important;
+            }
+            #wpforms-9600 .wpforms-field-captcha input[type="text"],
+            #wpforms-9600 .wpforms-field-captcha input[type="number"] {
+                flex: 0 0 54px !important;
+                width: 54px !important;
+                max-width: 54px !important;
+                min-width: 0 !important;
+            }
+            #wpforms-9600 .wpforms-submit-container {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                margin: 0 !important;           /* Fix: 去掉 margin-top:8px，防止submit被顶到下一�?*/
+            }
+            #wpforms-9600 .wpforms-submit-container button {
+                width: 68px !important;
+                max-width: 68px !important;
+                font-size: var(--size-xs) !important;
+            }
+        }
+
+        /* ── 14. 响应式：移动�?── */
+        /* =============================================
+           表格增强样式 �?支持横向滑动、下载、全屏、复�?           版本: 2026-05-19
+        ============================================= */
+
+        .table-wrapper {
+            position: relative;
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .table-toolbar button {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 12px;
+            font-size: var(--font-size-detail-control);
+            color: #555;
+            background: #fff;
+            border: 1px solid #d0d0d0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+
+        .table-toolbar button:hover {
+            background: #f0f0f0;
+            border-color: #bbb;
+            color: #333;
+        }
+
+        .table-toolbar button:active {
+            background: #e8e8e8;
+        }
+
+        .table-toolbar button svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .table-scroll-container {
+            overflow-x: hidden;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #c0c0c0 #f0f0f0;
+        }
+
+        .table-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .table-scroll-container::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .table-scroll-container::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border-radius: 4px;
+        }
+
+        .table-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #a0a0a0;
+        }
+
+        .table-scroll-container table {
+            width: 100%;
+            min-width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            /* Preserve the production product-table typography through the dedicated content-size token. */
+            font-size: var(--font-size-content) !important;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .table-scroll-container table thead {
+            background: #f5f7fa;
+        }
+
+        .table-scroll-container table th,
+        .table-scroll-container table td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e8e8e8;
+            white-space: normal;
+            word-break: break-all;
+            vertical-align: middle;
+        }
+
+        /* Keep cell and paragraph text aligned with the production 13px table size. */
+        #tab-content .rich_text .table-scroll-container table tr th,
+        #tab-content .rich_text .table-scroll-container table tr td,
+        #tab-content .rich_text .table-scroll-container table tr td p {
+            font-size: var(--font-size-content) !important;
+        }
+
+        /* Product tabs use .tab-content-wrap instead of #tab-content. */
+        .rich_text .table-scroll-container table tr th,
+        .rich_text .table-scroll-container table tr td,
+        .rich_text .table-scroll-container table tr td p {
+            font-size: var(--font-size-content) !important;
+        }
+
+        .table-scroll-container table th {
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #0088cc;
+            position: sticky;
+            top: 0;
+            background: #f5f7fa;
+            z-index: 10;
+        }
+
+        .table-scroll-container table tbody tr:hover {
+            background: #f8fbfd;
+        }
+
+        .table-scroll-container table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-wrapper:fullscreen,
+        .table-wrapper:-webkit-full-screen,
+        .table-wrapper:-moz-full-screen,
+        .table-wrapper:-ms-fullscreen {
+            width: 100vw !important;
+            height: 100vh !important;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            padding: 0;
+        }
+
+        .table-wrapper:fullscreen .table-scroll-container,
+        .table-wrapper:-webkit-full-screen .table-scroll-container,
+        .table-wrapper:-moz-full-screen .table-scroll-container,
+        .table-wrapper:-ms-fullscreen .table-scroll-container {
+            flex: 1;
+            overflow: auto;
+            max-height: calc(100vh - 50px);
+        }
+
+        .table-wrapper:fullscreen .table-scroll-container table,
+        .table-wrapper:-webkit-full-screen .table-scroll-container table,
+        .table-wrapper:-moz-full-screen .table-scroll-container table,
+        .table-wrapper:-ms-fullscreen .table-scroll-container table {
+            min-width: auto;
+            width: 100%;
+        }
+
+        .table-wrapper:fullscreen .table-toolbar,
+        .table-wrapper:-webkit-full-screen .table-toolbar,
+        .table-wrapper:-moz-full-screen .table-toolbar,
+        .table-wrapper:-ms-fullscreen .table-toolbar {
+            border-radius: 0;
+            padding: 12px 20px;
+            flex-shrink: 0;
+        }
+
+        .table-wrapper:fullscreen .table-toolbar button[data-action="fullscreen"],
+        .table-wrapper:-webkit-full-screen .table-toolbar button[data-action="fullscreen"],
+        .table-wrapper:-moz-full-screen .table-toolbar button[data-action="fullscreen"],
+        .table-wrapper:-ms-fullscreen .table-toolbar button[data-action="fullscreen"] {
+            background: #0088cc;
+            color: #fff;
+            border-color: #0088cc;
+        }
+
+        .copy-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 18px;
+            background: #28a745;
+            color: #fff;
+            border-radius: 4px;
+            font-size: var(--size-sm);
+            z-index: 100000;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 左右两栏整体偏移 ===== */
+        body {
+            overflow-x: hidden !important;
+        }
+
+        @media (min-width: 768px) {
+            .product_info .left_col_sticky {
+                margin-left: 0 !important;
+            }
+            .product_info .right_col_scroll {
+                margin-right: 0 !important;
+            }
+            .product_info .left_col_sticky .right_wrap {
+                transform: none !important;
+            }
+        }
+
+        /* ===== 产品图防溢出 ===== */
+        .left_col_sticky .img_info {
+            max-width: 100% !important;
+            overflow: hidden !important;
+        }
+        .left_col_sticky .img_info img {
+            max-width: 100% !important;
+            height: auto !important;
+        }
+
+        @media (max-width: 1023px) and (min-width: 768px) {
+            .product_info .left_col_sticky {
+                margin-left: 0 !important;
+                padding-left: 0 !important;
+            }
+            /* 不覆�?rule 13 里设定的 padding，只�?margin */
+            .product_info .right_col_scroll {
+                margin-right: 0 !important;
+            }
+            .left_col_sticky .img_info .switch_item,
+            .left_col_sticky .img_info .switch_item.heightauto {
+                max-width: 100% !important;
+            }
+            .left_col_sticky .img_info .switch_item img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+        }
+
+        /* =============================================
+           wpforms 询盘表单优化样式
+        ============================================= */
+        #wpforms-9600,
+        #wpforms-9600 form,
+        #wpforms-9600 .wpforms-form {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        .leave_form {
+            width: 100% !important;
+            float: left !important;
+            padding: 14px 18px 0 18px !important;
+            border: 1px solid #eaeaea !important;
+            border-radius: 4px !important;
+            border-top: 4px solid #08c !important;
+            margin-bottom: 6px !important;
+            box-sizing: border-box !important;
+        }
+        #wpforms-9600 .wpforms-field-container {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        /* h2 过高遮罩修复 */
+        .product_info .right_col_scroll .relate_info > h2 {
+            pointer-events: none !important;
+        }
+        .product_info .right_col_scroll .relate_info > h2 * {
+            pointer-events: auto !important;
+        }
+
+        /* First Name / Family Name 同一行并�?*/
+        #wpforms-9600 .wpforms-field-layout-columns,
+        #wpforms-9600 .wpforms-field-layout-columns.wpforms-field-layout-preset-50-50 {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 10px !important;
+            align-items: flex-start !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            overflow: hidden !important;
+        }
+
+        #wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column,
+        #wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column.wpforms-layout-column-50 {
+            flex: 1 1 0 !important;
+            width: 0 !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        #wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column .wpforms-field,
+        #wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column .wpforms-field-container {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        /* 姓名两行并排布局（与侧栏表单 detail-shared.css 保持一致） */
+        #wpforms-9600 .wpforms-field-name .wpforms-field-row {
+            display: flex !important;
+            gap: 10px !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            justify-content: flex-start !important;
+        }
+
+        /* Production parity: these values are scoped to the product-detail form. */
+        :root {
+            --product-detail-form-title-size: 15px;
+            --product-detail-form-input-size: 12px;
+            --product-detail-form-field-gap: 6px;
+            --product-detail-form-input-height: 37px;
+            --product-detail-form-textarea-height: 105px;
+        }
+
+        .product_info .left_col_sticky .message_form {
+            margin-top: 4px !important;
+        }
+        .product_info .left_col_sticky .message_form .leave_form h3,
+        .product_info .left_col_sticky .message_form .form-title-neon-target {
+            padding: 4px 0 !important;
+            margin: 0 0 6px !important;
+            font-size: var(--product-detail-form-title-size) !important;
+        }
+        .product_info .right_col_scroll .right_header_sticky {
+            width: 102% !important;
+        }
+        .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+            font-weight: 700 !important;
+            font-size: 13px !important;
+        }
+        .product_info .right_col_scroll .right_header_sticky .tab_nav li.active {
+            font-weight: 600 !important;
+        }
+        .product_info .right_col_scroll .right_header_sticky .tab_nav .tab-icon {
+            width: 15px !important;
+            height: 15px !important;
+        }
+
+        .product_info .left_col_sticky .message_form .wpforms-form,
+        .product_info .left_col_sticky .message_form .wpforms-field-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+            box-sizing: border-box !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field {
+            display: flex !important;
+            margin: 0 0 2px !important;
+            padding: 2px 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-hidden {
+            display: none !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-layout-columns {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: var(--product-detail-form-field-gap) !important;
+            align-items: flex-start !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-layout-columns > .wpforms-layout-column {
+            flex: 1 1 0 !important;
+            width: 0 !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form input[type="text"],
+        .product_info .left_col_sticky .message_form .wpforms-form input[type="email"],
+        .product_info .left_col_sticky .message_form .wpforms-form input[type="tel"],
+        .product_info .left_col_sticky .message_form .wpforms-form textarea,
+        .product_info .left_col_sticky .message_form .wpforms-form select {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 3px 8px !important;
+            font-size: var(--product-detail-form-input-size) !important;
+            box-sizing: border-box !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form input[type="text"],
+        .product_info .left_col_sticky .message_form .wpforms-form input[type="email"],
+        .product_info .left_col_sticky .message_form .wpforms-form input[type="tel"] {
+            height: var(--product-detail-form-input-height) !important;
+            min-height: 26px !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form textarea {
+            height: var(--product-detail-form-textarea-height) !important;
+            min-height: 32px !important;
+            margin-bottom: 0 !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-textarea {
+            margin-bottom: 10px !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: var(--product-detail-form-field-gap) !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 31.765625px !important;
+            box-sizing: border-box !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-field-captcha {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            width: auto !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 2px 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+            height: 31.765625px !important;
+            min-height: 31.765625px !important;
+            box-sizing: border-box !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-field-captcha > .wpforms-field-label,
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-field-description {
+            display: none !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-math {
+            display: flex !important;
+            align-items: center !important;
+            gap: 2px !important;
+            position: static !important;
+            width: auto !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            top: 28px !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-equation,
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-math > span {
+            margin: 0 !important;
+            padding: 0 1px !important;
+            font-size: var(--product-detail-form-input-size) !important;
+            font-weight: 500 !important;
+            line-height: 26px !important;
+            position: relative !important;
+            top: -4px !important;
+            vertical-align: middle !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-math input {
+            width: 70px !important;
+            height: 26px !important;
+            min-height: 26px !important;
+            padding: 0 6px !important;
+            margin-left: 13px !important;
+            font-size: var(--product-detail-form-input-size) !important;
+            line-height: 26px !important;
+            vertical-align: middle !important;
+            box-sizing: border-box !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-submit-container {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            height: 24px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row button.wpforms-submit {
+            width: 77px !important;
+            max-width: 77px !important;
+            display: flex !important;
+            height: 34px !important;
+            min-height: 24px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            font-size: var(--product-detail-form-input-size) !important;
+            line-height: 34px !important;
+            align-items: center !important;
+            box-sizing: border-box !important;
+        }
+        #wpforms-9600 .wpforms-field-name .wpforms-field-row:before,
+        #wpforms-9600 .wpforms-field-name .wpforms-field-row:after {
+            display: none !important;
+            content: none !important;
+        }
+        #wpforms-9600 .wpforms-field-name .wpforms-field-row .wpforms-field-row-block {
+            flex: 0 0 calc((100% - 10px) / 2) !important;
+            width: calc((100% - 10px) / 2) !important;
+            max-width: calc((100% - 10px) / 2) !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            float: none !important;
+        }
+
+        /* wpforms 表单紧凑优化 */
+        #wpforms-9600 .wpforms-field {
+            margin-bottom: 3px !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        #wpforms-9600 .wpforms-field-label {
+            margin-bottom: 2px !important;
+            font-size: var(--font-size-content) !important;
+        }
+        #wpforms-9600 input[type="text"],
+        #wpforms-9600 input[type="email"],
+        #wpforms-9600 textarea,
+        #wpforms-9600 select {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 5px 10px !important;
+            font-size: var(--font-size-content) !important;
+            min-height: 30px !important;
+        }
+        #wpforms-9600 input[type="text"],
+        #wpforms-9600 input[type="email"] {
+            height: 37px !important;
+            min-height: 37px !important;
+        }
+        #wpforms-9600 input[type="tel"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 5px 10px 5px 44px !important;
+            font-size: var(--font-size-content) !important;
+            height: 37px !important;
+            min-height: 37px !important;
+        }
+        #wpforms-9600 input.wpforms-field-large[type="text"],
+        #wpforms-9600 input.wpforms-field-large[type="email"],
+        #wpforms-9600 input.wpforms-field-large[type="tel"] {
+            height: 38px !important;
+            min-height: 30px !important;
+        }
+        #wpforms-9600 .wpforms-field-large,
+        #wpforms-9600 .wpforms-field-medium,
+        #wpforms-9600 .wpforms-field-small {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        #wpforms-9600 textarea {
+            min-height: 40px !important;
+            height: 105px !important;
+            resize: vertical !important;
+            margin-bottom: 0 !important;
+        }
+        #wpforms-9600 .wpforms-field-textarea {
+            margin-bottom: 18px !important;
+        }
+
+        /* =============================================
+           验证�?+ 提交按钮 单行固定布局
+           版本: 2026-06-09
+           策略：始终单行，窄屏缩短输入框宽度，缩小gap
+        ============================================= */
+
+        /* 验证码字段：单行 flex，绝不换�?*/
+        #wpforms-9600 .wpforms-field-captcha {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;      /* 鈫?姘镐笉鎹㈣ */
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            padding: 0 !important;
+            margin-bottom: 18px !important;
+            gap: 4px !important;               /* 默认 gap */
+            float: none !important;
+            height: auto !important;
+            min-height: 30px !important;
+            position: relative !important;
+            z-index: 1 !important;
+            overflow: visible !important;  /* Fix: 改为 visible，防止输入框被父容器裁剪 */
+        }
+
+        /* 闅愯棌楠岃瘉鐮佸瓧娈垫爣棰?*/
+        #wpforms-9600 .wpforms-field-captcha > .wpforms-field-label,
+        #wpforms-9600 .wpforms-field-captcha .wpforms-field-description {
+            display: none !important;
+        }
+
+        /* 算式容器：允许收缩，不溢�?*/
+        #wpforms-9600 .wpforms-captcha-math {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            flex: 1 1 auto !important;          /* 占满剩余空间，配合按钮固定宽 */
+            min-width: 0 !important;
+            overflow: hidden !important;
+            gap: 3px !important;
+            position: static !important;
+            top: 0 !important;
+            transform: none !important;
+        }
+
+        /* 算式文字 */
+        #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-question,
+        #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-equation span,
+        #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-math > span,
+        #wpforms-9600 .wpforms-field-captcha > span,
+        #wpforms-9600 .wpforms-field-captcha label.wpforms-captcha-equation {
+            flex: 0 0 auto !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 2px !important;
+            font-size: var(--font-size-content) !important;
+            font-weight: 500 !important;
+            line-height: 30px !important;
+            white-space: nowrap !important;
+            float: none !important;
+            display: inline !important;
+            vertical-align: middle !important;
+            transform: none !important;
+        }
+
+        /* 验证码输入框：flex 收缩，宽度随容器自适应
+           Fix #6: �?#wpforms-9600-field_29 硬编�?ID 已替换为类选择器，防止表单重建后失�?*/
+        #wpforms-9600 .wpforms-field-captcha input[type="text"],
+        #wpforms-9600 .wpforms-field-captcha input[type="number"] {
+            flex: 0 0 80px !important;          /* 桌面默认 90px */
+            width: 80px !important;
+            min-width: 0 !important;
+            max-width: 90px !important;
+            margin: 0 0 0 4px !important;
+            padding: 0 6px !important;
+            font-size: var(--font-size-content) !important;
+            height: 30px !important;
+            min-height: 30px !important;
+            box-sizing: border-box !important;
+            line-height: 30px !important;
+            transform: none !important;
+        }
+
+        /* 提交按钮容器 */
+        #wpforms-9600 .wpforms-submit-container {
+            flex: 0 0 auto !important;
+            min-width: 0 !important;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            float: none !important;
+            clear: none !important;
+            height: auto !important;
+        }
+
+        /* 鎻愪氦鎸夐挳 */
+        #wpforms-9600 button#wpforms-submit-9600 {
+            flex: 0 0 auto !important;
+            width: 80px !important;
+            min-width: 0 !important;
+            max-width: 80px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            position: static !important;
+            height: 30px !important;
+            min-height: 30px !important;
+            box-sizing: border-box !important;
+            font-size: var(--font-size-content) !important;
+            line-height: 30px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            letter-spacing: 0.3px !important;
+            background: #08c !important;
+            border: none !important;
+            color: #fff !important;
+            border-radius: 34px !important;
+            cursor: pointer !important;
+        }
+
+        /* ── 中等窄屏（left_col �?176-256px�?── */
+        /* 左侧栏约 196-256px 时，容器宽度�?156-216px */
+        /* 收缩输入框到 60px，gap 缩小�?2px */
+        @media (max-width: 1279px) and (min-width: 1024px) {
+            #wpforms-9600 .wpforms-field-captcha {
+                gap: 2px !important;
+            }
+            #wpforms-9600 .wpforms-captcha-math {
+                gap: 2px !important;
+            }
+            #wpforms-9600 .wpforms-field-captcha input[type="text"],
+            #wpforms-9600 .wpforms-field-captcha input[type="number"] {
+                flex: 0 0 65px !important;
+                width: 65px !important;
+                max-width: 65px !important;
+                margin-left: 2px !important;
+            }
+            #wpforms-9600 button#wpforms-submit-9600 {
+                width: 56px !important;
+                max-width: 56px !important;
+                font-size: var(--size-xs) !important;
+            }
+        }
+
+        /* ── 平板端（left_col �?216px�?── */
+        @media (max-width: 1023px) and (min-width: 768px) {
+            #wpforms-9600 .wpforms-field-captcha {
+                gap: 3px !important;
+            }
+            #wpforms-9600 .wpforms-captcha-math {
+                gap: 2px !important;
+            }
+            #wpforms-9600 .wpforms-field-captcha input[type="text"],
+            #wpforms-9600 .wpforms-field-captcha input[type="number"] {
+                flex: 0 0 64px !important;
+                width: 64px !important;
+                max-width: 64px !important;
+                margin-left: 2px !important;
+            }
+            #wpforms-9600 button#wpforms-submit-9600 {
+                width: 60px !important;
+                max-width: 60px !important;
+                font-size: var(--size-xs) !important;
+            }
+        }
+
+        /* ── 移动端（全宽，输入框可宽一些） ── */
+        /* ── 超小手机�?413px），进一步收�?── */
+        /* ===== 9 Tab 单行排列优化 ===== */
+        .right_header_sticky .tab_nav {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+            scrollbar-width: thin !important;
+            -ms-overflow-style: scrollbar !important;
+            scrollbar-gutter: stable !important;
+            gap: 4px !important;
+            padding: 4px !important;
+            justify-content: flex-start !important;
+        }
+
+        /* ============================================================
+         * 以下为「重写补全」的响应式部分（原文件被截断丢失�?         * ============================================================ */
+
+        /* ── 移动�?<768px：单列堆叠，左栏（图+表单）在上，内容在下 ── */
+        @media (max-width: 766px) {
+            .product_info > .content_wrap {
+                flex-direction: column !important;
+                flex-wrap: wrap !important;
+                padding: 0 12px !important;
+            }
+            .product_info .left_col_sticky {
+                position: static !important;
+                top: auto !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                flex: 0 0 100% !important;
+                padding: 12px 0 0 0 !important;
+            }
+            .product_info .left_col_sticky .right_wrap {
+                width: 100% !important;
+                transform: none !important;
+            }
+            .product_info .right_col_scroll {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 0 0 40px 0 !important;
+            }
+            .right_col_scroll .right_header_sticky {
+                position: sticky !important;
+                top: 60px !important;
+            }
+            /* 9 Tab 单行横向滚动 */
+            .right_header_sticky .tab_nav {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: thin !important;
+                gap: 4px !important;
+                padding: 4px !important;
+                justify-content: flex-start !important;
+            }
+            .right_header_sticky .tab_nav li {
+                flex: 0 0 auto !important;
+                white-space: nowrap !important;
+            }
+            /* 图库全宽 */
+            .img_info .swiper-wrapper,
+            .img_info .swiper-wrapper .switch_item {
+                width: 100% !important;
+            }
+            .img_info .img_nav {
+                display: flex !important;
+                justify-content: center !important;
+                gap: 6px !important;
+            }
+            /* 表单全宽 */
+            .message_form,
+            .message_form .leave_form,
+            .message_form .formwrap {
+                width: 100% !important;
+                padding: 14px 12px !important;
+            }
+            #wpforms-9600 input[type="text"],
+            #wpforms-9600 input[type="email"],
+            #wpforms-9600 input[type="number"],
+            #wpforms-9600 textarea {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            /* 相关产品两列 */
+            .relate_info .switch_wrap .switch_item {
+                width: 50% !important;
+                float: left !important;
+            }
+        }
+
+        /* ── 超小手机 <414px：进一步收�?── */
+        @media (max-width: 413px) {
+            .product_info > .content_wrap {
+                padding: 0 8px !important;
+            }
+            .right_col_scroll .title_info h1 {
+                font-size: 14px !important;
+            }
+            .right_header_sticky .tab_nav li {
+                font-size: var(--size-xs) !important;
+                padding: 6px 8px !important;
+            }
+            .relate_info .switch_wrap .switch_item {
+                width: 100% !important;
+            }
+            .message_form .leave_form,
+            .message_form .formwrap {
+                padding: 10px 8px !important;
+            }
+        }
+
+        /*
+         * Product-detail parity: the form id is generated by WPForms and is
+         * 8855 on the current product template.  Keep this selector scoped to
+         * the product sidebar instead of relying on a form-specific id.
+         */
+        .product_info .left_col_sticky .message_form .wpforms-form
+        .captcha-submit-row button.wpforms-submit,
+        .product_info .left_col_sticky .message_form .wpforms-form
+        .wpforms-submit-container button[type="submit"].wpforms-submit {
+            background: #08c !important;
+            border: none !important;
+            color: #fff !important;
+            border-radius: 34px !important;
+            cursor: pointer !important;
+            /* Match production WPForms button flex metrics (the old ID rule
+             * applied these only to one form id, so the generated 8855 form
+             * was left with a left-aligned label). */
+            flex-shrink: 0 !important;
+            min-width: 0 !important;
+            justify-content: center !important;
+            /* Production keeps this legacy static-position value; it has no
+             * effect while position is static, but keeps computed styles in
+             * parity for the generated form id. */
+            top: -22px !important;
+        }
+
+        .product_info .left_col_sticky .message_form .wpforms-form
+        .wpforms-submit-container {
+            align-self: center !important;
+        }
+
+        /* Keep the generated 8855 captcha field on the same metrics as the
+         * production form (production uses a fixed input basis and preserves
+         * the native textarea resize handle). */
+        .product_info .left_col_sticky .message_form .wpforms-form
+        .captcha-submit-row .wpforms-captcha-math input {
+            flex: 0 0 70px !important;
+            width: 70px !important;
+            max-width: 80px !important;
+            min-width: 0 !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form
+        .captcha-submit-row .wpforms-captcha-equation {
+            flex: 0 0 auto !important;
+            min-width: 0 !important;
+            top: -9px !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form
+        .captcha-submit-row .wpforms-captcha-equation > span {
+            padding-left: 1px !important;
+            padding-right: 1px !important;
+        }
+
+        /* Match the production product-detail form at the desktop breakpoint:
+         * production renders the submit control at 77x34px with 12px text. */
+        .product_info .left_col_sticky .message_form .wpforms-form
+        .captcha-submit-row button.wpforms-submit {
+            width: 77px !important;
+            max-width: 77px !important;
+            font-size: 12px !important;
+        }
+        .product_info .left_col_sticky .message_form .wpforms-form textarea {
+            resize: vertical !important;
+        }
+
+        /* Production detail pages use 13px for正文、列表、表格及图注. */
+        .product_info .right_col_scroll {
+            --product-detail-content-size: 13px;
+        }
+        .product_info .right_col_scroll .rich_text p,
+        .product_info .right_col_scroll .rich_text p a,
+        .product_info .right_col_scroll .rich_text li,
+        .product_info .right_col_scroll .rich_text li a,
+        .product_info .right_col_scroll .rich_text table,
+        .product_info .right_col_scroll .rich_text table tr th,
+        .product_info .right_col_scroll .rich_text table tr td,
+        .product_info .right_col_scroll .rich_text table tr td p,
+        .product_info .right_col_scroll .rich_text .wp-caption-text,
+        .product_info .right_col_scroll .rich_text .wp-caption-text * {
+            font-size: var(--product-detail-content-size) !important;
+        }

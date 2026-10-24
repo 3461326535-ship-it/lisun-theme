@@ -1,0 +1,153 @@
+@import "p/base.less";
+@import "p/font.less";
+@import "p/header.less";
+@import "p/footer.less";
+@import "p/breadcrumb.less";
+@import "p/video.less";
+
+.video_info {
+  .content_wrap {
+    .left_wrap {
+      padding: 48px 0;
+      padding-right: 20px;
+      float: left;
+      width: 50%;
+      cursor: pointer;
+
+      iframe {
+        width: 100%;
+        box-shadow: 0 2px 12px 0 rgba(3, 0, 0, 0.4);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        display: none;
+        box-shadow: 0 2px 12px 0 rgba(3, 0, 0, 0.4);
+      }
+    }
+
+    .right_wrap {
+      padding: 100px 0;
+      padding-left: 20px;
+      float: right;
+      width: 50%;
+
+      p {
+        color: #666;
+        line-height: 24px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        float: left;
+        width: 100%;
+        text-align: justify;
+      }
+    }
+  }
+}
+
+.strength_info {
+  background: #f5f5f5;
+  padding: 48px 0;
+
+  .content_wrap {
+    p {
+      width: 23%;
+      float: left;
+      margin: 0 1%;
+      font-size: 24px;
+      color: #08c;
+      background-color: #fff;
+      padding: 15px 35px;
+      box-shadow: 0 0 5px #ecebeb;
+
+      span {
+        padding-top: 6px;
+        color: #666;
+        width: 100%;
+        float: left;
+      }
+    }
+
+    p:after {
+      font-size: 40px;
+      color: #ccc;
+      position: absolute;
+      right: 35px;
+    }
+
+    .lightbulb:after {
+      content: "\f0eb";
+    }
+
+    .thumbs:after {
+      content: "\f087";
+    }
+
+    .user:after {
+      content: "\f007";
+    }
+
+    .award:after {
+      content: "\f091";
+    }
+  }
+}
+
+.awards_info {
+  padding: 48px 0;
+
+  .content_wrap {
+    text-align: center;
+
+    h2 {
+      float: left;
+      width: 90%;
+      margin-left: 5%;
+      padding-bottom: 14px;
+      text-align: center;
+      border-bottom: 1px solid #eaeaea;
+      letter-spacing: 0.5px;
+      text-transform: capitalize;
+      font-size: 26px;
+      margin-bottom: 30px;
+    }
+
+    h2:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      margin: 0 auto;
+      width: 50px;
+      height: 1px;
+      background: #08c;
+    }
+
+    .list {
+      width: 20%;
+      float: left;
+      padding: 0 2px;
+      padding-bottom: 30px;
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+
+      p {
+        width: 100%;
+        text-align: center;
+        color: #666;
+        padding-top: 10px;
+      }
+    }
+
+    .list2 {
+      width: 40%;
+    }
+  }
+}
+
+@import "m/about.less";

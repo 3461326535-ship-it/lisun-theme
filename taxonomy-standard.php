@@ -1,0 +1,36 @@
+<?php
+/**
+ * Standards taxonomy archive.
+ *
+ * @package Lisun
+ */
+
+$term         = get_queried_object();
+$term_id      = isset( $term->term_id ) ? (int) $term->term_id : 0;
+$description  = $term_id ? get_field( 'description', 'term_' . $term_id ) : '';
+$archive_text = $term_id ? get_field( 'archieve_description', 'term_' . $term_id ) : '';
+
+lisun_render_archive_page(
+	array(
+		'heading'                 => isset( $term->name ) ? $term->name : single_cat_title( '', false ),
+		'document_title'          => 'LISUN Standards',
+		'description'             => $description,
+		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
+	'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261023-taxonomy-layout2',
+		'stylesheet'              => 'standards.css?20261023-taxonomy-standards1',
+		'script'                  => '/wp-content/themes/lisun/js/application.js',
+		'wrapper_class'           => 'standards_info standards_archive_info',
+		'post_type'               => 'standards',
+		'order_meta'              => 'post_order_standards',
+		'posts_per_page'          => 9,
+		'intro'                   => $archive_text,
+		'intro_zh'                => $archive_text,
+		'breadcrumb_parent_label' => 'Standards',
+		'breadcrumb_parent_url'   => home_url( '/standards/' ),
+		'image'                   => array(
+			'field'    => 'standards-image',
+			'size'     => 'medium',
+			'fallback' => '/wp-content/themes/lisun/img/default-180x110.jpg',
+		),
+	)
+ );

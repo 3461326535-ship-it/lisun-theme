@@ -1,0 +1,234 @@
+@media screen and (max-width: 1140px) {
+  .top_info {
+    .content_wrap {
+      .email.qq2 {
+        display: none;
+      }
+
+      .language {
+        padding-left: 5px;
+      }
+    }
+  }
+
+  .nav_info {
+    .content_wrap {
+      height: auto;
+
+      .logo {
+        width: 100%;
+        // height: 90px;
+        margin: 50px 0 15px;
+
+        img {
+          width: auto;
+          height: 46px;
+        }
+      }
+
+      .navigation {
+        width: 100%;
+        height: 90px;
+        text-align: center;
+
+        .menu-item {
+          display: inline-block;
+          float: none;
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  .nav_bottom {
+    padding-top: 195px;
+  }
+}
+
+@media screen and (max-width: 965px) {
+  .top_info {
+    .content_wrap {
+      .tel.wechat1 {
+        display: none;
+      }
+
+      .tel.wechat2 {
+        img {
+          display: none;
+        }
+      }
+
+      .tel.wechat2:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  .nav_info {
+    .content_wrap {
+      .tel.wechat1:hover img {
+        -webkit-transform: none;
+        -moz-transform: none;
+        transform: none;
+      }
+
+      .logo {
+        width: 100%;
+        height: 90px;
+        margin: 0;
+      }
+
+      .m_nav {
+        display: block;
+        position: absolute;
+        z-index: 8;
+        width: 100px;
+        text-align: left;
+        left: 10px;
+        font-size: 30px;
+        height: 90px;
+        line-height: 90px;
+      }
+
+      .m_nav:before {
+        content: "\f0c9";
+      }
+
+      .navigation {
+        display: none;
+        background: #fff;
+        border-top: 1px solid #000;
+        height: 400px;
+        overflow-y: scroll;
+        padding: 0 1%;
+        text-align: left;
+
+        .menu-item {
+          border-bottom: 1px dashed #eee;
+          width: 100%;
+
+          a {
+            height: 40px;
+            line-height: 40px;
+            padding-left: 20px !important;
+          }
+
+          .sub-menu {
+            display: none;
+            position: relative;
+            float: left;
+            width: 100%;
+            padding-left: 10px;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            min-height: 100%;
+
+            a {
+              height: auto;
+              white-space: normal;
+              line-height: 24px;
+              padding: 5px 0;
+            }
+          }
+        }
+
+        .menu-item-has-children {
+          .nav_click {
+            width: 10%;
+            height: 40px;
+          }
+        }
+
+        .menu-item-has-children>a:after {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          margin: auto;
+          right: 20px;
+          content: "+";
+        }
+
+        .menu-item-has-children>a.active-item:after {
+          content: "-";
+        }
+      }
+    }
+  }
+
+  .nav_bottom {
+    padding-top: 130px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .top_info {
+    .content_wrap {
+      .search {
+        position: absolute;
+        right: 0px;
+        top: 126px;
+        display: none;
+      }
+    }
+  }
+
+  .nav_info {
+    .content_wrap {
+      .m_search {
+        display: block;
+        position: absolute;
+        z-index: 8;
+        width: 48px;
+        text-align: center;
+        right: 10px;
+        font-size: 24px;
+        height: 90px;
+        line-height: 90px;
+      }
+
+      .m_search:before {
+        content: "\f002";
+      }
+    }
+  }
+}
+
+// @media screen and (max-width: 500px) {
+//   .top_info {
+//     .content_wrap {
+//       .email:after {
+//         content: "";
+//       }
+//     }
+//   }
+// }
+
+@media screen and (max-width: 470px) {
+  .nav_info {
+    .content_wrap {
+      .logo {
+        img {
+          height: 36px;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 321px) {
+  .top_info {
+    .content_wrap {
+
+      .email,
+      .tel {
+        margin-right: 5px;
+      }
+
+      .email:after {
+        display: none;
+        margin-left: 0;
+      }
+    }
+  }
+}

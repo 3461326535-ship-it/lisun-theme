@@ -1,0 +1,48 @@
+/* ============================================================
+ * Lisun 基础排版（Base Typography）
+ * 全站字体/字号统一规范（验收第 5 项 5.2）
+ * - 与线上首页一致的字体栈
+ * - 基础字号 14px
+ * - 全局行高 normal，组件按页面规范单独设置
+ * ============================================================ */
+
+:root {
+    /* 字体族：微软雅黑优先，中文兜底，最后回退到系统无衬线 */
+    --font-base: "微软雅黑", "Microsoft YaHei", "HelveticaNeueLTStd-MdCn",
+                 "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    /* 字号阶梯 */
+    --size-xs:  12px;   /* 辅助/弱化文字 */
+    --size-sm:  14px;   /* 次要正文 */
+    --size-md:  14px;   /* 基础正文 */
+    --size-lg:  15px;   /* 列表/卡片链接 */
+    --size-xl:  20px;   /* 区块标题 */
+    --size-2xl: 26px;   /* 区块主标题（与现网 h2 一致） */
+
+    /* 生产站内容排版：与全局字号阶梯分开，避免修改全局变量造成其他页面串改 */
+    --font-size-content: 13px;
+    --font-size-detail-subtitle: 17px;
+    --font-size-detail-section-title: 18px;
+    --font-size-emphasis: 18px;
+    --font-size-form-title: 15px;
+
+    /* 行高 */
+    --line-height: normal;
+}
+
+html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-base);
+    font-size: var(--size-md);
+    line-height: var(--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-base);
+}

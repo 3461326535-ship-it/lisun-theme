@@ -1,0 +1,116 @@
+<?php
+/**
+ * Template Name:  隐私
+ */
+?>
+<?php $privacy_is_zh = ( 'zh' === lisun_theme_language() ); ?>
+<!doctype html>
+<html lang="<?php echo esc_attr( $privacy_is_zh ? 'zh-CN' : 'en' ); ?>">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+    <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
+    <title>
+        <?php if(get_field('title')){echo esc_html(get_field('title'));}else{wp_title('');}echo " - " . get_bloginfo('name');?>
+    </title>
+    <meta name="description" content="<?php echo esc_attr(get_field('description'));?>">
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'privacy.css', '20261022-theme-parity1' ) ); ?>" type="text/css" media="all" />
+    <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
+	<?php echo wp_head();?>
+</head>
+
+<body>
+    <?php require_once("nav.php");?>
+
+    <div class="out_wrap breadcrumb_info">
+        <div class="content_wrap">
+            <a class="fa" href="/"><?php echo esc_html( lisun_theme_text( 'Home' ) ); ?></a>
+            <h1><?php echo esc_html( lisun_theme_text( 'Privacy Policy' ) ); ?></h1>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+
+    <div class="out_wrap left_right_wrap privacy_info">
+        <div class="content_wrap">
+            <div class="right_wrap">
+                <div class="rich_text">
+                    <?php echo wp_kses_post(get_field('privacy_content'));?>
+                </div>
+                <div class="sharethis-inline-share-buttons" style="text-align:right;z-index:-1;padding: 0 0 10px 0;"></div> 
+                <?php require_once("message.php");?>
+            </div>
+
+            <div class="left_wrap sidebar">
+                <?php $posts=get_field('related-applications',531);?>
+                <?php if($posts):?>
+                <h2><?php echo esc_html( lisun_theme_text( 'Related Applications' ) ); ?></h2>
+                <?php foreach($posts as $id):$image=get_field('application-image',$id);if(empty($image))$image['sizes']['thumbnail']='/wp-content/themes/lisun/img/default-100x100.jpg';?>
+                <div class="list">
+                    <a href="<?php echo get_the_permalink($id);?>">
+                        <img alt="<?php echo get_the_title($id);?>"
+                            src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                            data-src="<?php echo esc_url($image['sizes']['thumbnail']);?>" />
+                    </a>
+                    <h3>
+                        <a href="<?php echo get_the_permalink($id);?>">
+                            <?php echo get_the_title($id);?>
+                        </a>
+                    </h3>
+                </div>
+                <?php endforeach;?>
+                <?php endif;?>
+
+                <?php $posts=get_field('related-standards',531);?>
+                <?php if($posts):?>
+                <h2><?php echo esc_html( lisun_theme_text( 'Related Standards' ) ); ?></h2>
+                <?php foreach($posts as $id):$image=get_field('standards-image',$id);if(empty($image))$image['sizes']['thumbnail']='/wp-content/themes/lisun/img/default-100x100.jpg';?>
+                <div class="list">
+                    <a href="<?php echo get_the_permalink($id);?>">
+                        <img alt="<?php echo get_the_title($id);?>"
+                            src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                            data-src="<?php echo esc_url($image['sizes']['thumbnail']);?>" />
+                    </a>
+                    <h3>
+                        <a href="<?php echo get_the_permalink($id);?>">
+                            <?php echo get_the_title($id);?>
+                        </a>
+                    </h3>
+                </div>
+                <?php endforeach;?>
+                <?php endif;?>
+
+                <?php $posts=get_field('related-cases',531);?>
+                <?php if($posts):?>
+                <h2><?php echo esc_html( lisun_theme_text( 'Related Case' ) ); ?></h2>
+                <?php foreach($posts as $id):?>
+                <div class="list title">
+                    <h3>
+                        <a href="<?php echo get_the_permalink($id);?>">
+                            <?php echo get_the_title($id);?>
+                        </a>
+                    </h3>
+                </div>
+                <?php endforeach;?>
+                <?php endif;?>
+
+                <?php $posts=get_field('related-articles',531);?>
+                <?php if($posts):?>
+                <h2><?php echo esc_html( lisun_theme_text( 'Related Articles' ) ); ?></h2>
+                <?php foreach($posts as $id):?>
+                <div class="list title">
+                    <h3>
+                        <a href="<?php echo get_the_permalink($id);?>">
+                            <?php echo get_the_title($id);?>
+                        </a>
+                    </h3>
+                </div>
+                <?php endforeach;?>
+                <?php endif;?>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+
+    <?php get_footer();?>

@@ -1,0 +1,214 @@
+<?php
+
+/**
+
+ * Theme functions and definitions
+
+ *
+
+ *
+
+ */
+
+
+
+if ( ! defined( 'ABSPATH' ) ) {
+
+	exit; // Exit if accessed directly.
+
+}
+
+// Shared Chinese/English theme UI labels and the backend language selector.
+require_once get_template_directory() . '/includes/theme-language.php';
+
+/*
+ * 2026-10-12: Remove obsolete HTML MIME attributes without scanning or
+ * modifying JSON-LD, template text, comments, or ordinary page content.
+ * Keep one output buffer for both narrowly scoped transformations.
+ */
+add_action( 'template_redirect', function () {
+	ob_start(
+		function ( $buffer ) {
+			$buffer = preg_replace_callback(
+				'/<script\b[^>]*>/i',
+				function ( $tag ) {
+					return preg_replace( '/\s+type\s*=\s*(["\'])text\/javascript\1/i', '', $tag[0] );
+				},
+				$buffer
+			);
+
+			$buffer = preg_replace_callback(
+				'/<link\b[^>]*>/i',
+				function ( $tag ) {
+					if ( ! preg_match( '/\brel\s*=\s*(["\'])stylesheet\1/i', $tag[0] ) ) {
+						return $tag[0];
+					}
+
+					return preg_replace( '/\s+type\s*=\s*(["\'])text\/css\1/i', '', $tag[0] );
+				},
+				$buffer
+			);
+
+			return $buffer;
+		}
+	);
+} );
+
+
+
+//wordpress目录自动增加斜杠
+
+function fix_cat_url_themepark($url, $type_of_url) {
+
+if ( $type_of_url != 'single' && $type_of_url != 'page' )
+
+$url = trailingslashit($url);
+
+return $url;
+
+}
+
+add_filter('user_trailingslashit', 'fix_cat_url_themepark', 10, 2);
+
+/**移除window._wpemojiSettings**/
+remove_action('admin_print_scripts', 'print_emoji_detection_script');
+remove_action('admin_print_styles', 'print_emoji_styles');
+remove_action('wp_head', 'print_emoji_detection_script', 7);
+remove_action('wp_print_styles', 'print_emoji_styles');
+remove_action('embed_head','print_emoji_detection_script');
+remove_filter('the_content_feed', 'wp_staticize_emoji');
+remove_filter('comment_text_rss', 'wp_staticize_emoji');
+remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+remove_action('wp_head', 'wp_resource_hints', 2 );
+
+function remove_dns_prefetch( $hints, $relation_type ) {
+if ( 'dns-prefetch' === $relation_type ) {
+return array_diff( wp_dependencies_unique_hosts(), $hints );
+}
+return $hints;
+}
+add_filter( 'wp_resource_hints', 'remove_dns_prefetch', 10, 2 );
+
+add_filter( 'rank_math/sitemap/enable_caching', '__return_false');
+
+add_filter('xmlrpc_enabled', '__return_false');
+require_once get_template_directory() . '/includes/class-optimised-page-speed.php';
+
+// Shared helpers for detail (single) templates.
+require_once get_template_directory() . '/includes/detail-helpers.php';
+
+// 2026-10-12: Shared renderer for Products, Applications and Standards archive templates.
+require_once get_template_directory() . '/includes/archive-helpers.php';
+
+// Schema 结构化数据（验收第 9 项）：手写 JSON-LD + 禁用 Rank Math Schema
+require_once get_template_directory() . '/includes/schema.php';
+
+// Product category icons are managed as media attachments in Tools.
+require_once get_template_directory() . '/includes/product-category-icons.php';
+
+// 加载主题主样式表（含 .screen-reader-text 与无障碍焦点/高亮样式）
+add_action( 'wp_enqueue_scripts', function () {
+	// Both production sites use the navigation stylesheet. The Chinese site
+	// historically emitted the same rules inline, while the English site links
+	// nav.css; keeping one canonical asset makes the shared theme safe for both.
+	$lisun_nav_css_path = get_theme_file_path( 'css/' . ( 'zh' === lisun_theme_language() ? 'nav.css' : 'en-nav.css' ) );
+	$lisun_nav_css_ver  = file_exists( $lisun_nav_css_path ) ? filemtime( $lisun_nav_css_path ) : false;
+	wp_enqueue_style(
+		'lisun-nav',
+		lisun_theme_css_url( 'nav.css' ),
+		array(),
+		$lisun_nav_css_ver,
+		'all'
+	);
+} );
+
+// 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
+// plugin styles there while keeping them available on the pages that use them.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! is_front_page() && ! is_home() ) {
+		return;
+	}
+
+	foreach ( array( 'wp-pagenavi-css', 'global-toc-new2-css-css' ) as $style_handle ) {
+		wp_dequeue_style( $style_handle );
+		wp_deregister_style( $style_handle );
+	}
+}, 100 );
+
+// WPForms Layout 字段（First/Family Name）：关闭默认 600px 以下堆成单列的响应式规则，
+// 布局完全交给主题 CSS 控制（桌面两列、移动端单列并对齐）。
+add_filter( 'wpforms_frontend_enqueue_css_layout_field_viewport_breakpoint', function () {
+	return 1;
+} );
+
+// tag 归档页与分页（page/2 之后）noindex，避免薄标签页截胡型号词、浪费抓取预算
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( is_tag() || is_paged() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+} );
+
+// 禁用作者归档页（避免暴露 root 等账号名；author-sitemap 建议在 Rank Math 一并关闭）
+
+
+// 归档/分类分页（用于 WP_Query 自定义查询）
+function lisun_archive_pagination( $query = null ) {
+	$query = $query ?: $GLOBALS['wp_query'];
+	$paged = max( 1, get_query_var( 'paged' ) );
+	$links = paginate_links( array(
+		'total'     => $query->max_num_pages,
+		'current'   => $paged,
+		'prev_text' => lisun_theme_text( 'Prev' ),
+		'next_text' => lisun_theme_text( 'Next' ),
+	) );
+	if ( $links ) {
+		echo '<div class="nav-links">' . $links . '</div>';
+	}
+}
+// 表单提交后把邮箱/电话写入短时 Cookie（供 thank-you 页读取并给 GTM 抓取，读取后即失效）
+add_action( 'wpforms_process_complete', function ( $fields, $entry_id, $form_data ) {
+	if ( ! is_array( $fields ) ) {
+		return;
+	}
+	$email = isset( $fields[5]['value'] ) ? trim( (string) $fields[5]['value'] ) : '';
+	$phone = isset( $fields[6]['value'] ) ? trim( (string) $fields[6]['value'] ) : '';
+	// 兜底：按字段类型扫描（应对字段 ID 变化）
+	if ( ! $email || ! $phone ) {
+		foreach ( $fields as $field ) {
+			if ( ! is_array( $field ) ) { continue; }
+			$type  = isset( $field['type'] ) ? $field['type'] : '';
+			$value = isset( $field['value'] ) ? trim( (string) $field['value'] ) : '';
+			if ( ! $value ) { continue; }
+			if ( ! $email && 'email' === $type ) { $email = $value; }
+			if ( ! $phone && 'phone' === $type ) { $phone = $value; }
+		}
+	}
+	if ( $email ) {
+		setcookie( 'lisun_thank_email', $email, array(
+			'expires'  => time() + 600,
+			'path'     => COOKIEPATH,
+			'domain'   => COOKIE_DOMAIN,
+			'secure'   => is_ssl(),
+			'httponly' => true,
+			'samesite' => 'Lax',
+		) );
+	}
+	if ( $phone ) {
+		setcookie( 'lisun_thank_phone', $phone, array(
+			'expires'  => time() + 600,
+			'path'     => COOKIEPATH,
+			'domain'   => COOKIE_DOMAIN,
+			'secure'   => is_ssl(),
+			'httponly' => true,
+			'samesite' => 'Lax',
+		) );
+	}
+}, 10, 3 );
+add_action( 'template_redirect', function () {
+	if ( is_author() ) {
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+} );

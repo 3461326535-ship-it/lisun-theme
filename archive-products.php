@@ -1,0 +1,44 @@
+<?php
+/**
+ * Products archive entry point.
+ *
+ * Shared archive rendering: includes/archive-helpers.php.
+ * Archive-specific SEO, assets, query and ACF fields remain configured here.
+ *
+ * @package Lisun
+ * @since   2026-10-12
+ */
+
+lisun_render_archive_page(
+	array(
+		'heading'          => 'Products',
+		'document_title'   => 'LISUN is the Leader in Lighting and Electrical Test Instruments.',
+		'description'      => "LISUN's main products are LED Test Instruments, Goniophotometer, Integrating Sphere, Surge Generator, EMI Receiver, Environmental Chamber, IP Waterproof Tester, Dustproof Test Chamber, Temperature Chamber.",
+		// Keep the archive stylesheet cache-busted after the shared theme split;
+		// otherwise browsers can retain the pre-split 3.7KB archive-only CSS and
+		// render the navigation/logo without the production base rules.
+		'stylesheet'       => 'products.css?20261023-archive-css2',
+		// The shared sidebar helper renders the enquiry form on this archive;
+		// load its parity rules explicitly so the form and flex card grid do not
+		// fall back to unstyled browser defaults.
+		'base_stylesheet'  => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
+		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261023-archive-layout3',
+		'script'           => '/wp-content/themes/lisun/js/products.js',
+		'wrapper_class'    => 'product_info',
+		'post_type'       => 'products',
+		'order_meta'      => 'post_order',
+		'posts_per_page'   => 9,
+		'intro'            => 'LISUN is the Leader in Lighting and Electrical Test Instruments. Our main products are LED Test Instruments, Goniophotometer, Integrating Sphere, Surge Generator, EMI Receiver, Environmental Chamber, IP Waterproof Tester, Dustproof Test Chamber, Temperature Chamber. LISUN supply the Test Instruments and Solutions for LED lighting, Mobile and Network, Automotive Electronics, Household Applicances, Plug & Switch.',
+		// The Chinese production archive has no intro block; keep the English
+		// authored paragraph only on the English site.
+		'intro_zh'         => '',
+		'link_class'      => 'heightauto',
+		'title_meta_field' => 'product-no',
+		'image'           => array(
+			'field'    => 'product-image',
+			'subfield' => 'product-image-item',
+			'size'     => 'medium',
+			'fallback' => '/wp-content/themes/lisun/img/default-180x110.jpg',
+		),
+	)
+);

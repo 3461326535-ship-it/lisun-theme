@@ -1,0 +1,77 @@
+/* Archive-only overrides. detail-shared.css supplies the form and common
+ * sidebar rules; these restore the production archive container geometry and
+ * keep the cards in a deterministic three-column row. */
+@media (min-width: 1001px) {
+    .left_right_wrap > .content_wrap {
+        display: block !important;
+        width: 1250px !important;
+        max-width: 1250px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        position: relative !important;
+    }
+
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar {
+        position: relative !important;
+        top: auto !important;
+        width: 25% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: none !important;
+        float: left !important;
+        padding: 48px 15px 60px 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .left_right_wrap > .content_wrap > .right_wrap {
+        width: 75% !important;
+        flex: none !important;
+        float: right !important;
+        padding: 48px 0 60px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        column-gap: 0 !important;
+        row-gap: 0 !important;
+    }
+
+    .left_right_wrap.product_info > .content_wrap > .right_wrap,
+    .left_right_wrap.application_info > .content_wrap > .right_wrap,
+    .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap,
+    .left_right_wrap.case_info > .content_wrap > .right_wrap {
+        column-gap: 0 !important;
+        row-gap: 0 !important;
+    }
+
+    .left_right_wrap.product_info > .content_wrap > .right_wrap .list,
+    .left_right_wrap.application_info > .content_wrap > .right_wrap .list,
+    .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap .list,
+    .left_right_wrap.case_info > .content_wrap > .right_wrap .list {
+        width: 33.333% !important;
+        flex: 0 0 33.333% !important;
+        float: none !important;
+        padding: 0 0 0 30px !important;
+        margin: 0 0 34px !important;
+        box-sizing: border-box !important;
+    }
+
+    .left_right_wrap > .content_wrap > .right_wrap > .archive_intro {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        margin: 0 0 20px !important;
+        padding: 40px 20px 0 !important;
+        box-sizing: border-box !important;
+        line-height: 2 !important;
+    }
+}
+
+@media (min-width: 1001px) and (max-width: 1400px) {
+    .left_right_wrap > .content_wrap { width: 90% !important; }
+}
+
+@media (min-width: 1001px) and (max-width: 1250px) {
+    .left_right_wrap > .content_wrap { width: 95% !important; }
+}

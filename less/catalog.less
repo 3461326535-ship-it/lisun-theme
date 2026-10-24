@@ -1,0 +1,68 @@
+@import "p/base.less";
+@import "p/font.less";
+@import "p/header.less";
+@import "p/footer.less";
+@import "p/breadcrumb.less";
+@import "p/message.less";
+@import "p/sidebar.less";
+@import "p/rich-text.less";
+@import "p/left_right.less";
+
+.catalog_info {
+  .right_wrap {
+    h4 {
+      width: 100%;
+      float: left;
+      font-weight: normal;
+      color: #333;
+      padding-bottom: 12px;
+    }
+
+    .slides {
+      width: 100%;
+      float: left;
+      text-align: center;
+
+      .slide {
+        display: inline-block;
+
+        .catalog_pdf {
+          width: 100%;
+          float: left;
+          display: block;
+          text-align: center;
+          margin: 18px 0 40px;
+          font-size: 13px;
+        }
+
+        .catalog_pdf:before {
+          content: "\f1c1";
+          color: #08c;
+          font-size: 70px;
+          width: 100%;
+          padding-bottom: 6px;
+          text-align: center;
+        }
+      }
+    }
+
+    .catalog_email {
+      width: 100%;
+      float: left;
+      font-size: 15px;
+      font-weight: normal;
+      color: #333;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      font-weight: 560 !important;
+
+      a {
+        color: #08c;
+      }
+    }
+
+    form {
+      margin-top: 80px;
+    }
+  }
+}

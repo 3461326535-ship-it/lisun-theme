@@ -1,0 +1,429 @@
+<!doctype html>
+
+<?php $home_is_zh = ( 'zh' === lisun_theme_language() ); ?>
+<html lang="<?php echo esc_attr( $home_is_zh ? 'zh-CN' : 'en' ); ?>">
+
+
+
+<head>
+
+    <meta charset="utf-8">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
+
+    <title><?php $home_title = get_field('title', 425); echo esc_html($home_title ? $home_title : get_bloginfo('name')); echo $home_is_zh ? ' - ' : ' - '; echo esc_html(get_bloginfo('name'));?></title>
+
+    <meta name="description" content="<?php echo esc_attr(get_field('description',425));?>">
+
+    <?php
+    // 2026-10-13: Preload the first homepage banner so it can become the LCP resource immediately.
+    $home_banner_rows = get_field('home-banner');
+    $home_first_banner = (is_array($home_banner_rows) && !empty($home_banner_rows[0]) && is_array($home_banner_rows[0]))
+        ? $home_banner_rows[0]
+        : array();
+    $home_first_image = $home_first_banner['home-banner-item'] ?? array();
+    $home_first_banner_url = is_array($home_first_image)
+        ? ($home_first_image['url'] ?? '')
+        : (is_string($home_first_image) ? $home_first_image : '');
+    $home_first_banner_srcset = '';
+    if (is_array($home_first_image) && !empty($home_first_image['ID'])) {
+        $home_first_banner_srcset = wp_get_attachment_image_srcset((int) $home_first_image['ID'], 'full') ?: '';
+    }
+    ?>
+    <?php if ($home_first_banner_url): ?>
+    <link rel="preload" as="image" href="<?php echo esc_url($home_first_banner_url); ?>" fetchpriority="high"<?php if ($home_first_banner_srcset): ?> imagesrcset="<?php echo esc_attr($home_first_banner_srcset); ?>" imagesizes="100vw"<?php endif; ?>>
+    <?php endif; ?>
+
+    <!-- 2026-10-13: Bust the homepage CSS cache after reserving image slots. -->
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', '20261023-home-parity1' ) ); ?>" type="text/css" media="all" />
+
+    <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
+
+	<style>
+.m-show{display:none;}
+.p-show{display:block;}
+img.p-show { width:100%}
+@media screen and (max-width: 965px) {
+    .p-show{display:none;}
+    .m-show{display:block;}
+
+    img.m-show { width:100%}
+    
+.nav_info .content_wrap .navigation {
+
+    height: 390px;
+
+}
+
+}
+
+</style>
+<?php echo wp_head();?>
+</head>
+
+
+
+<body>
+
+    <?php require_once("nav.php");?>
+
+    <div class="out_wrap home_title_info">
+        <div class="content_wrap">
+            <h1 class="screen-reader-text"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> - Lighting & Electrical Test Instrument Manufacturer</h1>
+        </div>
+    </div>
+
+
+
+    <?php if(have_rows('home-banner')):$lisun_first_banner=true;?>
+
+    <!-- 2026-10-12: Reserve the first banner slot and lazy-load later slides to prevent CLS. -->
+    <div class="out_wrap banner_info switch_wrap">
+
+        <?php while(have_rows('home-banner')):the_row();$image=get_sub_field('home-banner-item');$mimage=get_sub_field('home-mbanner-item');
+        $home_banner_url = is_array($image)
+            ? ($image['url'] ?? '/wp-content/themes/lisun/img/default-450x300.png')
+            : (is_string($image) ? $image : '/wp-content/themes/lisun/img/default-450x300.png');
+        $home_mobile_banner_url = is_array($mimage)
+            ? ($mimage['url'] ?? $home_banner_url)
+            : ($mimage ?: $home_banner_url);
+        ?>
+
+        <?php if($lisun_first_banner):$lisun_first_banner=false;?>
+
+        <div class="switch_item active">
+            <img class="p-show" src="<?php echo esc_url($home_banner_url); ?>"<?php if ($home_first_banner_srcset): ?> srcset="<?php echo esc_attr($home_first_banner_srcset); ?>" sizes="100vw"<?php endif; ?> alt="LISUN Lighting and Electrical Test Instruments" loading="eager" fetchpriority="high" decoding="async" />
+            <img class="m-show" src="<?php echo esc_url($home_mobile_banner_url); ?>" alt="LISUN Lighting and Electrical Test Instruments" loading="eager" fetchpriority="high" decoding="async" />
+        </div>
+
+        <?php else:?>
+
+        <div class="switch_item">
+            <img class="p-show" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="<?php echo esc_url($home_banner_url);?>" loading="lazy" decoding="async" alt="LISUN Lighting and Electrical Test Instruments" />
+            <img class="m-show" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="<?php echo esc_url($home_mobile_banner_url);?>" loading="lazy" decoding="async" alt="LISUN Lighting and Electrical Test Instruments" />
+        </div>
+
+        <?php endif;?>
+
+        <?php endwhile;?>
+
+        <div class="switch_nav">
+
+            <a class="prev fa" href="javascript:;" role="button" aria-label="Previous banner"></a>
+
+            <a class="next fa" href="javascript:;" role="button" aria-label="Next banner"></a>
+
+        </div>
+
+        <div class="clearfix"></div>
+
+    </div>
+
+    <?php endif;?>
+
+
+
+    <?php $posts=get_field('home-product');?>
+
+    <?php if($posts):?>
+
+    <div class="out_wrap product_info">
+
+        <div class="content_wrap">
+            <h2><img src="/wp-content/themes/lisun/img/hot.png" alt="<?php echo esc_attr( lisun_theme_text( 'Hot Products' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Hot Products' ) ); ?></h2>
+
+            <?php foreach($posts as $id):$images=get_field('product-image',$id);$image=$images[0]['product-image-item'] ?? array();if(empty($image))$image['url']='/wp-content/themes/lisun/img/default-300x300.jpg';$product_img_src=$image['sizes']['medium'] ?? $image['url'];?>
+
+            <div class="list">
+
+                <a href="<?php echo esc_url(get_permalink($id));?>" title="<?php echo esc_attr(get_the_title($id));?>">
+
+                    <!-- 2026-10-13: Keep the real lazy image URL in src so PageSpeed and no-input browsers do not display a 1x1 blank placeholder. -->
+                    <img src="<?php echo esc_url($product_img_src);?>"
+
+                        data-src="<?php echo esc_url($product_img_src);?>" loading="lazy" decoding="async" alt="<?php echo esc_attr(get_the_title($id));?>" />
+
+                    <i class="light"></i>
+
+                </a>
+
+                <h3>
+
+                    <a href="<?php echo esc_url(get_permalink($id));?>" title="<?php echo esc_attr(get_the_title($id));?>">
+
+                        <?php echo esc_html(get_the_title($id))?>
+
+                    </a>
+
+                </h3>
+
+            </div>
+
+            <?php endforeach;?>
+
+            <div class="clearfix"></div>
+
+        </div>
+
+    </div>
+
+    <?php endif;?>
+
+
+
+    <div class="out_wrap application_info">
+
+        <div class="content_wrap">
+
+      <?php
+$application = get_field('home-application');
+?>
+
+<div class="left_wrap">
+    <h2>
+        <img class="img_wrap" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="/wp-content/themes/lisun/img/application.png" alt="<?php echo esc_attr( lisun_theme_text( 'Applications' ) ); ?>" />
+        <?php echo esc_html( lisun_theme_text( 'Applications' ) ); ?>
+    </h2>
+
+    <?php
+    $application_images = get_field('home-application-image');
+    if ($application_images) {
+        foreach ($application_images as $image_item) {
+            $image = $image_item['home-application-image'];
+            $link = $image_item['home-application-image-link'];
+            $title = $image_item['home-application-image-title'];
+            $application_image_url = is_array($image)
+                ? ($image['sizes']['medium'] ?? $image['url'] ?? '/wp-content/themes/lisun/img/default-180x110.jpg')
+                : (is_string($image) ? $image : '/wp-content/themes/lisun/img/default-180x110.jpg');
+            $application_image_srcset = (is_array($image) && !empty($image['ID']))
+                ? (wp_get_attachment_image_srcset((int) $image['ID'], 'medium') ?: '')
+                : '';
+    ?>
+        <div class="list"><!-- Start of list div -->
+            <a href="<?php echo esc_url($link); ?>">
+                <img src="<?php echo esc_url($application_image_url); ?>"<?php if ($application_image_srcset): ?> srcset="<?php echo esc_attr($application_image_srcset); ?>" sizes="(max-width: 1000px) 30vw, 180px"<?php endif; ?> loading="lazy" decoding="async" alt="<?php echo esc_attr($title); ?>" />
+            </a>
+            <h3> <a class="fa" href="<?php echo esc_url($link); ?>"><?php echo esc_html($title); ?></a> </h3>
+        </div><!-- End of list div -->
+    <?php
+        }
+    }
+    ?>
+
+    <p><?php echo wp_kses_post(get_field('home-application-t')); ?></p>
+    <a class="more" href="/applications/"><?php echo esc_html( lisun_theme_text( 'View more' ) ); ?></a>
+</div>
+
+
+
+            <?php $standards=get_field('home-standards');?>
+
+            <?php if($standards):?>
+
+            <div class="right_wrap">
+
+                <h2><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+
+                        data-src="/wp-content/themes/lisun/img/standard.png" alt="<?php echo esc_attr( lisun_theme_text( 'Standards' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Standards' ) ); ?></h2>
+
+                <?php if(have_rows('home-standards-image',425)):?>
+
+                <div class="list">
+
+                    <?php while(have_rows('home-standards-image',425)):the_row();$image=get_sub_field('home-standards-image');$link=get_sub_field('home-standards-image-link');?>
+
+                    <a href="<?php echo esc_url($link);?>">
+
+                        <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+
+                            data-src="<?php echo esc_url($image['sizes']['thumbnail'] ?? '/wp-content/themes/lisun/img/default-100x100.jpg');?>" loading="lazy" decoding="async" alt="LISUN Test Standards" /></a>
+
+                    <?php endwhile;?>
+
+                </div>
+
+                <?php endif;?>
+
+                <p><?php echo wp_kses_post($standards['home-standards-text'] ?? '');?></p>
+
+                <a class="more" href="/standards/"><?php echo esc_html( lisun_theme_text( 'View more' ) ); ?></a>
+
+            </div>
+
+            <?php endif;?>
+
+
+
+            <div class="clearfix"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="out_wrap about_info">
+
+        <div class="content_wrap">
+
+            <?php $about=get_field('home-about');?>
+
+            <?php if($about):?>
+
+            <div class="left_wrap">
+
+                <h2><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+
+                        data-src="/wp-content/themes/lisun/img/about.png" /><?php echo esc_html( lisun_theme_text( 'About Us' ) ); ?></h2>
+
+                <div class="vedio" data-href="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($about['home-about-video'] ?? '');?>?autoplay=1">
+
+                    <i class="vedio_play fa"></i>
+
+                    <img alt="LISUN Group Company Video" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="/wp-content/themes/lisun/img/vedio.jpg" loading="lazy" decoding="async" />
+
+                </div>
+
+                <?php echo wp_kses_post($about['home-about-text'] ?? '');?>
+
+            </div>
+
+            <?php endif;?>
+
+
+
+            <?php $ids=get_field('home_news',false,false);$posts_array=get_posts(array('posts_per_page'=>8,'post_type'=>'news','post__in'=>$ids,'post_status'=>'publish'));//,'orderby'=>'post__in',?>
+
+            <?php if($posts_array):$i=1;?>
+
+            <div class="right_wrap">
+
+                <h3><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+
+                        data-src="/wp-content/themes/lisun/img/news.png" alt="<?php echo esc_attr( lisun_theme_text( 'Latest News' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Latest News' ) ); ?></h3>
+
+                <div class="switch_wrap">
+
+                    <div class="switch_item">
+
+                        <?php foreach($posts_array as $post):$image=get_field('news-image',$post->ID);if(empty($image))$image['sizes']['medium']='/wp-content/themes/lisun/img/default-180x110.jpg';if(count($posts_array)> 3 &&($i % 5==0))echo '<div class="clearfix"></div></div><div class="switch_item">';$i++;?>
+
+                        <div class="list">
+
+                            <a class="left_img" href="<?php the_permalink();?>" title="<?php echo esc_attr(get_the_title());?>">
+
+                                <img alt="<?php echo esc_attr(get_the_title());?>"
+
+                                    src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+
+                                    data-src="<?php echo esc_url($image['sizes']['medium']);?>" loading="lazy" decoding="async" />
+
+                            </a>
+
+                            <div class="right_detail">
+
+                                <span class="time fa"><?php if ( $home_is_zh ) : ?><?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?><?php else : ?><?php the_time(' d ');?><?php echo date('M, ',get_the_time('U '));?><?php the_time('Y ');?><?php endif; ?></span>
+
+                                <span class="bar_char fa"<?php if ( $home_is_zh ) : ?> style="float: none; margin-left: 10px;"<?php endif; ?>><?php echo ' '.getPostViews(get_the_ID());?> <?php echo $home_is_zh ? '次' : 'Views'; ?></span>
+
+                                <h3>
+
+                                    <a href="<?php the_permalink();?>" title="<?php echo esc_attr(get_the_title());?>">
+
+                                        <?php echo esc_html(substr(get_the_title(),0,48)."...");?>
+
+                                    </a>
+
+                                </h3>
+
+                                <p><?php echo esc_html(substr(strip_tags(get_field('news-text',$post->ID)),0,120)."...");?></p>
+
+                            </div>
+
+                        </div>
+
+                        <?php endforeach;?>
+
+                        <div class="clearfix"></div>
+
+                    </div>
+
+                    <div class="switch_nav">
+
+                        <a href="javascript:;" class="next fa" role="button" aria-label="Next news"></a>
+
+                        <a href="javascript:;" class="prev fa" role="button" aria-label="Previous news"></a>
+
+                        <div class="clearfix"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <?php endif;?>
+
+            <div class="clearfix"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <?php wp_reset_postdata();$images=get_field('home-customers');?>
+
+    <?php if($images):?>
+
+    <div class="out_wrap customer_info">
+
+        <div class="content_wrap">
+
+            <h3><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+
+                        data-src="/wp-content/themes/lisun/img/customer.png" alt="<?php echo esc_attr( lisun_theme_text( 'Our Customers' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Our Customers' ) ); ?></h3>
+
+            <div class="switch_wrap">
+
+                <?php foreach($images as $image):?>
+
+                <div class="switch_item">
+
+                    <img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+
+                        data-src="<?php echo esc_url($image['sizes']['medium'] ?? '/wp-content/themes/lisun/img/default-180x110.jpg');?>" loading="lazy" decoding="async" alt="LISUN Customers" />
+
+                </div>
+
+                <?php endforeach;?>
+
+                <div class="switch_nav">
+
+                    <a href="javascript:;" class="prev fa" role="button" aria-label="Previous customer"></a>
+
+                    <a href="javascript:;" class="next fa" role="button" aria-label="Next customer"></a>
+
+                </div>
+
+            </div>
+
+            <div class="clearfix"></div>
+
+        </div>
+
+    </div>
+
+    <?php endif;?>
+
+
+
+    <script src="/wp-content/themes/lisun/js/index.js?20261024-hero-nav-pause3"></script>
+
+
+
+    <?php require_once("footer.php");?>

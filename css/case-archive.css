@@ -1,0 +1,1281 @@
+        /* TODO: Move to /wp-content/themes/lisun/css/case.css and enqueue via wp_enqueue_style() */
+        /* ===== Hero Section ===== */
+        /* Match the production breadcrumb baseline. */
+        .breadcrumb_info h1 {
+            transform: translateY(-3px);
+        }
+        .case-hero {
+            background: #ffffff;
+            padding: 24px 0 0;
+        }
+        .hero-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .hero-left {
+            flex: 1;
+            max-width: 440px;
+        }
+        .hero-left h1 {
+            font-size: var(--font-size-hero-title);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 0 8px;
+            line-height: 1.2;
+        }
+        .hero-left > p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin: 0 0 18px;
+            max-width: 360px;
+        }
+
+        /* Feature Icons: icon above, text below (matching reference) */
+        .hero-features {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+        }
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .feature-item:nth-child(1) .feature-icon { background: #e53935; }
+        .feature-item:nth-child(2) .feature-icon { background: #1a6fd4; }
+        .feature-item:nth-child(3) .feature-icon { background: #1a6fd4; }
+        .feature-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #ffffff;
+            fill: none;
+        }
+        .feature-text strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1px;
+        }
+        .feature-text span {
+            display: block;
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* ===== Map ===== */
+        .hero-right {
+            flex: 0 0 420px;
+            max-width: 420px;
+        }
+        .world-map-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .world-map-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== Toolbar (Search + Filters + View Toggle) ===== */
+        .case-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 0 10px;
+            flex-wrap: wrap;
+        }
+        .toolbar-search {
+            position: relative;
+            flex: 1 1 220px;
+            max-width: 280px;
+        }
+        .toolbar-search input {
+            width: 100%;
+            height: 40px;
+            padding: 0 12px 0 36px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: var(--size-sm);
+            color: #333;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .toolbar-search input:focus {
+            border-color: #1a6fd4;
+        }
+        .toolbar-search input::placeholder {
+            color: #aaa;
+        }
+        .toolbar-search svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: #aaa;
+            pointer-events: none;
+        }
+        .toolbar-filters {
+            display: flex;
+            gap: 8px;
+            flex: 1 1 auto;
+            justify-content: flex-end;
+        }
+        .toolbar-filters select {
+            height: 40px;
+            padding: 0 32px 0 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: var(--size-sm);
+            color: #333;
+            background: #fff;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            outline: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            transition: border-color 0.2s;
+        }
+        .toolbar-filters select:focus {
+            border-color: #1a6fd4;
+        }
+        .toolbar-view {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #666;
+        }
+        .view-btn:hover {
+            border-color: #1a6fd4;
+            color: #1a6fd4;
+        }
+        .view-btn.active {
+            background: #1a6fd4;
+            border-color: #1a6fd4;
+            color: #fff;
+        }
+        .view-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ===== Timeline Divider ===== */
+        .timeline-divider {
+            margin-top: 0;
+            padding-bottom: 0;
+            margin-bottom: 16px;
+        }
+        .case-main .timeline-divider {
+            margin-bottom: 16px;
+        }
+        .timeline-divider {
+            transition: opacity 0.3s ease, max-height 0.3s ease;
+            overflow: hidden;
+        }
+        .timeline-divider.hidden {
+            opacity: 0;
+            max-height: 0;
+            padding: 0;
+            margin: 0;
+        }
+        .timeline-track {
+            display: grid;
+            gap: 16px;
+            position: relative;
+            padding: 10px 0;
+            transition: grid-template-columns 0.3s ease;
+        }
+        .timeline-track::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 7px;
+            right: 7px;
+            height: 2px;
+            background: #1a6fd4;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            border: 2px solid #1a6fd4;
+            border-radius: 50%;
+            background: #fff;
+            position: relative;
+            z-index: 1;
+            margin: 0 auto;
+        }
+
+        /* ===== Sticky Sidebar + Case Grid Layout ===== */
+        .case-layout {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        /* ── 侧边栏垂直列 ── */
+        .sidebar-column {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 300px;
+            flex: 0 0 300px;
+            align-self: flex-start;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 145px;
+        }
+        .case-sticky-sidebar {
+            width: 300px;
+            flex: 0 0 300px;
+            z-index: 100;
+        }
+        .case-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* ── 左侧表单 sticky — 复用 single-products 的 .message_form ── */
+        .case-sticky-sidebar {
+            background: #fff;
+            margin-top: 0 !important;
+            display: block !important;
+            clear: both !important;
+            padding: 0 4px !important;
+        }
+
+        /* ── 表单标题流光效果 — 复用 single-products ── */
+        .message_form h2,
+        .message_form h3,
+        .message_form .wpforms-title,
+        .message_form .form-title-neon-target {
+            position: relative !important;
+            display: block !important;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 4px 0 !important;
+            margin: 0 0 6px 0 !important;
+            overflow: visible !important;
+            color: #0088cc !important;
+            font-size: var(--size-md) !important;
+            font-weight: 600 !important;
+            text-align: center !important;
+        }
+
+        /* 原生 SVG 流光画布承载层 */
+        .form-neon-box {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            pointer-events: none !important;
+            z-index: 1 !important;
+            width: 100% !important;
+            height: 100% !important;
+            overflow: visible !important;
+        }
+        .form-neon-rect {
+            fill: none !important;
+            stroke: #0088cc !important;
+            stroke-width: 2.5 !important;
+            rx: 8px !important;
+            ry: 8px !important;
+            filter: drop-shadow(0 0 5px rgba(0, 136, 204, 0.65)) !important;
+            stroke-dasharray: 70 240 !important;
+            animation: formNeonFlow 2.4s linear infinite !important;
+        }
+        @keyframes formNeonFlow {
+            0% { stroke-dashoffset: 310; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        /* =============================================
+           wpforms 询盘表单优化样式 — 100% 复用 single-products
+        ============================================= */
+         .case-sticky-sidebar .wpforms-container,
+         .case-sticky-sidebar .wpforms-container form,
+         .case-sticky-sidebar .wpforms-container .wpforms-form {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        .leave_form {
+            margin-bottom: 5px !important;
+            padding-bottom: 0 !important;
+        }
+        html body .case-sticky-sidebar h3.form-title-neon-target {
+            font-size: 15px !important;
+        }
+        html body .case-sticky-sidebar .wpforms-container .wpforms-form .wpforms-field {
+            padding: 0 !important;
+        }
+         .case-sticky-sidebar .wpforms-container .wpforms-field-container {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        /* Archive form follows the Chinese production form: fields stack inside
+           each WPForms layout row (the row wrapper is retained by WPForms). */
+         .case-sticky-sidebar .wpforms-container .wpforms-field-layout-columns,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-layout-columns.wpforms-field-layout-preset-50-50 {
+            display: flex !important;
+            flex-direction: column !important;
+            flex-wrap: nowrap !important;
+            gap: 2px !important;
+            align-items: normal !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            overflow: hidden !important;
+        }
+
+         .case-sticky-sidebar .wpforms-container .wpforms-field-layout-columns .wpforms-layout-column,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-layout-columns .wpforms-layout-column.wpforms-layout-column-50 {
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+         .case-sticky-sidebar .wpforms-container .wpforms-field-layout-columns .wpforms-layout-column .wpforms-field,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-layout-columns .wpforms-layout-column .wpforms-field-container {
+            display: flex !important;
+            flex-direction: column !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+         .case-sticky-sidebar .wpforms-container .wpforms-layout-column-50:last-child {
+            margin-top: 0 !important;
+        }
+
+        /* wpforms 表单紧凑优化 */
+         .case-sticky-sidebar .wpforms-container .wpforms-field {
+            margin-bottom: 2px !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+         .case-sticky-sidebar .wpforms-container .wpforms-field-label {
+            margin-bottom: 1px !important;
+            font-size: 12px !important;
+        }
+         .case-sticky-sidebar .wpforms-container input[type="text"],
+         .case-sticky-sidebar .wpforms-container input[type="email"],
+         .case-sticky-sidebar .wpforms-container textarea,
+         .case-sticky-sidebar .wpforms-container select {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 3px 8px !important;
+            font-size: 12px !important;
+            min-height: 26px !important;
+        }
+         .case-sticky-sidebar .wpforms-container input[type="tel"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 3px 8px !important;
+            font-size: 12px !important;
+            min-height: 26px !important;
+        }
+         .case-sticky-sidebar .wpforms-container .wpforms-field-large,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-medium,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-small {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+         .case-sticky-sidebar .wpforms-container textarea {
+            min-height: 32px !important;
+            resize: vertical !important;
+            margin-bottom: 0 !important;
+        }
+         .case-sticky-sidebar .wpforms-container .wpforms-field-textarea {
+            margin-bottom: 10px !important;
+        }
+
+        /* =============================================
+           验证码 + 提交按钮 单行固定布局
+        ============================================= */
+
+        /* 验证码字段：单行 flex，绝不换行 */
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            padding: 0 !important;
+            margin-bottom: 18px !important;
+            gap: 4px !important;
+            float: none !important;
+            height: auto !important;
+            min-height: 26px !important;
+            position: relative !important;
+            z-index: 1 !important;
+            overflow: visible !important;
+        }
+
+        /* 隐藏验证码字段标题 */
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha > .wpforms-field-label,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-field-description {
+            display: none !important;
+        }
+
+        /* 算式容器 */
+         .case-sticky-sidebar .wpforms-container .wpforms-captcha-math {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            flex: 0 1 auto !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+            gap: 2px !important;
+            position: static !important;
+            top: 0 !important;
+            transform: none !important;
+        }
+
+        /* 算式文字 */
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-question,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-equation span,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-math > span,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha > span,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha label.wpforms-captcha-equation {
+            flex: 0 0 auto !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 1px !important;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            line-height: 26px !important;
+            white-space: nowrap !important;
+            float: none !important;
+            display: inline !important;
+            vertical-align: middle !important;
+            transform: translateY(5px) !important;
+        }
+
+        /* 验证码输入框 */
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
+         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
+            flex: 0 0 70px !important;
+            width: 70px !important;
+            min-width: 0 !important;
+            max-width: 70px !important;
+            margin: 0 0 0 13px !important;
+            padding: 0 6px !important;
+            font-size: 12px !important;
+            height: 26px !important;
+            min-height: 26px !important;
+            box-sizing: border-box !important;
+            line-height: 26px !important;
+            transform: none !important;
+        }
+
+        /* 提交按钮容器 */
+         .case-sticky-sidebar .wpforms-container .wpforms-submit-container {
+            flex: 0 0 auto !important;
+            min-width: 0 !important;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            float: none !important;
+            clear: none !important;
+            height: 24px !important;
+            align-self: center !important;
+        }
+
+        /* 提交按钮 */
+         html body .case-sticky-sidebar .wpforms-container button.wpforms-submit {
+            flex: 0 0 auto !important;
+            width: 77px !important;
+            min-width: 0 !important;
+            max-width: 77px !important;
+            padding: 0 4px !important;
+            margin: 0 !important;
+            position: static !important;
+            height: 24px !important;
+            min-height: 24px !important;
+            box-sizing: border-box !important;
+            font-size: 12px !important;
+            line-height: 24px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            letter-spacing: 0.3px !important;
+        }
+
+        /* 电话国旗下拉框防遮挡 */
+         .case-sticky-sidebar .wpforms-container .wpforms-field-phone {
+            position: relative !important;
+            z-index: 999 !important;
+        }
+         .case-sticky-sidebar .wpforms-container .iti__country-list,
+         .case-sticky-sidebar .wpforms-container .iti__dropdown-content,
+         .case-sticky-sidebar .wpforms-container .wpforms-smart-phone-field .dropdown-menu,
+         .case-sticky-sidebar .wpforms-container .wpforms-phone-flag-dropdown .iti__country-list,
+         .case-sticky-sidebar .wpforms-container .wpforms-field-phone .iti__country-list {
+            z-index: 9999 !important;
+            position: absolute !important;
+            max-height: 180px !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        /* ── captcha + submit 单行：侧边栏宽度有限，缩小输入框和按钮 ── */
+        .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
+        .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
+            flex: 0 0 70px !important;
+            width: 70px !important;
+            max-width: 70px !important;
+            margin-left: 13px !important;
+        }
+        .case-sticky-sidebar .wpforms-container button.wpforms-submit {
+            width: 77px !important;
+            max-width: 77px !important;
+            font-size: 12px !important;
+            letter-spacing: 0 !important;
+        }
+
+        /* ── Trust Card：Why Choose LISUN GROUP ── */
+        .trust-card {
+            background: #fff;
+            border: 1px solid #e8eaec;
+            border-radius: 10px;
+            padding: 16px 14px 10px;
+            margin-top: 3px;
+        }
+        .trust-title {
+            text-align: center;
+            font-size: var(--size-sm);
+            font-weight: 700;
+            color: #1a6fd4;
+            margin-bottom: 12px;
+        }
+        .trust-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 8px;
+        }
+        .trust-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .trust-icon {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .trust-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+        .trust-text {
+            min-width: 0;
+        }
+        .trust-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+            margin-bottom: 1px;
+        }
+        .trust-desc {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.35;
+        }
+
+        /* ── 窄屏表单微调 ── */
+        @media (max-width: 1279px) and (min-width: 1024px) {
+             .case-sticky-sidebar .wpforms-container .wpforms-field-captcha {
+                gap: 2px !important;
+            }
+             .case-sticky-sidebar .wpforms-container .wpforms-captcha-math {
+                gap: 2px !important;
+            }
+             .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
+             .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
+                flex: 0 0 65px !important;
+                width: 65px !important;
+                max-width: 65px !important;
+                margin-left: 2px !important;
+            }
+             .case-sticky-sidebar .wpforms-container button.wpforms-submit {
+                width: 56px !important;
+                max-width: 56px !important;
+                font-size: var(--size-xs) !important;
+            }
+        }
+
+        /* ===== Cases Grid (Default) ===== */
+        .case-grid {
+            background: #f8f9fa;
+            padding: 0 0 36px;
+        }
+        .cases-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+            transition: all 0.3s ease;
+        }
+        .case-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .case-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.11);
+        }
+        .card-link {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+        .card-image {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+            background: #f0f0f0;
+            flex-shrink: 0;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .case-card:hover .card-image img {
+            transform: scale(1.06);
+        }
+        .card-body {
+            padding: 12px 16px 14px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .card-country {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .flag-img {
+            width: 20px;
+            height: 14px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: inline-block;
+        }
+        .flag-emoji {
+            font-size: var(--size-md);
+            line-height: 1;
+        }
+        .flag-placeholder {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: var(--size-xs);
+        }
+        .country-name {
+            font-size: var(--size-sm);
+            font-weight: 700;
+            color: #1a6fd4;
+        }
+        .card-country-label {
+            color: #1a6fd4;
+            font-weight: 700;
+        }
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a6fd4;
+            margin: 0 0 6px;
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-desc {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            margin: 0 0 10px;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+        .card-date {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: var(--size-xs);
+            color: #999;
+            padding-top: 10px;
+            margin-top: auto;
+            border-top: 1px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+        /* Font Awesome icons — same as single-cases-old.php */
+        .card-date .fa {
+            font-size: 12px;
+            color: #999;
+        }
+        .card-date .fa::before {
+            margin-right: 4px;
+        }
+        .card-date .fa.time::before {
+            content: '\f073';
+        }
+        .card-date .bar_char.fa::before {
+            content: '\f080';
+        }
+
+        /* ===== Cases List View ===== */
+        .cases-container.list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .cases-container.list-view .case-card {
+            flex-direction: row;
+            align-items: stretch;
+        }
+        .cases-container.list-view .card-link {
+            flex-direction: row;
+            width: 100%;
+        }
+        .cases-container.list-view .card-image {
+            width: 240px;
+            height: auto;
+            min-height: 160px;
+            flex-shrink: 0;
+        }
+        .cases-container.list-view .card-body {
+            flex: 1;
+            padding: 16px 20px;
+            justify-content: center;
+        }
+        .cases-container.list-view .card-desc {
+            -webkit-line-clamp: 2;
+            max-width: 600px;
+        }
+        .cases-container.list-view .card-date {
+            margin-top: 10px;
+        }
+
+        /* ===== Pagination ===== */
+        .case-grid .pagination {
+            text-align: center;
+        }
+        .case-grid .nav-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .case-grid .page-numbers {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: var(--size-sm);
+            font-weight: 500;
+            color: #555;
+            text-decoration: none;
+            background: #fff;
+            transition: all 0.2s;
+        }
+        .case-grid .page-numbers:hover {
+            border-color: #1a6fd4;
+            color: #1a6fd4;
+            background: #f0f7ff;
+        }
+        .case-grid .page-numbers.current {
+            background: #1a6fd4;
+            color: #fff;
+            border-color: #1a6fd4;
+        }
+        .case-grid .page-numbers.dots {
+            border-color: transparent;
+            background: transparent;
+            min-width: 30px;
+            padding: 0;
+        }
+
+        /* =====================================================================
+           RESPONSIVE — mobile-first overrides (max-width breakpoints)
+           ===================================================================== */
+
+        /* ── ≤1200px: Tablet Landscape / Narrow Desktop ────────────────────── */
+        @media (max-width: 1200px) {
+            .cases-container:not(.list-view) {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .sidebar-column {
+                width: 260px;
+                flex: 0 0 260px;
+            }
+            .case-sticky-sidebar {
+                width: 260px;
+                flex: 0 0 260px;
+            }
+            .hero-right {
+                flex: 0 0 340px;
+                max-width: 340px;
+            }
+            .hero-left h1 { font-size: var(--font-size-hero-title-tablet); }
+            .card-image { height: 150px; }
+        }
+
+        /* ── ≤992px: Tablet Portrait ───────────────────────────────────────── */
+        @media (max-width: 992px) {
+            /* Hero */
+            .case-hero { padding: 20px 0 0; }
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 24px;
+            }
+            .hero-left,
+            .hero-right {
+                flex: 1 1 auto;
+                max-width: 100%;
+                width: 100%;
+            }
+            .hero-left > p { max-width: 100%; }
+            .hero-features {
+                justify-content: center;
+                gap: 24px;
+            }
+            .hero-left h1 { font-size: var(--font-size-hero-title-compact); }
+            .hero-right {
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            /* Layout: sidebar drops below main content */
+            .case-layout {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .case-main {
+                order: 1;
+                width: 100%;
+                min-width: 0;
+            }
+            .sidebar-column {
+                order: 2;
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .case-sticky-sidebar {
+                position: static;
+                width: 100%;
+                flex: 0 0 auto;
+            }
+
+            /* Toolbar — sticky on mobile */
+            .case-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 12px 0 10px;
+                position: sticky;
+                top: 0;
+                z-index: 500;
+                background: #fff;
+                border-bottom: 1px solid #e8eaec;
+            }
+            .toolbar-search {
+                max-width: 100%;
+                flex: 1 1 auto;
+            }
+            .toolbar-filters {
+                justify-content: flex-start;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            .toolbar-filters select {
+                flex: 1 1 calc(50% - 4px);
+                min-width: 140px;
+            }
+            .toolbar-view {
+                align-self: flex-end;
+            }
+
+            /* Cards */
+            .case-card:hover { transform: none; } /* disable hover lift on touch */
+            .case-card:hover .card-image img { transform: none; }
+            .card-image { height: 150px; }
+            .card-body { padding: 10px 12px 12px; }
+
+            /* List view */
+            .cases-container.list-view .card-image {
+                width: 200px;
+                min-width: 200px;
+            }
+
+            /* Trust card */
+            .trust-card {
+                margin-top: 10px;
+                padding: 14px 12px 10px;
+            }
+
+            /* Timeline: reduce dots on smaller grids */
+            .timeline-track { gap: 12px; padding: 8px 0; }
+            .timeline-dot { width: 12px; height: 12px; }
+
+            /* Form captcha — compact but legible */
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha {
+                gap: 2px !important;
+            }
+            html body .case-sticky-sidebar .wpforms-container .wpforms-captcha-math {
+                gap: 2px !important;
+                flex: 0 1 auto !important;
+            }
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-question,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-equation span,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-math > span,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha > span,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha label.wpforms-captcha-equation {
+                padding: 0 1px !important;
+                font-size: var(--size-xs) !important;
+                line-height: 28px !important;
+            }
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
+                flex: 0 0 60px !important;
+                width: 60px !important;
+                max-width: 60px !important;
+                margin-left: 2px !important;
+                padding: 0 4px !important;
+                font-size: var(--size-xs) !important;
+            }
+            html body .case-sticky-sidebar .wpforms-container button.wpforms-submit {
+                width: 60px !important;
+                max-width: 60px !important;
+                font-size: var(--size-xs) !important;
+                letter-spacing: 0 !important;
+                padding: 0 2px !important;
+                margin-left: 2px !important;
+            }
+        }
+
+        /* ── ≤768px: Large Phones / Small Tablets ──────────────────────────── */
+        @media (max-width: 768px) {
+            /* Hero — tighter */
+            .case-hero { padding: 16px 0 0; }
+            .hero-inner { gap: 20px; }
+            .hero-left h1 { font-size: var(--font-size-hero-title-mobile); }
+            .hero-left > p { font-size: var(--size-xs); margin-bottom: 14px; }
+            .hero-features { gap: 18px; }
+            .feature-icon { width: 38px; height: 38px; }
+            .feature-icon svg { width: 19px; height: 19px; }
+            .feature-text strong { font-size: var(--size-xs); }
+            .feature-text span { font-size: 10px; }
+            .hero-right { max-width: 100%; }
+
+            /* Toolbar */
+            .case-toolbar { gap: 8px; padding: 12px 0 6px; }
+            .toolbar-search input { height: 38px; font-size: var(--size-sm); padding: 0 10px 0 34px; }
+            .toolbar-filters select { height: 38px; font-size: var(--size-sm); padding: 0 28px 0 10px; }
+            .view-btn { width: 38px; height: 38px; }
+            .view-btn svg { width: 16px; height: 16px; }
+
+            /* Cards — single column for true readability */
+            .cases-container:not(.list-view) {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .case-card { border-radius: 8px; }
+            .card-link { flex-direction: row; } /* horizontal card on phone */
+            .card-image {
+                width: 140px;
+                min-width: 140px;
+                height: auto;
+                min-height: 120px;
+                flex-shrink: 0;
+            }
+            .card-body {
+                padding: 10px 12px 10px;
+                justify-content: flex-start;
+            }
+            .card-title {
+                font-size: var(--size-xs);
+                -webkit-line-clamp: 2;
+                margin-bottom: 4px;
+            }
+            .card-desc {
+                font-size: var(--size-sm);
+                -webkit-line-clamp: 2;
+                margin-bottom: 6px;
+            }
+            .card-date {
+                font-size: 11px;
+                padding-top: 6px;
+                margin-top: auto;
+            }
+            .card-country-label { font-size: var(--size-xs); }
+
+            /* List view on phone — stack vertically (image top) */
+            .cases-container.list-view .card-link {
+                flex-direction: column;
+            }
+            .cases-container.list-view .card-image {
+                width: 100%;
+                min-width: 0;
+                height: 180px;
+            }
+            .cases-container.list-view .card-body {
+                padding: 12px 14px 14px;
+            }
+            .cases-container.list-view .card-desc {
+                -webkit-line-clamp: 3;
+                max-width: 100%;
+            }
+
+            /* Toolbar filters */
+            .toolbar-filters { flex-wrap: wrap; }
+            .toolbar-filters select { flex: 1 1 calc(50% - 4px); }
+
+            /* Pagination — compact + wrap-friendly */
+            .case-grid .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 4px;
+            }
+            .case-grid .page-numbers {
+                min-width: 34px;
+                height: 34px;
+                padding: 0 10px;
+                font-size: var(--size-sm);
+                border-radius: 5px;
+            }
+
+            /* Timeline */
+            .timeline-divider { margin-bottom: 12px; }
+            .timeline-track { gap: 10px; padding: 6px 0; }
+
+            /* Trust card — single column */
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .trust-title { font-size: var(--size-xs); margin-bottom: 10px; }
+            .trust-label { font-size: 12px; }
+            .trust-desc { font-size: 11px; }
+
+            /* Form — ensure inputs don't get cut off */
+             .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
+             .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
+                margin-left: 6px !important;
+            }
+             .case-sticky-sidebar .wpforms-container input[type="tel"] {
+                padding-left: 51px !important;
+            }
+             .case-sticky-sidebar .wpforms-container .iti__country-list {
+                left: 0 !important;
+                right: auto !important;
+                max-width: 260px !important;
+            }
+        }
+
+        /* ── ≤480px: Mobile Portrait ───────────────────────────────────────── */
+        @media (max-width: 480px) {
+            /* Hero */
+            .hero-inner { gap: 16px; }
+            .hero-left h1 { font-size: var(--size-lg); }
+            .hero-left > p { font-size: 11px; }
+            .hero-features {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .feature-item { gap: 4px; }
+            .feature-icon { width: 34px; height: 34px; }
+            .feature-icon svg { width: 17px; height: 17px; }
+            .feature-text strong { font-size: 11px; }
+            .feature-text span { font-size: 10px; }
+
+            /* Toolbar — full-width selects stack */
+            .toolbar-filters select {
+                flex: 1 1 100%;
+            }
+            .toolbar-view { align-self: center; }
+
+            /* Cards */
+            .cases-container:not(.list-view) { gap: 12px; }
+            .card-image {
+                width: 120px;
+                min-width: 120px;
+                min-height: 100px;
+            }
+            .card-body { padding: 8px 10px 8px; }
+            .card-title { font-size: 11px; }
+            .card-desc { font-size: var(--size-xs); -webkit-line-clamp: 2; }
+            .card-date { font-size: 10px; padding-top: 5px; }
+
+            /* List view */
+            .cases-container.list-view { gap: 12px; }
+            .cases-container.list-view .card-image { height: 150px; }
+            .cases-container.list-view .card-body { padding: 10px 12px 12px; }
+
+            /* Pagination */
+            .case-grid .page-numbers {
+                min-width: 30px;
+                height: 30px;
+                padding: 0 8px;
+                font-size: var(--size-xs);
+            }
+
+            /* Trust card */
+            .trust-card { padding: 12px 10px 8px; }
+
+            /* Form captcha — absolute minimum legible sizes */
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-question,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-equation span,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha .wpforms-captcha-math > span,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha > span,
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha label.wpforms-captcha-equation {
+                font-size: 11px !important;
+                padding: 0 !important;
+            }
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
+            html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
+                flex: 0 0 50px !important;
+                width: 50px !important;
+                max-width: 50px !important;
+            }
+            html body .case-sticky-sidebar .wpforms-container button.wpforms-submit {
+                width: 52px !important;
+                max-width: 52px !important;
+                font-size: 11px !important;
+            }
+
+            /* Breadcrumb */
+        .breadcrumb_info h1 { font-size: var(--size-lg); }
+        }
+
+        /* ── ≤380px: Very Small Phones ─────────────────────────────────────── */
+        @media (max-width: 380px) {
+            .hero-left h1 { font-size: var(--size-md); }
+            .hero-features { gap: 8px; }
+            .feature-item { gap: 2px; }
+            .feature-icon { width: 30px; height: 30px; }
+            .feature-icon svg { width: 15px; height: 15px; }
+            .feature-text strong { font-size: 10px; }
+            .feature-text span { font-size: 9px; }
+
+            /* Cards: image on top (vertical card) when too narrow for side-by-side */
+            .card-link {
+                flex-direction: column;
+            }
+            .card-image {
+                width: 100%;
+                min-width: 0;
+                height: 160px;
+            }
+            .card-body { padding: 10px 12px 12px; }
+
+            /* List view */
+            .cases-container.list-view .card-image { height: 140px; }
+
+            /* Pagination — even smaller */
+            .case-grid .nav-links { gap: 3px; }
+            .case-grid .page-numbers {
+                min-width: 28px;
+                height: 28px;
+                padding: 0 7px;
+                font-size: 11px;
+                border-radius: 4px;
+            }
+
+            /* Toolbar */
+            .toolbar-search input { height: 36px; font-size: var(--size-xs); padding-left: 30px; }
+            .toolbar-filters select { height: 36px; font-size: var(--size-xs); }
+            .view-btn { width: 36px; height: 36px; }
+        }

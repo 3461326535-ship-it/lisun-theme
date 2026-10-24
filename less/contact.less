@@ -1,0 +1,170 @@
+@import "p/base.less";
+@import "p/font.less";
+@import "p/header.less";
+@import "p/footer.less";
+@import "p/breadcrumb.less";
+@import "p/message.less";
+
+.contact_info {
+  .content_wrap {
+    .left_wrap {
+      width: 50%;
+      float: left;
+      padding: 60px 20px 60px 1%;
+
+      h3 {
+        width: 100%;
+        float: left;
+        padding-bottom: 80px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      img {
+        float: left;
+        width: 100%;
+      }
+    }
+
+    .right_wrap {
+      width: 50%;
+      float: right;
+      padding: 60px 1% 60px 20px;
+    }
+  }
+}
+
+.address_info {
+  .content_wrap {
+    padding-bottom: 60px;
+
+    .list {
+      width: 50%;
+      float: left;
+      padding: 36px 175px 28px 0;
+      border-bottom: 1px solid #e8e8e8;
+
+      h4 {
+        font-size: 18px;
+        font-weight: normal;
+        padding-bottom: 24px;
+        width: 100%;
+        float: left;
+      }
+
+
+
+      p {
+        float: left;
+        color: #666;
+        line-height: 24px;
+        padding-left: 38px;
+        padding-bottom: 6px;
+        padding-top: 6px;
+        width: 50%;
+      }
+
+      p.address,
+      p.email {
+        width: 100%;
+      }
+
+      p.qq,
+      p.wechat {
+        padding-left: 0;
+
+        a {
+          padding-left: 15px;
+        }
+      }
+
+      p.wechat {
+        position: relative;
+
+        img {
+          position: absolute;
+          width: auto;
+          height: 100px;
+          bottom: 0;
+          position: absolute;
+          left: 0;
+          right: 0;
+          margin: auto;
+          overflow: hidden;
+          opacity: 0;
+        }
+      }
+
+      p.wechat:hover {
+        color: #ebd9d9;
+
+        img {
+          z-index: 99;
+          opacity: 1;
+          transform: translateY(-25%);
+          -ms-transform: translateY(-25%);
+          -webkit-transform: translateY(-25%);
+          -webkit-transform-origin: 0 0 0;
+          -moz-transform-origin: 0 0 0;
+          transform-origin: 0 0 0;
+          -webkit-transition: all .5s ease 0s;
+          -moz-transition: all .5s ease 0s;
+          transition: all .5s ease 0s;
+        }
+      }
+
+      p.wechat,
+      p.qq {
+        display: none;
+
+        svg {
+          margin-bottom: 2px;
+          margin-left: 20px;
+        }
+      }
+
+      p:before {
+        position: absolute;
+        left: 0;
+        top: 6px;
+        font-size: 19px;
+        color: #08c;
+      }
+
+      .address:before {
+        content: "\f015";
+      }
+
+      .tel:before {
+        content: "\f095";
+      }
+
+      .email:before {
+        content: "\f003";
+      }
+
+      // .qq:before {
+      //   content: "\f1d6";
+      // }
+
+      // .wechat:before {
+      //   content: "\f1d7";
+      // }
+    }
+
+    .list:first-child {
+      line-height: 24px;
+
+      p.wechat,
+      p.qq {
+        display: block;
+      }
+
+      p.email {
+        width: 50%;
+      }
+    }
+  }
+}
+
+@import "m/contact.less";

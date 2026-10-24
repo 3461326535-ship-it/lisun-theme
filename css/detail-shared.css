@@ -1,0 +1,411 @@
+/* ============================================================
+   Detail page shared styles (cases / applications / news)
+   Extracted from single-cases.php, single-applications.php,
+   single-news.php to remove duplicated CSS.
+   The wrapper element carries class "detail_tabs" in addition to
+   its page-specific class (case_detail_tabs / application_detail_tabs /
+   news_detail_tabs).
+   ============================================================ */
+
+/* ── Right-side tab module ── */
+.detail_tabs{position:relative!important;overflow:visible!important}
+.detail_tabs .right_header_sticky{display:block!important;visibility:visible!important;opacity:1!important;position:sticky!important;top:115px!important;z-index:999!important;background:#fff!important;padding:15px 0 8px!important;margin:0 0 10px!important;width:100%!important;min-height:44px!important;clear:both!important;float:none!important;overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch!important}
+.detail_tabs .tab_nav{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex-wrap:nowrap!important;gap:3px!important;margin:0!important;padding:4px!important;list-style:none!important;background:#f1f5f9!important;border-radius:10px!important;width:auto!important;min-width:max-content!important;float:none!important}
+.detail_tabs .tab_nav li{display:flex!important;align-items:center!important;gap:5px!important;margin:0!important;padding:7px 14px!important;color:#64748b!important;background:transparent!important;border:0!important;border-radius:7px!important;cursor:pointer!important;font-size: var(--font-size-detail-control)!important;font-weight:700!important;line-height:1.2!important;white-space:nowrap!important;flex-shrink:0!important;float:none!important;transition:background .2s ease,color .2s ease,box-shadow .2s ease!important}
+.detail_tabs .tab_nav li:hover{background:rgba(255,255,255,.7)!important;color:#334155!important}
+.detail_tabs .tab_nav li.active{background:#FFFFFF!important;color:#0088cc!important;box-shadow:0 1px 6px rgba(0,136,204,.12)!important}
+.detail_tabs .tab_nav a{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none}
+.detail_tabs .tab-icon{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.detail_tabs .tab_panel{display:none}
+.detail_tabs .tab_panel.active{display:block}
+.detail_tabs .tab_panel .rich_text{word-break:break-word}
+.detail_tabs .case_title_info,
+.detail_tabs .application_title_info,
+.detail_tabs .news_title_info {
+    display:block!important;
+    width:100%!important;
+    margin:0 0 10px!important;
+    padding:0!important;
+    clear:both!important;
+    overflow:visible!important;
+}
+.detail_tabs .case_title_info h1,
+.detail_tabs .application_title_info h1,
+.detail_tabs .news_title_info h1 {
+    /* 2026-10-12: Keep detail-page H1 at the existing 20px size even when
+       the page wrapper does not include the legacy .right_wrap class. */
+    font-size: var(--font-size-page-title) !important;
+    margin:6px 0 0!important;
+    padding:0!important;
+    /* Match the production detail-page title line box (20px text / 22px line). */
+    line-height:22px!important;
+}
+.detail_tabs .case_title_info span,
+.detail_tabs .application_title_info span,
+.detail_tabs .news_title_info span {
+    margin-top:0!important;
+    margin-bottom:6px!important;
+}
+.detail_tabs .right_header_sticky {
+    margin-top:0!important;
+    margin-bottom:10px!important;
+}
+.detail_tabs .tab_panels {
+    display:block!important;
+    width:100%!important;
+    clear:both!important;
+    margin:0!important;
+    padding:0!important;
+}
+
+/* --------------------------------------------------------------------------
+ * Detail-page typography parity
+ * The production detail templates use 13px body/table text. The new shared
+ * token resolves to 14px on the test theme, so scope the legacy values to
+ * detail content only and leave navigation/forms/colours unchanged.
+ * ------------------------------------------------------------------------ */
+.detail_tabs .rich_text p,
+.detail_tabs .rich_text p a,
+.detail_tabs .rich_text li,
+.detail_tabs .rich_text li a,
+.detail_tabs .rich_text table,
+.detail_tabs .rich_text table tr th,
+.detail_tabs .rich_text table tr td,
+.detail_tabs .rich_text table tr td p {
+    font-size:var(--font-size-content) !important;
+}
+.detail_tabs .rich_text h2:not(.toc-heading) {
+    font-size:var(--font-size-detail-subtitle);
+}
+
+/* ── Body table enhancement (copy / download / fullscreen) ── */
+#tab-content .rich_text .table-wrapper{position:relative;margin:20px 0;border:1px solid #e0e0e0;border-radius:6px;background:#fff;overflow:hidden}
+#tab-content .rich_text .table-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 12px;background:#f8f9fa;border-bottom:1px solid #e0e0e0;border-radius:6px 6px 0 0}
+#tab-content .rich_text .table-toolbar button{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;font-size: var(--font-size-detail-control);color:#555;background:#fff;border:1px solid #d0d0d0;border-radius:4px;cursor:pointer;transition:all .2s ease;line-height:1.4}
+#tab-content .rich_text .table-toolbar button:hover{background:#f0f0f0;border-color:#bbb;color:#333}
+#tab-content .rich_text .table-toolbar button:active{background:#e8e8e8}
+#tab-content .rich_text .table-toolbar svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+#tab-content .rich_text .table-scroll-container{overflow-x:hidden;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c0c0c0 #f0f0f0}
+#tab-content .rich_text .table-scroll-container::-webkit-scrollbar{height:8px}
+#tab-content .rich_text .table-scroll-container::-webkit-scrollbar-track{background:#f0f0f0;border-radius:4px}
+#tab-content .rich_text .table-scroll-container::-webkit-scrollbar-thumb{background:#c0c0c0;border-radius:4px}
+#tab-content .rich_text .table-scroll-container::-webkit-scrollbar-thumb:hover{background:#a0a0a0}
+#tab-content .rich_text .table-scroll-container table{width:100%;min-width:100%;border-collapse:collapse;border-spacing:0;font-size:var(--font-size-content) !important;line-height:1.5;margin:0}
+#tab-content .rich_text .table-scroll-container table thead{background:#f5f7fa}
+#tab-content .rich_text .table-scroll-container table th,#tab-content .rich_text .table-scroll-container table td{padding:8px 10px;text-align:left;border-bottom:1px solid #e8e8e8;white-space:normal;word-break:break-word;vertical-align:middle;min-width:90px}
+#tab-content .rich_text .table-scroll-container table tr th,#tab-content .rich_text .table-scroll-container table tr td,#tab-content .rich_text .table-scroll-container table tr td p{font-size:var(--font-size-content) !important}
+.rich_text .table-scroll-container table tr th,.rich_text .table-scroll-container table tr td,.rich_text .table-scroll-container table tr td p{font-size:var(--font-size-content) !important}
+#tab-content .rich_text .table-scroll-container table th{font-weight:600;color:#333;border-bottom:2px solid #0088cc;position:sticky;top:0;background:#f5f7fa;z-index:10}
+#tab-content .rich_text .table-scroll-container table tbody tr:hover{background:#f8fbfd}
+#tab-content .rich_text .table-scroll-container table tbody tr:last-child td{border-bottom:none}
+#tab-content .rich_text .table-wrapper:fullscreen,#tab-content .rich_text .table-wrapper:-webkit-full-screen,#tab-content .rich_text .table-wrapper:-moz-full-screen,#tab-content .rich_text .table-wrapper:-ms-fullscreen{width:100vw!important;height:100vh!important;border-radius:0;display:flex;flex-direction:column;background:#fff;padding:0}
+#tab-content .rich_text .table-wrapper:fullscreen .table-scroll-container,#tab-content .rich_text .table-wrapper:-webkit-full-screen .table-scroll-container,#tab-content .rich_text .table-wrapper:-moz-full-screen .table-scroll-container,#tab-content .rich_text .table-wrapper:-ms-fullscreen .table-scroll-container{flex:1;overflow:auto;max-height:calc(100vh - 50px)}
+#tab-content .rich_text .table-wrapper:fullscreen .table-scroll-container table,#tab-content .rich_text .table-wrapper:-webkit-full-screen .table-scroll-container table,#tab-content .rich_text .table-wrapper:-moz-full-screen .table-scroll-container table,#tab-content .rich_text .table-wrapper:-ms-fullscreen .table-scroll-container table{min-width:auto;width:100%}
+#tab-content .rich_text .table-wrapper:fullscreen .table-toolbar,#tab-content .rich_text .table-wrapper:-webkit-full-screen .table-toolbar,#tab-content .rich_text .table-wrapper:-moz-full-screen .table-toolbar,#tab-content .rich_text .table-wrapper:-ms-fullscreen .table-toolbar{border-radius:0;padding:12px 20px;flex-shrink:0}
+#tab-content .rich_text .table-wrapper:fullscreen .table-toolbar button[data-action="fullscreen"],#tab-content .rich_text .table-wrapper:-webkit-full-screen .table-toolbar button[data-action="fullscreen"],#tab-content .rich_text .table-wrapper:-moz-full-screen .table-toolbar button[data-action="fullscreen"],#tab-content .rich_text .table-wrapper:-ms-fullscreen .table-toolbar button[data-action="fullscreen"]{background:#0088cc;color:#fff;border-color:#0088cc}
+.copy-toast{position:fixed;top:20px;right:20px;padding:10px 18px;background:#28a745;color:#fff;border-radius:4px;font-size: var(--size-sm);z-index:100000;opacity:0;transform:translateY(-10px);transition:all .3s ease;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.copy-toast.show{opacity:1;transform:translateY(0)}
+@media screen and (max-width: 767px){#tab-content .rich_text .table-scroll-container{overflow-x:auto}#tab-content .rich_text .table-scroll-container table{min-width:640px}#tab-content .rich_text .table-toolbar{justify-content:flex-start;overflow-x:auto}#tab-content .rich_text .table-toolbar button{flex-shrink:0;padding:5px 10px}}
+
+/* ── Related-content cards ── */
+.detail_tabs .related_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.detail_tabs .related_item{display:block;min-width:0;overflow:hidden;box-sizing:border-box;border:1px solid #e8eaec;border-radius:10px;padding:14px;background:#fff;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.detail_tabs .related_item:hover{border-color:#d5dbe1;box-shadow:0 3px 12px rgba(15,23,42,.06);transform:translateY(-1px)}
+.detail_tabs .related_item a{display:block;color:inherit;text-decoration:none}
+.detail_tabs .related_item img{width:100%;aspect-ratio:1/1;height:auto;display:block;object-fit:cover;background:#f5f5f5;border-radius:6px}
+.detail_tabs .related_item h2{margin:12px 0 0;font-size: var(--size-md);line-height:1.45;font-weight:600;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+.detail_tabs .related_item h2:hover{color:#08c}
+.detail_tabs .related_standards .standard_item{background:transparent;border:1px solid #e8eaec;border-radius:10px;padding:18px 22px;margin-bottom:12px;transition:border-color .25s ease,box-shadow .25s ease}
+.detail_tabs .related_standards .standard_item:hover{border-color:#d5dbe1;box-shadow:0 3px 12px rgba(15,23,42,.06)}
+.detail_tabs .related_standards .standard_item a{color:#1f2937;font-size: var(--size-md);font-weight:600;line-height:1.5;text-decoration:none}
+.detail_tabs .related_standards .standard_item a:hover{color:#08c}
+.detail_tabs .related_standards .standard_excerpt{margin-top:8px;color:#666;font-size: var(--size-sm);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.detail_tabs .related_applications .application_item{display:flex;align-items:center;gap:20px;border:1px solid #e8eaec;border-radius:10px;padding:18px 22px;margin-bottom:14px;background:#fff;transition:border-color .25s ease,box-shadow .25s ease}
+.detail_tabs .related_applications .application_item:hover{border-color:#d5dbe1;box-shadow:0 3px 12px rgba(15,23,42,.06)}
+.detail_tabs .related_applications .application_thumb{width:120px;max-width:120px;flex-shrink:0;background:#f5f5f5;overflow:hidden;aspect-ratio:4 / 3}
+.detail_tabs .related_applications .application_thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.detail_tabs .related_applications .application_body{flex:1;min-width:0}
+.detail_tabs .related_applications h2{margin:0 0 8px;font-size: var(--size-md);font-weight:600;line-height:1.5}
+.detail_tabs .related_applications h2 a{color:#1f2937;text-decoration:none}
+.detail_tabs .related_applications h2 a:hover{color:#08c}
+.detail_tabs .related_applications p{margin:0;color:#666;font-size: var(--size-sm);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.detail_tabs .related_articles .article_item{display:flex;align-items:center;gap:20px;border:1px solid #e8eaec;border-radius:10px;padding:18px 22px;margin-bottom:14px;background:#fff;transition:border-color .25s ease,box-shadow .25s ease}
+.detail_tabs .related_articles .article_item:hover{border-color:#d5dbe1;box-shadow:0 3px 12px rgba(15,23,42,.06)}
+.detail_tabs .related_articles .article_thumb{width:120px;max-width:120px;flex-shrink:0;background:#f5f5f5;overflow:hidden;aspect-ratio:4 / 3}
+.detail_tabs .related_articles .article_thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.detail_tabs .related_articles .article_body{flex:1;min-width:0}
+.detail_tabs .related_articles h2{margin:0 0 8px;font-size: var(--size-md);font-weight:600;line-height:1.5}
+.detail_tabs .related_articles h2 a{color:#1f2937;text-decoration:none}
+.detail_tabs .related_articles h2 a:hover{color:#08c}
+.detail_tabs .related_articles p{margin:0;color:#666;font-size: var(--size-sm);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 2026-10-12: Reserve product-card space before lazy images arrive to prevent CLS. */
+.detail_tabs .product_info .content_wrap .list > a{display:block!important;aspect-ratio:1/1;overflow:hidden}
+.detail_tabs .product_info .content_wrap .list > a img{width:100%!important;height:100%!important;display:block!important;object-fit:contain}
+/* Keep application detail cards in a deterministic four-column row grid.
+ * The production page uses block cards, but the cards are laid out in rows;
+ * floats allow a taller card to push later cards into a masonry-like gap. */
+.application_info .right_wrap.detail_tabs .product_info .content_wrap{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:flex-start!important;
+}
+.application_info .right_wrap.detail_tabs .product_info .content_wrap .list{
+    display:block!important;
+    width:25%!important;
+    float:none!important;
+    flex:0 0 25%!important;
+    padding:20px 1% 0!important;
+    box-sizing:border-box!important;
+}
+@media(max-width:1000px){.application_info .right_wrap.detail_tabs .product_info .content_wrap .list{width:50%!important;flex-basis:50%!important}}
+
+/* ── Left sidebar enquiry form module ── */
+.left_right_wrap{padding-top:10px!important}
+@media(min-width:768px){.left_right_wrap > .content_wrap{display:flex!important;flex-direction:row!important;align-items:stretch!important;flex-wrap:wrap!important;width:100%!important;max-width:1320px!important;margin:0 auto!important;padding:0 20px!important;box-sizing:border-box!important;overflow:visible!important;position:static!important;gap:0!important}.left_right_wrap > .content_wrap>.right_wrap{padding:20px!important}}
+.left_right_wrap > .content_wrap{overflow:visible!important}
+.left_right_wrap > .content_wrap>.left_wrap.sidebar{order:1!important;position:sticky!important;top:105px!important;width:30%!important;min-width:256px!important;max-width:336px!important;flex:0 0 30%!important;float:none!important;align-self:flex-start!important;min-height:auto!important;overflow:visible!important;box-sizing:border-box!important;z-index:100!important;padding:20px 20px 10px 20px!important}
+.left_right_wrap > .content_wrap>.right_wrap{order:2!important;width:auto!important;flex:1 1 0!important;min-width:0!important;float:none!important;box-sizing:border-box!important;display:block!important;column-gap:0!important;row-gap:0!important}
+/* ── Archive cards: flex grid inside right_wrap ── */
+.left_right_wrap .right_wrap{display:flex!important;flex-wrap:wrap!important;column-gap:30px!important;row-gap:34px!important}
+.left_right_wrap > .content_wrap > .right_wrap{display:block!important;column-gap:0!important;row-gap:0!important}
+.left_right_wrap.standards_archive_info > .content_wrap > .right_wrap{display:flex!important;flex-wrap:wrap!important;column-gap:30px!important;row-gap:34px!important}
+.left_right_wrap.product_info > .content_wrap > .right_wrap{display:flex!important;flex-wrap:wrap!important;column-gap:30px!important;row-gap:34px!important}
+.left_right_wrap.application_info > .content_wrap > .right_wrap:not(.detail_tabs){display:flex!important;flex-wrap:wrap!important;column-gap:30px!important;row-gap:34px!important}
+.left_right_wrap.product_info > .content_wrap > .right_wrap .list,.left_right_wrap.standards_info > .content_wrap > .right_wrap .list,.left_right_wrap.application_info > .content_wrap > .right_wrap:not(.detail_tabs) .list{flex:0 0 calc(33.333% - 20px)!important;width:auto!important;float:none!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+.left_right_wrap .right_wrap .pagination,.left_right_wrap .right_wrap .nav-links,.left_right_wrap .right_wrap .navigation{flex:0 0 100%!important;width:100%!important;float:none!important;padding-left:0!important}
+@media(max-width:1024px){.left_right_wrap .right_wrap .list{flex:0 0 calc(50% - 15px)!important}}
+@media(max-width:400px){.left_right_wrap .right_wrap .list{flex:0 0 100%!important}}
+@media(min-width:768px) and (max-width:1024px){.detail_tabs .related_grid{grid-template-columns:1fr!important}.detail_tabs .related_item a{display:grid!important;grid-template-columns:120px minmax(0,1fr)!important;gap:16px!important;align-items:center!important}.detail_tabs .related_item img{width:120px!important;max-width:120px!important}.detail_tabs .related_item h2{margin:0!important;font-size:15px!important;line-height:1.45!important;min-width:0!important}}
+.left_wrap.sidebar .img_info{width:100%!important;margin:0 0 14px!important;line-height:0!important;box-sizing:border-box!important}
+.left_wrap.sidebar .img_info img{width:100%!important;height:auto!important;display:block!important;border:2px solid #08c!important;box-sizing:border-box!important}
+.left_wrap.sidebar .message_form{margin:0 0 14px;clear:both;position:static!important;top:auto!important;z-index:auto!important;padding-top:0!important}
+/* Keep the enquiry form at its natural height.  The old CLS reservation made
+ * the application sidebar retain a large empty block below the submit row. */
+.left_wrap.sidebar .message_form .formwrap,
+.left_wrap.sidebar .message_form .leave_form{min-height:0;box-sizing:border-box}
+
+/* 2026-10-12: Reserve the right-side rich-text caption before its image paints.
+ * The application detail wrapper is the CLS-attributed node, while the actual
+ * late-changing child is the 400x400 image inside .wp-caption.  The legacy
+ * .rich_text div.aligncenter rule expands that caption to 100%, so reserve the
+ * image box plus its caption line explicitly. */
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption{
+    display:block!important;
+    width:100%!important;
+    min-height:430px!important;
+    box-sizing:border-box!important;
+}
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption img{
+    display:block!important;
+    width:400px!important;
+    max-width:100%!important;
+    height:auto!important;
+    aspect-ratio:1 / 1;
+    object-fit:contain;
+    margin-left:auto!important;
+    margin-right:auto!important;
+}
+.left_wrap.sidebar .message_form .formwrap{padding:14px 18px;border:1px solid #eaeaea;border-radius:4px;border-top:4px solid #08c;background:#fff}
+.left_wrap.sidebar .message_form .leave_form{padding:14px 18px 0;border:1px solid #eaeaea;border-radius:4px;border-top:4px solid #08c;background:#fff}
+.left_wrap.sidebar .message_form .formwrap h3,
+.left_wrap.sidebar .message_form .leave_form h3,
+.left_wrap.sidebar .message_form .form-title-neon-target{position:relative!important;display:block!important;isolation:isolate!important;margin:0 0 10px!important;padding:8px 0!important;color:#0088cc!important;font-size: var(--font-size-form-title)!important;font-weight:600!important;text-align:center!important;border:0!important;border-radius:10px!important}
+.left_wrap.sidebar .message_form .form-title-neon-target .form-neon-box{position:absolute!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;pointer-events:none!important;z-index:1!important;width:251px!important;max-width:100%!important;height:36px!important;overflow:visible!important}
+.left_wrap.sidebar .message_form .form-title-neon-target .form-neon-rect{fill:none!important;stroke:#0088cc!important;stroke-width:2.5!important;stroke-dasharray:70 240!important;stroke-linecap:round!important;stroke-linejoin:round!important;rx:8px!important;ry:8px!important;filter:drop-shadow(0 0 5px rgba(0,136,204,.65))!important;animation:formNeonFlow 2.4s linear infinite!important}
+.left_wrap.sidebar .message_form .form-title-neon-target .form-title-text{position:relative!important;z-index:2!important;color:#0088cc!important}
+@keyframes formNeonFlow{0%{stroke-dashoffset:310}100%{stroke-dashoffset:0}} .left_wrap.sidebar .message_form .wpforms-submit{background:#0088CC!important;border-radius:50px!important;color:#fff!important;padding:7px 15px!important}
+.left_wrap.sidebar .sns_share_wrap{display:block!important;visibility:visible!important;opacity:1!important;clear:both!important;margin-top:10px!important;padding-top:10px!important;padding-left:2px!important;border-top:none!important;position:relative!important;min-height:48px!important}
+.left_wrap.sidebar .sns_share_wrap .sharethis-inline-share-buttons{display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap!important;gap:4px!important;justify-content:flex-start!important}
+.left_wrap.sidebar .sns_share_wrap .sharethis-inline-share-buttons[style*="display: none"]{display:flex!important}
+.left_wrap.sidebar .sns_share_wrap .sharethis-inline-share-buttons>*{flex-shrink:0!important;display:inline-block!important}
+.left_wrap.sidebar .sns_share_wrap [id^="st-"] .st-btn,.left_wrap.sidebar .sns_share_wrap .st-btn{margin-left:3px!important;margin-right:3px!important}
+.left_wrap.sidebar .message_form .wpforms-form,
+.left_wrap.sidebar .message_form .wpforms-form *,
+.left_wrap.sidebar .message_form .wpforms-field-container,
+.left_wrap.sidebar .message_form .wpforms-field-container *,
+.left_wrap.sidebar .message_form input,
+.left_wrap.sidebar .message_form textarea,
+.left_wrap.sidebar .message_form select,
+.left_wrap.sidebar .message_form button,
+.left_wrap.sidebar .message_form .wpforms-submit{font-size: var(--font-size-content)!important}
+.left_wrap.sidebar .message_form div.wpforms-container-full{margin:0px auto!important}
+.left_wrap.sidebar .message_form .wpforms-field{padding:2px 0!important;clear:both!important}
+.left_wrap.sidebar .message_form .wpforms-field-medium{height:37px!important;font-size: var(--font-size-content)!important}
+.left_wrap.sidebar .message_form textarea.wpforms-field-medium{height:105px!important}
+.left_wrap.sidebar .message_form .wpforms-field-captcha{display:flex!important;align-items:center!important;gap:8px!important;clear:both!important;width:100%!important;margin-top:18px!important}
+.left_wrap.sidebar .message_form .wpforms-captcha-math{display:flex!important;align-items:center!important;gap:6px!important;position:static!important;top:auto!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;z-index:999!important;font-size: var(--font-size-content)!important;line-height:34px!important}
+.left_wrap.sidebar .message_form .wpforms-captcha-equation{position:static!important;top:auto!important;display:inline-flex!important;align-items:center!important;flex-shrink:0!important;font-size: var(--font-size-content)!important;line-height:34px!important}
+.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:90px!important;height:37px!important;font-size: var(--font-size-content)!important;flex:0 0 90px!important}
+.left_wrap.sidebar .message_form .wpforms-submit-container{padding:0!important;clear:none!important;position:static!important;width:auto!important;float:none!important;z-index:9999!important;text-align:right!important;flex:0 0 auto!important;margin:0!important}
+.left_wrap.sidebar .message_form .wpforms-submit-container button,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{position:static!important;top:auto!important;width:98px!important;height:34px!important;line-height:34px!important;padding:0!important;border-radius:34px!important;background:#08c!important;border:none!important;color:#fff!important;font-size: var(--font-size-content)!important;cursor:pointer!important;margin:0!important}
+.left_wrap.sidebar .message_form .wpforms-field-captcha{flex-wrap:nowrap!important;min-width:0!important;overflow:visible!important}
+.left_wrap.sidebar .message_form .wpforms-field-captcha .wpforms-captcha-math{min-width:0!important;flex:1 1 auto!important;white-space:nowrap!important}
+.left_wrap.sidebar .message_form .wpforms-field-captcha .wpforms-captcha-math input{min-width:52px!important;max-width:90px!important}
+.left_wrap.sidebar .message_form .wpforms-field-captcha .wpforms-submit-container{flex:0 0 auto!important;white-space:nowrap!important;min-width:0!important}
+
+/* Match the single-product form controls on application detail pages. */
+.left_wrap.sidebar .message_form #wpforms-9600 input[type=text],
+.left_wrap.sidebar .message_form #wpforms-9600 input[type=email],
+.left_wrap.sidebar .message_form #wpforms-9600 input[type=tel],
+.left_wrap.sidebar .message_form #wpforms-9600 textarea,
+.left_wrap.sidebar .message_form #wpforms-9600 select{
+    box-sizing:border-box!important;
+    padding:5px 10px!important;
+    min-height:30px!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 input[type=text],
+.left_wrap.sidebar .message_form #wpforms-9600 input[type=email],
+.left_wrap.sidebar .message_form #wpforms-9600 input[type=tel]{
+    height:37px!important;
+    min-height:37px!important;
+}
+#wpforms-9600 input.wpforms-field-large[type=text],
+#wpforms-9600 input.wpforms-field-large[type=email],
+#wpforms-9600 input.wpforms-field-large[type=tel]{
+    height:38px!important;
+    min-height:30px!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 textarea{
+    height:105px!important;
+    min-height:40px!important;
+    margin-bottom:0!important;
+    resize:vertical!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-field-textarea{margin-bottom:18px!important}
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-field-captcha{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:4px!important;
+    padding:0!important;
+    margin-top:0!important;
+    margin-bottom:18px!important;
+    height:auto!important;
+    min-height:30px!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-captcha-math{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    flex:1 1 auto!important;
+    gap:3px!important;
+    position:static!important;
+    width:auto!important;
+    line-height:normal!important;
+    overflow:hidden!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-captcha-equation,
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-captcha-math > span{
+    position:static!important;
+    display:inline!important;
+    flex-shrink:0!important;
+    margin:0!important;
+    padding:0 2px!important;
+    font-size:var(--font-size-content)!important;
+    font-weight:500!important;
+    line-height:30px!important;
+    white-space:nowrap!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-captcha-math input{
+    flex:0 0 80px!important;
+    width:80px!important;
+    max-width:90px!important;
+    height:30px!important;
+    min-height:30px!important;
+    margin:0 0 0 4px!important;
+    padding:0 6px!important;
+    line-height:30px!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-submit-container{
+    display:inline-flex!important;
+    align-items:center!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    float:none!important;
+    clear:none!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 button#wpforms-submit-9600{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 0 80px!important;
+    width:80px!important;
+    max-width:80px!important;
+    height:30px!important;
+    min-height:30px!important;
+    margin:0!important;
+    padding:0!important;
+    line-height:30px!important;
+}
+/* The intl-tel flag occupies the left side of the phone input. Keep the
+ * text clear of the flag after the shared input padding is applied. */
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-smart-phone-field,
+.left_wrap.sidebar .message_form #wpforms-9600 .iti input[type=tel]{
+    padding-left:44px!important;
+}
+.left_wrap.sidebar,.left_wrap.sidebar .message_form,.left_wrap.sidebar .message_form .formwrap,.left_wrap.sidebar .message_form .wpforms-container,.left_wrap.sidebar .message_form .wpforms-form,.left_wrap.sidebar .message_form .wpforms-field,.left_wrap.sidebar .message_form .wpforms-field-container{overflow:visible!important}
+.left_wrap.sidebar .message_form .iti,.left_wrap.sidebar .message_form .wpforms-field-phone{position:relative!important;width:100%!important;overflow:visible!important;z-index:10000!important}
+.left_wrap.sidebar .message_form .iti__dropdown-content,.left_wrap.sidebar .message_form .itidropdown-conten,.left_wrap.sidebar .message_form .itidropdown-content{z-index:999998!important;box-sizing:border-box!important;left:0!important;right:auto!important;overflow:visible!important}
+.left_wrap.sidebar .message_form .iti__country-list,.left_wrap.sidebar .message_form .iticountry-list{z-index:999999!important;box-sizing:border-box!important;left:0!important;right:auto!important;overflow-x:hidden!important}
+
+/* ── Current tab content card ── */
+.tab_panel.active > div {
+    margin-bottom: 20px;
+    padding: 16px 20px 20px 20px !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+    box-sizing: border-box !important;
+}
+
+/* ── Name field two-column layout ── */
+.left_wrap.sidebar .wpforms-container .wpforms-field-name .wpforms-field-row{display:flex!important;gap:10px!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;justify-content:flex-start!important}
+.left_wrap.sidebar .wpforms-container .wpforms-field-name .wpforms-field-row:before,
+.left_wrap.sidebar .wpforms-container .wpforms-field-name .wpforms-field-row:after{display:none!important;content:none!important}
+.left_wrap.sidebar .wpforms-container .wpforms-field-name .wpforms-field-row .wpforms-field-row-block{flex:0 0 calc((100% - 10px) / 2)!important;width:calc((100% - 10px) / 2)!important;max-width:calc((100% - 10px) / 2)!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;float:none!important}
+.left_wrap.sidebar .wpforms-container .wpforms-field-container>div{padding:0!important;margin-bottom:3px!important}
+.left_wrap.sidebar .wpforms-container .wpforms-field-phone .wpforms-smart-phone-field{padding-left:44px!important}
+/* ── First Name / Family Name (WPForms Layout field 50-50) ── */
+#wpforms-9600 .wpforms-field-layout-columns,#wpforms-9600 .wpforms-field-layout-columns.wpforms-field-layout-preset-50-50{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;align-items:flex-start!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;overflow:hidden!important}
+#wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column,#wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column.wpforms-layout-column-50{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0!important;box-sizing:border-box!important}
+#wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column .wpforms-field,#wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column .wpforms-field-container{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+#wpforms-9600 .wpforms-field-layout-columns input[type=text]{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:767px){#wpforms-9600 .wpforms-field-layout-columns{flex-wrap:wrap!important}#wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column{flex:0 0 100%!important;width:100%!important;max-width:100%!important}.left_wrap.sidebar .message_form .wpforms-field input,.left_wrap.sidebar .message_form .wpforms-field textarea,.left_wrap.sidebar .message_form .wpforms-field select{width:100%!important;max-width:100%!important}#wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column input{max-width:98%!important}}
+@media(min-width:768px) and (max-width:1024px){#wpforms-9600 .wpforms-field-layout-columns{flex-wrap:wrap!important}#wpforms-9600 .wpforms-field-layout-columns .wpforms-layout-column{flex:0 0 100%!important;width:100%!important;max-width:100%!important}}
+
+/* ── Responsive ── */
+@media screen and (max-width: 767px){
+    .left_right_wrap{padding-top:0!important}
+    .left_right_wrap > .content_wrap{width:100%!important;padding-left:4%!important;padding-right:4%!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;gap:0!important}
+    .left_right_wrap > .content_wrap>.left_wrap.sidebar{order:1!important;width:100%!important;min-width:0!important;max-width:none!important;flex:none!important;float:none!important;align-self:auto!important;position:static!important;top:auto!important;z-index:auto!important;padding:16px 0 20px 0!important;margin:0 auto 16px auto!important;box-sizing:border-box!important}
+    .left_right_wrap > .content_wrap>.left_wrap.sidebar .message_form{position:static!important;top:auto!important;z-index:auto!important;padding-top:0!important}
+    .left_right_wrap > .content_wrap>.right_wrap{order:2!important;width:100%!important;float:none!important}
+    .left_right_wrap > .content_wrap > .right_wrap{padding-bottom:40px!important}
+    .detail_tabs .related_grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .detail_tabs .related_grid{grid-template-columns:1fr}
+    .detail_tabs .tab_nav a{gap:3px}
+    .detail_tabs .tab_nav li{padding:6px 8px!important;font-size:11px!important}
+    .detail_tabs .tab-icon{width:13px;height:13px}
+    .detail_tabs .related_applications .application_item{align-items:flex-start;gap:12px;padding:14px}
+    .detail_tabs .related_applications .application_thumb{width:96px;max-width:96px;aspect-ratio:4 / 3}
+    .detail_tabs .related_articles .article_item{align-items:flex-start;gap:12px;padding:14px}
+    .detail_tabs .related_articles .article_thumb{width:96px;max-width:96px;aspect-ratio:4 / 3}
+    .detail_tabs .right_header_sticky{padding:15px 0 8px!important}
+    .left_wrap.sidebar .message_form .wpforms-field-captcha{display:flex!important;align-items:center!important;gap:8px!important;margin-top:18px!important}
+    .left_wrap.sidebar .message_form .wpforms-captcha-math{width:auto!important;flex:1 1 auto!important}
+    .left_wrap.sidebar .message_form .wpforms-submit-container{width:auto!important;text-align:right!important;margin-top:0!important;flex:0 0 auto!important}
+    .left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:65px!important}
+    .left_wrap.sidebar .message_form .wpforms-captcha-math input{width:62px!important;flex:0 0 62px!important}
+}
+@media(min-width:821px) and (max-width:1024px){.left_right_wrap>.content_wrap>.left_wrap.sidebar{padding-top:20px!important}.detail_tabs .right_header_sticky{padding-top:20px!important}}
+@media(min-width:768px) and (max-width:1000px){.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:62px!important;flex:0 0 62px!important}.left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:65px!important}}
+@media(min-width:1023px) and (max-width:1100px){.left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:70px!important}}
+@media(min-width:1001px) and (max-width:1280px){.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:68px!important;flex:0 0 68px!important}.left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:70px!important}}

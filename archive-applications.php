@@ -1,0 +1,30 @@
+<?php
+/**
+ * Applications archive entry point.
+ *
+ * Shared archive rendering: includes/archive-helpers.php.
+ * Archive-specific SEO, assets, query and ACF fields remain configured here.
+ *
+ * @package Lisun
+ * @since   2026-10-12
+ */
+
+lisun_render_archive_page(
+	array(
+		'heading'         => 'Applications',
+		'document_title'  => 'LISUN supply LED lighting tester, automative testing and mobile tester.',
+		'description'     => 'LISUN supply the Test Instruments and Solutions for LED lighting, Mobile and Network, Automotive Electronics, Household Applicances, Plug & Switch.',
+		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
+		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261023-archive-layout3',
+		'stylesheet'      => 'application.css',
+		'script'          => '/wp-content/themes/lisun/js/application.js',
+		'wrapper_class'   => 'application_info',
+		'post_type'       => 'applications',
+		'order_meta'      => 'post_order_app',
+		'image'           => array(
+			'field'    => 'application-image',
+			'size'     => 'large',
+			'fallback' => '/wp-content/themes/lisun/img/default-180x110.jpg',
+		),
+	)
+);
