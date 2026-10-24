@@ -88,6 +88,7 @@ function lisun_render_archive_page( $args ) {
 				'posts_per_page'   => null,
 				'intro'            => '',
 				'intro_zh'         => null,
+				'intro_above_layout' => false,
 				'breadcrumb_parent_label' => '',
 				'breadcrumb_parent_url'   => '',
 				'link_class'       => '',
@@ -112,6 +113,9 @@ function lisun_render_archive_page( $args ) {
 		}
 
 		$archive_query = new WP_Query( $query_args );
+		$archive_intro = ( 'zh' === lisun_theme_language() && null !== $args['intro_zh'] )
+			? $args['intro_zh']
+			: $args['intro'];
 		?>
 <!doctype html>
 		<html lang="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'zh-CN' : 'en' ); ?>">
@@ -163,13 +167,11 @@ function lisun_render_archive_page( $args ) {
 
 	<div class="out_wrap left_right_wrap <?php echo esc_attr( $args['wrapper_class'] ); ?>">
 		<div class="content_wrap">
-			<?php
-			$archive_intro = ( 'zh' === lisun_theme_language() && null !== $args['intro_zh'] )
-				? $args['intro_zh']
-				: $args['intro'];
-			?>
+			<?php if ( $args['intro_above_layout'] && $archive_intro ) : ?>
+				<div class="archive_intro"><?php echo wp_kses_post( $archive_intro ); ?></div>
+			<?php endif; ?>
 			<div class="right_wrap">
-				<?php if ( $archive_intro ) : ?>
+				<?php if ( ! $args['intro_above_layout'] && $archive_intro ) : ?>
 					<div class="archive_intro"><?php echo wp_kses_post( $archive_intro ); ?></div>
 				<?php endif; ?>
 				<?php if ( $archive_query->have_posts() ) : ?>
