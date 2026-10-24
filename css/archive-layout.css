@@ -149,6 +149,20 @@
         box-sizing: border-box !important;
     }
 
+    /* Product archive text now sits above both columns, so start the cards
+       level with the enquiry form below it. */
+    .left_right_wrap.product_info > .content_wrap > .right_wrap {
+        padding-top: 0 !important;
+    }
+
+    .left_right_wrap.product_info > .content_wrap > .archive_intro {
+        width: 100% !important;
+        margin: 0 0 20px !important;
+        padding: 40px 20px 0 !important;
+        box-sizing: border-box !important;
+        line-height: 2 !important;
+    }
+
     .left_right_wrap > .content_wrap > .right_wrap > .archive_intro {
         width: 100% !important;
         flex: 0 0 100% !important;

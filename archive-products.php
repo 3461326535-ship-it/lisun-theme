@@ -22,7 +22,7 @@ lisun_render_archive_page(
 		// load its parity rules explicitly so the form and flex card grid do not
 		// fall back to unstyled browser defaults.
 		'base_stylesheet'  => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
-		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261025-archive-layout12',
+		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261025-archive-layout13',
 		'script'           => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'    => 'product_info',
 		'post_type'       => 'products',
@@ -32,6 +32,7 @@ lisun_render_archive_page(
 		// The Chinese production archive has no intro block; keep the English
 		// authored paragraph only on the English site.
 		'intro_zh'         => '',
+		'intro_above_layout' => true,
 		'link_class'      => 'heightauto',
 		'title_meta_field' => 'product-no',
 		'image'           => array(
