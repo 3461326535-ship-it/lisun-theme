@@ -53,14 +53,14 @@
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         max-width: none !important;
-        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 5px) !important;
+        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
         margin-right: 0 !important;
         box-sizing: border-box !important;
     }
 
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
-        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 5px) !important;
+        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
         margin-top: -24px !important;
         padding-top: 0 !important;
         min-height: 40px !important;
@@ -162,7 +162,7 @@
     .left_right_wrap.product_info > .content_wrap > .archive_intro {
         width: 100% !important;
         margin: 0 0 20px !important;
-        padding: 40px 20px 0 !important;
+        padding: 40px 20px 0 0 !important;
         box-sizing: border-box !important;
         line-height: 2 !important;
     }
@@ -171,7 +171,7 @@
         width: 100% !important;
         flex: 0 0 100% !important;
         margin: 0 0 20px !important;
-        padding: 40px 20px 0 !important;
+        padding: 40px 20px 0 0 !important;
         box-sizing: border-box !important;
         line-height: 2 !important;
     }
