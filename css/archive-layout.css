@@ -102,6 +102,16 @@
         box-sizing: border-box !important;
     }
 
+    /* ShareThis applies top: 8px to each icon image, which keeps it low even
+       when the button itself uses flex centering. Remove that vendor offset. */
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap .sharethis-inline-share-buttons .st-btn img {
+        position: static !important;
+        top: auto !important;
+        margin: 0 !important;
+        transform: none !important;
+        vertical-align: middle !important;
+    }
+
     .left_right_wrap > .content_wrap > .right_wrap {
         width: 75% !important;
         flex: none !important;
