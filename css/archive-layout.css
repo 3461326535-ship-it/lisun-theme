@@ -26,6 +26,10 @@
         box-sizing: border-box !important;
     }
 
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar {
+        padding-top: 0 !important;
+    }
+
     /* Keep the enquiry card as wide as the English reference and pull its
        left edge back to the breadcrumb/container edge. The product sidebar
        itself is intentionally narrower than the form. */
