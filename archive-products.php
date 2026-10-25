@@ -22,7 +22,7 @@ lisun_render_archive_page(
 		// load its parity rules explicitly so the form and flex card grid do not
 		// fall back to unstyled browser defaults.
 		'base_stylesheet'  => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
-		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout-xalign-20261025-v2.css' ) . '?20261025-archive-xalign9',
+		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261025-archive-xalign6',
 		'script'           => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'    => 'product_info',
 		'post_type'       => 'products',
