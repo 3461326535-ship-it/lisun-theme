@@ -25,6 +25,8 @@
 
     <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261023-detail-two-column1" type="text/css" media="all" />
 
+    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/detail-editorial-layout.css' ) ); ?>?20261025-editorial-columns1" type="text/css" media="all" />
+
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 
 	<?php wp_head();?>

@@ -1,0 +1,7 @@
+/* Application and standard detail text gutters follow the English detail layout. */
+@media screen and (min-width: 1024px) {
+  .application_info.product_info .right_col_scroll,
+  .standards_info.product_info .right_col_scroll {
+    padding-left: 20px !important;
+  }
+}
