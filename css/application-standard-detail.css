@@ -1,0 +1,71 @@
+/* Application and standard detail pages only. */
+.application_info .right_wrap.detail_tabs,
+.standards_info .right_wrap.detail_tabs {
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+}
+
+.application_info .application_title_info,
+.standards_info .standards_title_info {
+	width: 100% !important;
+	margin: 0 0 18px !important;
+	padding: 0 !important;
+	text-align: center !important;
+}
+
+.application_info .application_title_info h1,
+.standards_info .standards_title_info h1 {
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: #078bc9 !important;
+	font-size: 28px !important;
+	font-weight: 500 !important;
+	line-height: 1.35 !important;
+	text-align: center !important;
+}
+
+.application_info .detail_tabs .right_header_sticky,
+.standards_info .detail_tabs .right_header_sticky {
+	margin: 0 0 18px !important;
+	padding-top: 0 !important;
+}
+
+.application_info .detail_tabs .tab_panel.active > .rich_text,
+.standards_info .detail_tabs .tab_panel.active > .rich_text {
+	float: none !important;
+	width: 100% !important;
+	margin: 0 0 24px !important;
+	padding: 24px 28px !important;
+	border: 1px solid #e3e8ec !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	box-shadow: 0 1px 4px rgba(20, 40, 60, .04) !important;
+	box-sizing: border-box !important;
+}
+
+.application_info .detail_tabs .tab_panel.active > .rich_text > h2:first-child,
+.standards_info .detail_tabs .tab_panel.active > .rich_text > h2:first-child {
+	margin-top: 0 !important;
+}
+
+.application_info .detail_tabs .tab_panel:not(#tab-content),
+.standards_info .detail_tabs .tab_panel:not(#tab-content) {
+	padding: 22px 26px !important;
+	border: 1px solid #e3e8ec !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	box-sizing: border-box !important;
+}
+
+@media (max-width: 767px) {
+	.application_info .application_title_info h1,
+	.standards_info .standards_title_info h1 {
+		font-size: 22px !important;
+	}
+
+	.application_info .detail_tabs .tab_panel.active > .rich_text,
+	.standards_info .detail_tabs .tab_panel.active > .rich_text {
+		padding: 16px !important;
+	}
+}
