@@ -166,9 +166,10 @@
     }
 
     .left_right_wrap.product_info > .content_wrap > .right_wrap,
-    .left_right_wrap.application_info > .content_wrap > .right_wrap,
+    .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.detail_tabs),
     .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap,
     .left_right_wrap.case_info > .content_wrap > .right_wrap {
+        gap: 0 !important;
         column-gap: 0 !important;
         row-gap: 0 !important;
     }
