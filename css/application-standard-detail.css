@@ -1,4 +1,34 @@
 /* Application and standard detail pages only. */
+/* Keep the detail sidebar's left edge on the same grid line as the breadcrumb. */
+@media (min-width: 768px) {
+	.left_right_wrap.application_info > .content_wrap,
+	.left_right_wrap.standards_info > .content_wrap {
+		width: 1250px !important;
+		max-width: 1250px !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+
+	.left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
+	.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar {
+		padding-left: 0 !important;
+	}
+}
+
+@media (min-width: 1251px) and (max-width: 1400px) {
+	.left_right_wrap.application_info > .content_wrap,
+	.left_right_wrap.standards_info > .content_wrap {
+		width: 90% !important;
+	}
+}
+
+@media (max-width: 1250px) and (min-width: 768px) {
+	.left_right_wrap.application_info > .content_wrap,
+	.left_right_wrap.standards_info > .content_wrap {
+		width: 95% !important;
+	}
+}
+
 .application_info .right_wrap.detail_tabs,
 .standards_info .right_wrap.detail_tabs {
 	min-width: 0 !important;
