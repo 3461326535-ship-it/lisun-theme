@@ -117,6 +117,17 @@
 	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar {
 		padding-left: 0 !important;
 	}
+
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .right_wrap,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar > .right_wrap {
+		width: 100% !important;
+		max-width: none !important;
+		float: none !important;
+		flex: 0 0 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		box-sizing: border-box !important;
+	}
 }
 
 @media (min-width: 1251px) and (max-width: 1400px) {
