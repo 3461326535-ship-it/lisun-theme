@@ -20,6 +20,8 @@
         position: relative !important;
         left: 0 !important;
         grid-column: 1 !important;
+        justify-self: start !important;
+        align-self: start !important;
         top: auto !important;
         width: 100% !important;
         min-width: 0 !important;
@@ -43,8 +45,12 @@
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form,
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-container-full,
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-form {
+        display: block !important;
         width: 100% !important;
+        min-width: 0 !important;
         max-width: 100% !important;
+        justify-self: start !important;
+        align-self: start !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
         left: auto !important;
@@ -60,6 +66,8 @@
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         max-width: none !important;
+        justify-self: start !important;
+        align-self: start !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
         transform: none !important;
