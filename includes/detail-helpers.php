@@ -696,5 +696,6 @@ if ( ! function_exists( 'lisun_detail_assets' ) ) {
 		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=30' ) . '" media="all" />' . "\n";
 		// 2026-10-12: JS v16 already contains the deterministic detail-image loader.
 		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=18' ) . '"></script>' . "\n";
+		echo '<script src="' . esc_url( $base . '/js/application-standard-tabs.js?v=1' ) . '" defer></script>' . "\n";
 	}
 }
