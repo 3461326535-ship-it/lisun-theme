@@ -187,7 +187,7 @@
     .left_right_wrap.application_info > .content_wrap > .archive_intro,
     .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro {
         width: 100% !important;
-        margin: 0 0 20px !important;
+        margin: 0 0 20px 0 !important;
         padding: 40px 20px 0 0 !important;
         text-indent: 0 !important;
         text-align: left !important;
@@ -195,9 +195,6 @@
         line-height: 2 !important;
     }
 
-    /* Term descriptions can contain editor-inserted paragraph indents. Reset
-       those too, otherwise the first visible text starts to the right of both
-       the breadcrumb and the enquiry form even though the intro box is aligned. */
     .left_right_wrap.product_info > .content_wrap > .archive_intro p,
     .left_right_wrap.application_info > .content_wrap > .archive_intro p,
     .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro p {
@@ -214,6 +211,22 @@
         padding: 40px 20px 0 0 !important;
         box-sizing: border-box !important;
         line-height: 2 !important;
+    }
+}
+
+/* At tablet/mobile widths the shared detail stylesheet gives the archive
+   content container 4% inner padding, while the breadcrumb uses a centered
+   95%-wide container. Use the same centered width for both so the visible
+   intro text and enquiry form stay on the breadcrumb's exact left edge. */
+@media (max-width: 1000px) {
+    .left_right_wrap.product_info > .content_wrap,
+    .left_right_wrap.application_info > .content_wrap,
+    .left_right_wrap.standards_archive_info > .content_wrap {
+        width: 95% !important;
+        max-width: 1250px !important;
+        margin: 0 auto !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
 }
 
