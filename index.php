@@ -302,9 +302,9 @@ $application = get_field('home-application');
 
             <div class="right_wrap">
 
-                <h3><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                <h2><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
 
-                        data-src="/wp-content/themes/lisun/img/news.png" alt="<?php echo esc_attr( lisun_theme_text( 'Latest News' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Latest News' ) ); ?></h3>
+                        data-src="/wp-content/themes/lisun/img/news.png" alt="<?php echo esc_attr( lisun_theme_text( 'Latest News' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Latest News' ) ); ?></h2>
 
                 <div class="switch_wrap">
 
