@@ -384,9 +384,9 @@ $application = get_field('home-application');
 
         <div class="content_wrap">
 
-            <h3><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+            <h2><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
 
-                        data-src="/wp-content/themes/lisun/img/customer.png" alt="<?php echo esc_attr( lisun_theme_text( 'Our Customers' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Our Customers' ) ); ?></h3>
+                        data-src="/wp-content/themes/lisun/img/customer.png" alt="<?php echo esc_attr( lisun_theme_text( 'Our Customers' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Our Customers' ) ); ?></h2>
 
             <div class="switch_wrap">
 
