@@ -181,6 +181,16 @@
         padding-top: 0 !important;
     }
 
+    /* Match the standards archive's full three-column card geometry. The
+       shared detail stylesheet uses a narrower basis for applications. */
+    .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.detail_tabs) .list {
+        width: 33.333% !important;
+        flex: 0 0 33.333% !important;
+        padding: 0 0 0 30px !important;
+        margin: 0 0 34px !important;
+        box-sizing: border-box !important;
+    }
+
     .left_right_wrap.product_info > .content_wrap > .archive_intro,
     .left_right_wrap.application_info > .content_wrap > .archive_intro,
     .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro {
