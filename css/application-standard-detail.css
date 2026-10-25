@@ -101,6 +101,12 @@
 }
 
 /* Final desktop alignment override: this stylesheet is loaded after wp_head(). */
+/* Match the form's bottom breathing room to its 14px top inset. */
+html body .out_wrap.left_right_wrap.application_info .left_wrap.sidebar .message_form .leave_form,
+html body .out_wrap.left_right_wrap.standards_info .left_wrap.sidebar .message_form .leave_form {
+	padding-bottom: 14px !important;
+}
+
 @media (min-width: 768px) {
 	html body .out_wrap.left_right_wrap.application_info > .content_wrap,
 	html body .out_wrap.left_right_wrap.standards_info > .content_wrap {
