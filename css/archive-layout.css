@@ -18,6 +18,10 @@
 
     .left_right_wrap > .content_wrap > .left_wrap.sidebar {
         position: relative !important;
+        /* The legacy archive styles inset the sidebar by roughly one fifth
+           of its form width. Cancel that measured offset so the form border
+           lands on the breadcrumb and intro's shared container edge. */
+        left: clamp(-110px, -5.4vw, -56px) !important;
         grid-column: 1 !important;
         top: auto !important;
         width: 25% !important;
