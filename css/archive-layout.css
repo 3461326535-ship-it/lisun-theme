@@ -36,8 +36,14 @@
        left edge back to the breadcrumb/container edge. The product sidebar
        itself is intentionally narrower than the form. */
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form,
+    .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar .message_form,
+    .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar .message_form,
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-container-full,
-    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-form {
+    .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-container-full,
+    .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-container-full,
+    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-form,
+    .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-form,
+    .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-form {
         width: 100% !important;
         max-width: 100% !important;
         margin-left: 0 !important;
@@ -46,10 +52,6 @@
         right: auto !important;
         transform: none !important;
         box-sizing: border-box !important;
-    }
-
-    .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form {
-        margin-top: -48px !important;
     }
 
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
