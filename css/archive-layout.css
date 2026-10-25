@@ -3,7 +3,9 @@
  * keep the cards in a deterministic three-column row. */
 @media (min-width: 1001px) {
     .left_right_wrap > .content_wrap {
-        display: block !important;
+        display: grid !important;
+        grid-template-columns: 25% 75% !important;
+        align-items: start !important;
         width: 1250px !important;
         max-width: 1250px !important;
         margin: 0 auto !important;
@@ -16,12 +18,14 @@
 
     .left_right_wrap > .content_wrap > .left_wrap.sidebar {
         position: relative !important;
+        grid-column: 1 !important;
         top: auto !important;
         width: 25% !important;
         min-width: 0 !important;
         max-width: none !important;
         flex: none !important;
         float: left !important;
+        margin: 0 !important;
         padding: 48px 15px 60px 0 !important;
         box-sizing: border-box !important;
     }
@@ -147,7 +151,9 @@
     }
 
     .left_right_wrap > .content_wrap > .right_wrap {
+        grid-column: 2 !important;
         width: 75% !important;
+        min-width: 0 !important;
         flex: none !important;
         float: right !important;
         padding: 48px 0 60px !important;
@@ -166,6 +172,27 @@
         row-gap: 0 !important;
     }
 
+    .left_right_wrap.product_info > .content_wrap > .right_wrap,
+    .left_right_wrap.application_info > .content_wrap > .right_wrap,
+    .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap {
+        width: 100% !important;
+        float: none !important;
+        padding-top: 0 !important;
+    }
+
+    .left_right_wrap.product_info > .content_wrap > .archive_intro,
+    .left_right_wrap.application_info > .content_wrap > .archive_intro,
+    .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+    }
+
+    .left_right_wrap.product_info > .content_wrap > .clearfix,
+    .left_right_wrap.application_info > .content_wrap > .clearfix,
+    .left_right_wrap.standards_archive_info > .content_wrap > .clearfix {
+        display: none !important;
+    }
+
     .left_right_wrap.product_info > .content_wrap > .right_wrap .list,
     .left_right_wrap.application_info > .content_wrap > .right_wrap .list,
     .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap .list,
@@ -176,12 +203,6 @@
         padding: 0 0 0 30px !important;
         margin: 0 0 34px !important;
         box-sizing: border-box !important;
-    }
-
-    /* Product archive text now sits above both columns, so start the cards
-       level with the enquiry form below it. */
-    .left_right_wrap.product_info > .content_wrap > .right_wrap {
-        padding-top: 0 !important;
     }
 
     .left_right_wrap.product_info > .content_wrap > .archive_intro,
