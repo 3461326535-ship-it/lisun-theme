@@ -4,6 +4,30 @@
  .video_play:before { content: "\f16a"; font-size: 60px; margin-top: -20px; filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=80); opacity: 0.8; }
  .video:hover .vedio_play:before { color: #f00; }
  .video img{ max-width: 100%; height: auto; }
+/* Keep the ICP registration badge and label together across page stylesheets. */
+.footer_info .content_wrap .sns a.footer-beian {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: 36px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+.footer_info .content_wrap .sns a.footer-beian img {
+    display: block !important;
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 6px 0 0 !important;
+    vertical-align: middle !important;
+}
  </style>
 
 <div class="out_wrap footer_info">
@@ -41,7 +65,7 @@
         <?php endif; ?>
         <?php if ( $footer_is_zh && ! $sns_has_links ) : ?>
             <div class="sns">
-                <a href="https://beian.miit.gov.cn" rel="nofollow" target="_blank"><img src="/wp-content/themes/lisun/img/huizhang.png" alt="沪ICP备12017902号-2"> 沪ICP备12017902号-2</a>
+                <a class="footer-beian" href="https://beian.miit.gov.cn" rel="nofollow" target="_blank"><img src="/wp-content/themes/lisun/img/huizhang.png" alt=""> <span>沪ICP备12017902号-2</span></a>
             </div>
         <?php endif; ?>
         <p class="copyright"><?php if ( $footer_is_zh ) : ?>© 2003-2022 上海力汕 版权所有 <?php else : ?>&copy; 2003-<?php echo date('Y'); ?>&nbspLISUN&nbsp;&nbsp;|&nbsp;&nbsp;<a style="color: #ffffff;" href="https://blog.lisungroup.com/" target="_blank">&nbsp;Blog&nbsp;</a> | <a style="color: #ffffff;" href="/privacy-policy.html" target="_blank">&nbsp;&nbsp;Privacy</a><?php endif; ?></p>
