@@ -55,7 +55,10 @@
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         max-width: none !important;
-        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
+        /* The sidebar's nested 75%-width .right_wrap shifts this form inward
+           by one third of the form column. Cancel that exact inset so its
+           border starts at the same X coordinate as the breadcrumb and intro. */
+        margin-left: -33.333333% !important;
         margin-right: 0 !important;
         box-sizing: border-box !important;
     }
@@ -64,14 +67,14 @@
     .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         max-width: none !important;
-        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
+        margin-left: -33.333333% !important;
         margin-right: 0 !important;
         box-sizing: border-box !important;
     }
 
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
-        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
+        margin-left: -33.333333% !important;
         margin-top: -24px !important;
         padding-top: 0 !important;
         min-height: 40px !important;
@@ -81,7 +84,7 @@
     .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap,
     .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
-        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
+        margin-left: -33.333333% !important;
         margin-top: -24px !important;
         padding-top: 0 !important;
         min-height: 40px !important;
@@ -186,8 +189,22 @@
         width: 100% !important;
         margin: 0 0 20px !important;
         padding: 40px 20px 0 0 !important;
+        text-indent: 0 !important;
+        text-align: left !important;
         box-sizing: border-box !important;
         line-height: 2 !important;
+    }
+
+    /* Term descriptions can contain editor-inserted paragraph indents. Reset
+       those too, otherwise the first visible text starts to the right of both
+       the breadcrumb and the enquiry form even though the intro box is aligned. */
+    .left_right_wrap.product_info > .content_wrap > .archive_intro p,
+    .left_right_wrap.application_info > .content_wrap > .archive_intro p,
+    .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro p {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        text-indent: 0 !important;
+        text-align: left !important;
     }
 
     .left_right_wrap > .content_wrap > .right_wrap > .archive_intro {
