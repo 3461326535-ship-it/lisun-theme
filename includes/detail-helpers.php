@@ -547,7 +547,9 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 		$is_gallery = ( '' !== $args['gallery_field'] );
 		?>
 		<div class="<?php echo esc_attr( $args['wrapper_class'] ); ?>">
-			<div class="right_wrap">
+			<?php if ( $is_gallery ) : ?>
+				<div class="right_wrap">
+			<?php endif; ?>
 
 			<?php if ( $args['show_image'] ) : ?><?php if ( $is_gallery ) : ?>
 				<?php
@@ -666,7 +668,9 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 				<div class="sharethis-inline-share-buttons"></div>
 			</div>
 
-			</div>
+			<?php if ( $is_gallery ) : ?>
+				</div>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
@@ -691,6 +695,6 @@ if ( ! function_exists( 'lisun_detail_assets' ) ) {
 		// 2026-10-13: Bump after restoring production detail typography (13px body text / 22px H1 line box).
 		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=30' ) . '" media="all" />' . "\n";
 		// 2026-10-12: JS v16 already contains the deterministic detail-image loader.
-		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=17' ) . '"></script>' . "\n";
+		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=18' ) . '"></script>' . "\n";
 	}
 }

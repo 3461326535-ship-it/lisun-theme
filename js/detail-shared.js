@@ -37,7 +37,21 @@
             $scope.find('#tab-content').addClass('active');
         });
 
+        /* Treat the full tab button (including icon and its padding) as the hit area
+         * on application and standard details, rather than only the anchor text. */
+        $wrap.on('click', '.application_detail_tabs .tab_nav li, .standards_detail_tabs .tab_nav li', function (e) {
+            var $link = $(this).children('a').first();
+            if (!$link.length) {
+                return;
+            }
+            e.preventDefault();
+            setTab($link[0]);
+        });
+
         $wrap.on('click', '.tab_nav a', function (e) {
+            if ($(this).closest('.application_detail_tabs, .standards_detail_tabs').length) {
+                return;
+            }
             e.preventDefault();
             setTab(this);
         });
