@@ -55,7 +55,7 @@ if ( $application_product_ids && ! $application_product_tab ) {
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261025-align-x4" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261025-footer-fix1" media="all">
 </head>
 <body>
 	<?php require_once 'nav.php'; ?>

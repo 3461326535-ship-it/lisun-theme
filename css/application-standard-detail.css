@@ -1,4 +1,30 @@
 /* Application and standard detail pages only. */
+/* Keep the ICP registration link in the footer on one line instead of treating
+ * this text link as one of the 36px circular social buttons. */
+.footer_info .content_wrap .sns a[href*="beian.miit.gov.cn"] {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: auto !important;
+	max-width: 100% !important;
+	height: 36px !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	color: #fff !important;
+	line-height: 36px !important;
+	white-space: nowrap !important;
+}
+
+.footer_info .content_wrap .sns a[href*="beian.miit.gov.cn"] img {
+	display: block !important;
+	flex: 0 0 20px !important;
+	width: 20px !important;
+	height: 20px !important;
+	margin: 0 6px 0 0 !important;
+	vertical-align: middle !important;
+}
+
 /* Keep the detail sidebar's left edge on the same grid line as the breadcrumb. */
 @media (min-width: 768px) {
 	.left_right_wrap.application_info > .content_wrap,
