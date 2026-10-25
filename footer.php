@@ -28,6 +28,9 @@
     margin: 0 6px 0 0 !important;
     vertical-align: middle !important;
 }
+.footer_info .content_wrap .sns a.footer-beian span {
+    color: #fff !important;
+}
  </style>
 
 <div class="out_wrap footer_info">
