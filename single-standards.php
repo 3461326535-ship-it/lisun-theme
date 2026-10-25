@@ -54,8 +54,8 @@ if ( $standard_product_ids && ! $standard_product_tab ) {
 	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'standards-s.css', '20261025-standard-detail-parity2' ) ); ?>" media="all">
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261025-align-x1" media="all">
 	<?php wp_head(); ?>
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261025-align-x2" media="all">
 </head>
 <body>
 	<?php require_once 'nav.php'; ?>

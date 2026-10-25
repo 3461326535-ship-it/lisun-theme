@@ -99,3 +99,36 @@
 		padding: 16px !important;
 	}
 }
+
+/* Final desktop alignment override: this stylesheet is loaded after wp_head(). */
+@media (min-width: 768px) {
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap {
+		width: 1250px !important;
+		max-width: 1250px !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+		box-sizing: border-box !important;
+	}
+
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar {
+		padding-left: 0 !important;
+	}
+}
+
+@media (min-width: 1251px) and (max-width: 1400px) {
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap {
+		width: 90% !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1250px) {
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap {
+		width: 95% !important;
+	}
+}
