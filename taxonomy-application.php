@@ -16,7 +16,7 @@ lisun_render_archive_page(
 		'document_title'          => 'LISUN Applications',
 		'description'             => $description,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261025-application-taxonomy-xalign8',
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout-xalign-20261025.css' ) . '?20261025-application-taxonomy-xalign8',
 		'stylesheet'              => 'application.css?20261023-taxonomy-applications1',
 		'script'                  => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'           => 'application_info',

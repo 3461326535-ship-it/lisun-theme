@@ -18,7 +18,7 @@ lisun_render_archive_page(
 		'document_title'          => 'LISUN Products',
 		'description'             => $description,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261025-taxonomy-xalign8',
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout-xalign-20261025.css' ) . '?20261025-taxonomy-xalign8',
 		'stylesheet'              => 'products.css?20261023-taxonomy-products1',
 		'script'                  => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'           => 'product_info',
