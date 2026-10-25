@@ -170,6 +170,7 @@ function lisun_render_archive_page( $args ) {
 			<?php if ( $args['intro_above_layout'] && $archive_intro ) : ?>
 				<div class="archive_intro"><?php echo wp_kses_post( $archive_intro ); ?></div>
 			<?php endif; ?>
+			<?php lisun_detail_sidebar( array( 'show_image' => false ) ); ?>
 			<div class="right_wrap">
 				<?php if ( ! $args['intro_above_layout'] && $archive_intro ) : ?>
 					<div class="archive_intro"><?php echo wp_kses_post( $archive_intro ); ?></div>
@@ -195,8 +196,6 @@ function lisun_render_archive_page( $args ) {
 				<?php wp_reset_postdata(); ?>
 				<?php lisun_archive_pagination( $archive_query ); ?>
 			</div>
-
-			<?php lisun_detail_sidebar( array( 'show_image' => false ) ); ?>
 			<div class="clearfix"></div>
 		</div>
 	</div>
