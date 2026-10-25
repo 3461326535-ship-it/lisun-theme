@@ -650,6 +650,10 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 				</div>
 			<?php endif; ?><?php endif; ?>
 
+			<?php if ( ! $args['show_image'] && ! $is_gallery ) : ?>
+				<div class="right_wrap archive_form_wrap">
+			<?php endif; ?>
+
 			<div class="message_form">
 				<?php if ( 'product' === $args['form_style'] ) : ?>
 					<div class="leave_form">
@@ -667,6 +671,10 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 			<div class="sns_share_wrap">
 				<div class="sharethis-inline-share-buttons"></div>
 			</div>
+
+			<?php if ( ! $args['show_image'] && ! $is_gallery ) : ?>
+				</div>
+			<?php endif; ?>
 
 			<?php if ( $is_gallery ) : ?>
 				</div>

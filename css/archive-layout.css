@@ -3,9 +3,7 @@
  * keep the cards in a deterministic three-column row. */
 @media (min-width: 1001px) {
     .left_right_wrap > .content_wrap {
-        display: grid !important;
-        grid-template-columns: 25% 75% !important;
-        align-items: start !important;
+        display: block !important;
         width: 1250px !important;
         max-width: 1250px !important;
         margin: 0 auto !important;
@@ -18,15 +16,12 @@
 
     .left_right_wrap > .content_wrap > .left_wrap.sidebar {
         position: relative !important;
-        left: 0 !important;
-        grid-column: 1 !important;
         top: auto !important;
-        width: 100% !important;
+        width: 25% !important;
         min-width: 0 !important;
         max-width: none !important;
         flex: none !important;
-        float: none !important;
-        margin: 0 !important;
+        float: left !important;
         padding: 48px 15px 60px 0 !important;
         box-sizing: border-box !important;
     }
@@ -37,9 +32,9 @@
         padding-top: 0 !important;
     }
 
-    /* Keep the enquiry card as wide as the English reference while anchoring
-       its left edge to the same content-container edge as the breadcrumb and
-       the archive description. */
+    /* Keep the enquiry card as wide as the English reference and pull its
+       left edge back to the breadcrumb/container edge. The product sidebar
+       itself is intentionally narrower than the form. */
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form,
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-container-full,
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .wpforms-form {
@@ -60,10 +55,8 @@
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         max-width: none !important;
-        margin-left: 0 !important;
+        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
         margin-right: 0 !important;
-        transform: none !important;
-        left: 0 !important;
         box-sizing: border-box !important;
     }
 
@@ -71,16 +64,14 @@
     .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar .message_form .formwrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
         max-width: none !important;
-        margin-left: 0 !important;
+        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
         margin-right: 0 !important;
-        transform: none !important;
-        left: 0 !important;
         box-sizing: border-box !important;
     }
 
     .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
-        margin-left: 0 !important;
+        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
         margin-top: -24px !important;
         padding-top: 0 !important;
         min-height: 40px !important;
@@ -90,7 +81,7 @@
     .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap,
     .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar .sns_share_wrap {
         width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
-        margin-left: 0 !important;
+        margin-left: calc(clamp(-110px, -5.4vw, -80px) + 11px) !important;
         margin-top: -24px !important;
         padding-top: 0 !important;
         min-height: 40px !important;
@@ -152,9 +143,7 @@
     }
 
     .left_right_wrap > .content_wrap > .right_wrap {
-        grid-column: 2 !important;
         width: 75% !important;
-        min-width: 0 !important;
         flex: none !important;
         float: right !important;
         padding: 48px 0 60px !important;
@@ -173,25 +162,13 @@
         row-gap: 0 !important;
     }
 
-    .left_right_wrap.product_info > .content_wrap > .right_wrap,
-    .left_right_wrap.application_info > .content_wrap > .right_wrap,
-    .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap {
-        width: 100% !important;
-        float: none !important;
-        padding-top: 0 !important;
-    }
-
-    .left_right_wrap.product_info > .content_wrap > .archive_intro,
-    .left_right_wrap.application_info > .content_wrap > .archive_intro,
-    .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro {
-        grid-column: 1 / -1 !important;
-        grid-row: 1 !important;
-    }
-
-    .left_right_wrap.product_info > .content_wrap > .clearfix,
-    .left_right_wrap.application_info > .content_wrap > .clearfix,
-    .left_right_wrap.standards_archive_info > .content_wrap > .clearfix {
-        display: none !important;
+    /* The shared detail stylesheet gives application cards a 30px gap. Keep
+       the application archive on the same zero-gap, three-column grid as the
+       known-good standards archive layout. */
+    .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.detail_tabs) {
+        gap: 0 !important;
+        column-gap: 0 !important;
+        row-gap: 0 !important;
     }
 
     .left_right_wrap.product_info > .content_wrap > .right_wrap .list,
@@ -206,37 +183,31 @@
         box-sizing: border-box !important;
     }
 
+    /* The shared detail stylesheet narrows application cards by 20px. Match
+       the exact three-column card width used by the standards archive. */
+    .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.detail_tabs) .list {
+        width: 33.333% !important;
+        flex: 0 0 33.333% !important;
+        float: none !important;
+        padding: 0 0 0 30px !important;
+        margin: 0 0 34px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Product archive text now sits above both columns, so start the cards
+       level with the enquiry form below it. */
+    .left_right_wrap.product_info > .content_wrap > .right_wrap {
+        padding-top: 0 !important;
+    }
+
     .left_right_wrap.product_info > .content_wrap > .archive_intro,
     .left_right_wrap.application_info > .content_wrap > .archive_intro,
     .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro {
-        position: relative !important;
-        left: 0 !important;
-        transform: none !important;
         width: 100% !important;
-        margin: 0 0 20px 0 !important;
+        margin: 0 0 20px !important;
         padding: 40px 20px 0 0 !important;
-        text-indent: 0 !important;
-        text-align: left !important;
         box-sizing: border-box !important;
         line-height: 2 !important;
-    }
-
-    .left_right_wrap.product_info > .content_wrap > .archive_intro p,
-    .left_right_wrap.application_info > .content_wrap > .archive_intro p,
-    .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro p {
-        margin-left: 0 !important;
-        padding-left: 0 !important;
-        text-indent: 0 !important;
-        text-align: left !important;
-    }
-
-    .left_right_wrap.product_info > .content_wrap > .archive_intro > *,
-    .left_right_wrap.application_info > .content_wrap > .archive_intro > *,
-    .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro > * {
-        margin-left: 0 !important;
-        padding-left: 0 !important;
-        text-indent: 0 !important;
-        transform: none !important;
     }
 
     .left_right_wrap > .content_wrap > .right_wrap > .archive_intro {
@@ -249,26 +220,20 @@
     }
 }
 
-/* At tablet/mobile widths the shared detail stylesheet gives the archive
-   content container 4% inner padding, while the breadcrumb uses a centered
-   95%-wide container. Use the same centered width for both so the visible
-   intro text and enquiry form stay on the breadcrumb's exact left edge. */
-@media (max-width: 1000px) {
-    .left_right_wrap.product_info > .content_wrap,
-    .left_right_wrap.application_info > .content_wrap,
-    .left_right_wrap.standards_archive_info > .content_wrap {
-        width: 95% !important;
-        max-width: 1250px !important;
-        margin: 0 auto !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-    }
-}
-
 @media (min-width: 1001px) and (max-width: 1400px) {
     .left_right_wrap > .content_wrap { width: 90% !important; }
 }
 
 @media (min-width: 1001px) and (max-width: 1250px) {
     .left_right_wrap > .content_wrap { width: 95% !important; }
+}
+
+/* Keep the archive form width deterministic across all three archive types. */
+@media (min-width: 1001px) {
+    .left_wrap.sidebar > .archive_form_wrap > .message_form {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: 0 0 100% !important;
+        box-sizing: border-box !important;
+    }
 }
