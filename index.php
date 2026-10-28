@@ -1,6 +1,7 @@
 <!doctype html>
 
 <?php $home_is_zh = ( 'zh' === lisun_theme_language() ); ?>
+<?php $home_trim_zh = static function ( $text, $width ) { $chars = preg_split( '//u', (string) $text, -1, PREG_SPLIT_NO_EMPTY ); $result = ''; $used = 0; foreach ( $chars as $char ) { $char_width = strlen( $char ) > 1 ? 2 : 1; if ( $used + $char_width > $width - 3 ) { return $result . '...'; } $result .= $char; $used += $char_width; } return $result; }; ?>
 <html lang="<?php echo esc_attr( $home_is_zh ? 'zh-CN' : 'en' ); ?>">
 
 
@@ -280,13 +281,16 @@ $application = get_field('home-application');
 
                         data-src="/wp-content/themes/lisun/img/about.png" /><?php echo esc_html( lisun_theme_text( 'About Us' ) ); ?></h2>
 
-                <div class="vedio" data-href="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($about['home-about-video'] ?? '');?>?autoplay=1">
-
-                    <i class="vedio_play fa"></i>
-
-                    <img alt="LISUN Group Company Video" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="/wp-content/themes/lisun/img/vedio.jpg" loading="lazy" decoding="async" />
-
+                <?php if ( $home_is_zh ) : ?>
+                <div class="vedio">
+                    <iframe src="//player.bilibili.com/player.html?aid=<?php echo esc_attr($about['home-about-video'] ?? '');?>&amp;page=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" autoplay="false" preload="none"></iframe>
                 </div>
+                <?php else : ?>
+                <div class="vedio" data-href="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($about['home-about-video'] ?? '');?>?autoplay=1">
+                    <i class="vedio_play fa"></i>
+                    <img alt="LISUN Group Company Video" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="/wp-content/themes/lisun/img/vedio.jpg" loading="lazy" decoding="async" />
+                </div>
+                <?php endif; ?>
 
                 <?php echo wp_kses_post($about['home-about-text'] ?? '');?>
 
@@ -334,13 +338,14 @@ $application = get_field('home-application');
 
                                     <a href="<?php the_permalink();?>" title="<?php echo esc_attr(get_the_title());?>">
 
-                                        <?php echo esc_html(substr(get_the_title(),0,48)."...");?>
+                                        <?php echo esc_html( $home_is_zh ? $home_trim_zh( get_the_title(), 48 ) : substr( get_the_title(), 0, 48 ) . '...' );?>
 
                                     </a>
 
                                 </h3>
 
-                                <p><?php echo esc_html(substr(strip_tags(get_field('news-text',$post->ID)),0,120)."...");?></p>
+                                <?php $home_news_text = strip_tags( (string) get_field( 'news-text', $post->ID ) ); if ( $home_is_zh && '' === trim( $home_news_text ) ) { $home_news_text = get_the_excerpt( $post ); } ?>
+                                <p><?php echo esc_html( $home_is_zh ? $home_trim_zh( $home_news_text, 120 ) : substr( $home_news_text, 0, 120 ) . '...' );?></p>
 
                             </div>
 
