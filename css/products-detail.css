@@ -1983,3 +1983,13 @@
             align-items: center !important;
             justify-content: center !important;
             box-sizing: border-box !important;
+        }
+        html:lang(zh) .product_info .right_col_scroll .relate_info > h2,
+        html:lang(zh) .product_info .right_col_scroll .relate_info > h5 {
+            font-size: 16px !important;
+            line-height: 22.4px !important;
+        }
+        html:lang(zh) .product_info .right_col_scroll .relate_info .switch_item h3 a {
+            font-size: 13px !important;
+            line-height: 18.2px !important;
+        }

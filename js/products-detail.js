@@ -255,12 +255,22 @@
                 var $captcha = $form.find('.wpforms-field-captcha').first();
                 var $submitContainer = $form.find('.wpforms-submit-container').first();
                 var $fieldContainer = $form.find('.wpforms-field-container').first();
-                if (!$captcha.length || !$submitContainer.length || !$fieldContainer.length || $form.find('.captcha-submit-row').length) return;
+                if (!$captcha.length || !$submitContainer.length || !$fieldContainer.length) return;
 
-                var $row = $('<div class="captcha-submit-row"></div>');
-                $captcha.before($row);
-                $row.append($captcha).append($submitContainer);
-                $fieldContainer.append($row);
+                /* Keep the production sibling structure idempotently even
+                 * when server rendering initially nests submit in captcha. */
+                var $row = $captcha.closest('.captcha-submit-row');
+                if (!$row.length) {
+                    $submitContainer.detach();
+                    $captcha.wrap('<div class="captcha-submit-row"></div>');
+                    $row = $captcha.parent();
+                }
+                if (!$submitContainer.parent().is($row)) {
+                    $row.append($submitContainer);
+                }
+                if (!$row.parent().is($fieldContainer)) {
+                    $fieldContainer.append($row);
+                }
             });
         });
     })(jQuery);
