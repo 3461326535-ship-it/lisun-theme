@@ -143,7 +143,7 @@ img.p-show { width:100%}
                 <a href="<?php echo esc_url(get_permalink($id));?>" title="<?php echo esc_attr(get_the_title($id));?>">
 
                     <!-- 2026-10-13: Keep the real lazy image URL in src so PageSpeed and no-input browsers do not display a 1x1 blank placeholder. -->
-                    <img src="<?php echo esc_url($product_img_src);?>" width="400" height="400"
+                    <img src="<?php echo esc_url($product_img_src);?>" width="400" height="400" style="height:auto"
 
                         data-src="<?php echo esc_url($product_img_src);?>" loading="lazy" decoding="async" alt="<?php echo esc_attr(get_the_title($id));?>" />
 
