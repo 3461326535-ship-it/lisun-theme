@@ -5,7 +5,7 @@ $archive_html_lang = ( function_exists( 'lisun_theme_language' ) && 'zh' === lis
 <html lang="<?php echo esc_attr( $archive_html_lang ); ?>">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width, initial-scale=1' ); ?>">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
     <?php

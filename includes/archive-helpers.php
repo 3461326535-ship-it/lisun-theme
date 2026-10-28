@@ -121,7 +121,7 @@ function lisun_render_archive_page( $args ) {
 		<html lang="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'zh-CN' : 'en' ); ?>">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width, initial-scale=1' ); ?>">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
 	<link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
 	<title><?php if ( 'zh' === lisun_theme_language() ) : ?><?php wp_title( '' ); ?> - <?php echo esc_html( get_bloginfo( 'name' ) ); ?><?php else : ?><?php echo esc_html( $args['document_title'] ); ?> <?php wp_title( '' ); ?><?php endif; ?></title>

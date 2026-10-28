@@ -7,7 +7,7 @@
 
     <meta charset="utf-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="<?php echo esc_attr( $archive_news_is_zh ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width, initial-scale=1' ); ?>">
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
 
