@@ -1311,6 +1311,11 @@
             margin: 0 0 6px !important;
             font-size: var(--product-detail-form-title-size) !important;
         }
+        html:lang(zh) .product_info .left_col_sticky .message_form .leave_form h3,
+        html:lang(zh) .product_info .left_col_sticky .message_form .form-title-neon-target {
+            padding: 4px 0 !important;
+            margin: 0 0 6px !important;
+        }
         .product_info .right_col_scroll .right_header_sticky {
             width: 102% !important;
         }
@@ -1929,4 +1934,7 @@
         .product_info .right_col_scroll .rich_text .wp-caption-text,
         .product_info .right_col_scroll .rich_text .wp-caption-text * {
             font-size: var(--product-detail-content-size) !important;
+        }
+        html:lang(zh) .product_info .right_col_scroll .rich_text .wp-caption-text span {
+            font-size: 13px !important;
         }
