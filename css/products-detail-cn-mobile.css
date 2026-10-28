@@ -17,11 +17,17 @@
         box-sizing: border-box !important;
     }
 
+    html:lang(zh) .product_info .left_col_sticky {
+        margin: 0 0 16px !important;
+        padding: 16px 0 20px !important;
+    }
+
     html:lang(zh) .product_info .left_col_sticky .img_nav,
     html:lang(en) .product_info .left_col_sticky .img_nav {
         justify-content: flex-start !important;
-        width: 100% !important;
-        padding: 0 15px !important;
+        width: calc(100% - 30px) !important;
+        margin: 10px 15px 0 !important;
+        padding: 0 !important;
         box-sizing: border-box !important;
     }
 
@@ -49,6 +55,9 @@
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
+        height: 31.765625px !important;
+        min-height: 31.765625px !important;
+        overflow: visible !important;
     }
 
     html:lang(zh) #wpforms-8855 .wpforms-field-captcha .wpforms-captcha-math {
@@ -89,5 +98,7 @@
         max-width: none !important;
         float: none !important;
         margin: 0 !important;
+        padding: 0 !important;
+        height: 24px !important;
     }
 }
