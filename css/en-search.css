@@ -742,7 +742,24 @@ textarea {
   -webkit-appearance: none;
 }
 .search_info .content_wrap {
-  padding: 60px 0;
+  padding: 21.8px 0 60px;
+}
+.search_info .search-group {
+  overflow: hidden;
+}
+.search_info .search-group h2 {
+  display: inline-block;
+  margin: 0;
+  padding: 21.8px 0 8px;
+  border-bottom: 2px solid #08c;
+  color: #333;
+  font-size: 20px;
+}
+.search_info .search-group:first-child h2 {
+  padding-top: 0;
+}
+.search_info .group-list {
+  margin-top: 15px;
 }
 .search_info .content_wrap .list {
   width: 100%;
