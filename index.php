@@ -1,7 +1,7 @@
 <!doctype html>
 
 <?php $home_is_zh = ( 'zh' === lisun_theme_language() ); ?>
-<?php $home_trim_zh = static function ( $text, $width ) { $chars = preg_split( '//u', (string) $text, -1, PREG_SPLIT_NO_EMPTY ); $result = ''; $used = 0; foreach ( $chars as $char ) { $char_width = strlen( $char ) > 1 ? 2 : 1; if ( $used + $char_width > $width - 3 ) { return $result . '...'; } $result .= $char; $used += $char_width; } return $result; }; ?>
+<?php $home_trim_zh = static function ( $text, $bytes ) { $chars = preg_split( '//u', (string) $text, -1, PREG_SPLIT_NO_EMPTY ); $result = ''; $used = 0; foreach ( $chars as $char ) { $char_bytes = strlen( $char ); if ( $used + $char_bytes > $bytes ) { break; } $result .= $char; $used += $char_bytes; } return $result . '...'; }; ?>
 <html lang="<?php echo esc_attr( $home_is_zh ? 'zh-CN' : 'en' ); ?>">
 
 
@@ -330,15 +330,18 @@ $application = get_field('home-application');
 
                             <div class="right_detail">
 
-                                <span class="time fa"><?php if ( $home_is_zh ) : ?> <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?><?php else : ?><?php the_time(' d ');?><?php echo date('M, ',get_the_time('U '));?><?php the_time('Y ');?><?php endif; ?></span>
-
-                                <span class="bar_char fa"<?php if ( $home_is_zh ) : ?> style="float: none; margin-left: 10px;"<?php endif; ?>><?php echo ' '.getPostViews(get_the_ID());?> <?php echo $home_is_zh ? '次' : 'Views'; ?></span>
+                                <?php if ( $home_is_zh ) : ?>
+                                <span class="time fa"> <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?> <span class="bar_char fa" style="float: none; margin-left: 10px;"> <?php echo getPostViews( get_the_ID() ); ?> 次</span></span>
+                                <?php else : ?>
+                                <span class="time fa"><?php the_time(' d ');?><?php echo date('M, ',get_the_time('U '));?><?php the_time('Y ');?></span>
+                                <span class="bar_char fa"><?php echo ' '.getPostViews(get_the_ID());?> Views</span>
+                                <?php endif; ?>
 
                                 <h3>
 
                                     <a href="<?php the_permalink();?>" title="<?php echo esc_attr(get_the_title());?>">
 
-                                        <?php echo esc_html( $home_is_zh ? $home_trim_zh( get_the_title(), 36 ) : substr( get_the_title(), 0, 48 ) . '...' );?>
+                                        <?php echo esc_html( $home_is_zh ? $home_trim_zh( get_the_title(), 48 ) : substr( get_the_title(), 0, 48 ) . '...' );?>
 
                                     </a>
 
