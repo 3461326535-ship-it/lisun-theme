@@ -1,0 +1,53 @@
+/* Chinese product inquiry form: keep captcha equation, answer and submit on
+   one row on phones, matching the production layout. */
+@media (max-width: 767px) {
+    html:lang(zh) #wpforms-8855 .wpforms-field-captcha {
+        display: flex !important;
+        flex-flow: row nowrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    html:lang(zh) #wpforms-8855 .wpforms-field-captcha .wpforms-captcha-math {
+        display: flex !important;
+        flex-flow: row nowrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+    }
+
+    html:lang(zh) #wpforms-8855 .wpforms-field-captcha .wpforms-captcha-equation {
+        position: static !important;
+        top: auto !important;
+        transform: none !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+    }
+
+    html:lang(zh) #wpforms-8855 .wpforms-field-captcha .wpforms-captcha-math input[type="text"],
+    html:lang(zh) #wpforms-8855 .wpforms-field-captcha .wpforms-captcha-math input[type="number"] {
+        flex: 0 0 70px !important;
+        width: 70px !important;
+        min-width: 0 !important;
+        max-width: 70px !important;
+        height: 26px !important;
+        min-height: 26px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(zh) #wpforms-8855 .wpforms-field-captcha .wpforms-submit-container {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        float: none !important;
+        margin: 0 !important;
+    }
+}
