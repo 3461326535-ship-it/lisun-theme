@@ -1938,3 +1938,48 @@
         html:lang(zh) .product_info .right_col_scroll .rich_text .wp-caption-text span {
             font-size: 13px !important;
         }
+
+        /* Chinese production form control metrics. */
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form input[type="text"],
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form input[type="email"],
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form input[type="tel"],
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form textarea,
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form select,
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-label {
+            font-size: 12px !important;
+            line-height: 15.6px !important;
+        }
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-label {
+            margin-bottom: 1px !important;
+        }
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-captcha-equation,
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-captcha-math > span {
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            line-height: 26px !important;
+        }
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-captcha .wpforms-captcha-math input {
+            width: 70px !important;
+            max-width: 70px !important;
+            height: 26px !important;
+            min-height: 26px !important;
+            padding: 0 6px !important;
+            margin-left: 13px !important;
+            font-size: 12px !important;
+            line-height: 26px !important;
+            box-sizing: border-box !important;
+        }
+        html:lang(zh) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-submit-container button.wpforms-submit {
+            width: 77px !important;
+            min-width: 77px !important;
+            max-width: 77px !important;
+            height: 34px !important;
+            min-height: 34px !important;
+            max-height: 34px !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+            line-height: 34px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-sizing: border-box !important;
