@@ -237,21 +237,3 @@
         box-sizing: border-box !important;
     }
 }
-
-/* Centre archive pagination on the visible card grid. Card columns reserve
-   left-side gutter space, so the pagination uses the same gutter before
-   centring its links. */
-.left_right_wrap > .content_wrap > .right_wrap > .nav-links,
-.left_right_wrap > .content_wrap > .right_wrap > .wp-pagenavi {
-    width: 100% !important;
-    padding-left: 30px !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-}
-
-@media (max-width: 1000px) {
-    .left_right_wrap > .content_wrap > .right_wrap > .nav-links,
-    .left_right_wrap > .content_wrap > .right_wrap > .wp-pagenavi {
-        padding-left: 15px !important;
-    }
-}

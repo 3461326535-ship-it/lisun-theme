@@ -164,7 +164,10 @@ function lisun_archive_pagination( $query = null ) {
 		'next_text' => lisun_theme_text( 'Next' ),
 	) );
 	if ( $links ) {
+		echo '<nav class="navigation pagination" aria-label="' . esc_attr__( 'Posts pagination', 'lisun' ) . '">';
+		echo '<h2 class="screen-reader-text">' . esc_html__( 'Posts pagination', 'lisun' ) . '</h2>';
 		echo '<div class="nav-links">' . $links . '</div>';
+		echo '</nav>';
 	}
 }
 // 表单提交后把邮箱/电话写入短时 Cookie（供 thank-you 页读取并给 GTM 抓取，读取后即失效）
