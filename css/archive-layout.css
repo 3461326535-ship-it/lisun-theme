@@ -237,3 +237,16 @@
         box-sizing: border-box !important;
     }
 }
+
+/* Chinese production aligns the first pagination button with the first card
+   border. detail-shared.css resets this gutter with !important on demo, so
+   restore the production 30px/15px archive offsets at higher specificity. */
+html[lang="zh-CN"] .left_right_wrap > .content_wrap > .right_wrap .pagination > .nav-links {
+    padding-left: 30px !important;
+}
+
+@media (max-width: 1000px) {
+    html[lang="zh-CN"] .left_right_wrap > .content_wrap > .right_wrap .pagination > .nav-links {
+        padding-left: 15px !important;
+    }
+}
