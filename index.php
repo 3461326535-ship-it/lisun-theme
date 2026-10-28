@@ -330,7 +330,7 @@ $application = get_field('home-application');
 
                             <div class="right_detail">
 
-                                <span class="time fa"><?php if ( $home_is_zh ) : ?><?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?><?php else : ?><?php the_time(' d ');?><?php echo date('M, ',get_the_time('U '));?><?php the_time('Y ');?><?php endif; ?></span>
+                                <span class="time fa"><?php if ( $home_is_zh ) : ?> <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?><?php else : ?><?php the_time(' d ');?><?php echo date('M, ',get_the_time('U '));?><?php the_time('Y ');?><?php endif; ?></span>
 
                                 <span class="bar_char fa"<?php if ( $home_is_zh ) : ?> style="float: none; margin-left: 10px;"<?php endif; ?>><?php echo ' '.getPostViews(get_the_ID());?> <?php echo $home_is_zh ? '次' : 'Views'; ?></span>
 
@@ -338,7 +338,7 @@ $application = get_field('home-application');
 
                                     <a href="<?php the_permalink();?>" title="<?php echo esc_attr(get_the_title());?>">
 
-                                        <?php echo esc_html( $home_is_zh ? $home_trim_zh( get_the_title(), 48 ) : substr( get_the_title(), 0, 48 ) . '...' );?>
+                                        <?php echo esc_html( $home_is_zh ? $home_trim_zh( get_the_title(), 36 ) : substr( get_the_title(), 0, 48 ) . '...' );?>
 
                                     </a>
 
