@@ -1,0 +1,7 @@
+/* Shared alignment for full-width news and tag archive pagination. */
+.news_info > .content_wrap > .nav-links,
+.news_info > .content_wrap > .wp-pagenavi {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}

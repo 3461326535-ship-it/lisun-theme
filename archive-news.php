@@ -18,6 +18,7 @@
     <meta name="description" content="LISUN is the Leader in Lighting and Electrical Test Instruments. Our main products are Goniophotometer, Integrating Sphere, Surge Genrator, Environmental Chambers. LISUN publishes the Lighting and Electrical Testing technology news. <?php wp_title(''); ?>">
     
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'news.css', '20261023-news-base1' ) ); ?>" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/archive-pagination.css' ) . '?20261028-align1' ); ?>" type="text/css" media="all" />
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 
