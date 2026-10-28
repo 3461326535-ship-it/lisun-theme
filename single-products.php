@@ -3,7 +3,7 @@
 <html lang="<?php echo esc_attr( $single_product_is_zh ? 'zh-CN' : 'en' ); ?>">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="<?php echo esc_attr( $single_product_is_zh ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width, initial-scale=1' ); ?>">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
     <title><?php if ( ! $single_product_is_zh && get_field('product-no') ) { echo esc_html(get_field('product-no')) . ' - '; } if (get_field('title')) { echo esc_html(get_field('title')); } else { wp_title(''); } echo " - " . esc_html(get_bloginfo('name')); ?></title>
