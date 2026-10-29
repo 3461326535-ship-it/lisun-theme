@@ -216,15 +216,16 @@ def capture(browser: Browser, site: Site, output_dir: Path) -> list[dict]:
         )
         page = context.new_page()
         for target in pages:
-            filename = f"{site.language}__{viewport.name}__{target['key']}.png"
-            image_path = output_dir / filename
+            relative_image = Path(site.language) / viewport.name / f"{target['key']}.png"
+            image_path = output_dir / relative_image
+            image_path.parent.mkdir(parents=True, exist_ok=True)
             record = {
                 "language": site.language,
                 "viewport": viewport.name,
                 "page": target["key"],
                 "source": target["source"],
                 "requested_url": target["url"],
-                "screenshot": filename,
+                "screenshot": relative_image.as_posix(),
                 "status": "pending",
             }
             try:
