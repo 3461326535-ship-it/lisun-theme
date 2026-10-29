@@ -74,8 +74,8 @@ SITES = (
             "applications_detail": "/applications/2394.html",
             "news_archive": "/news/",
             "news_detail": "/news/",
-            "about": "/about-us/",
-            "contact": "/contact-us/",
+            "about": "/about-us.html",
+            "contact": "/contact-us.html",
             "catalog": "/e-catalog.html",
             "not_found": "/__screenshot-audit-not-found__",
             "search": "/search/111",
@@ -98,8 +98,8 @@ SITES = (
             "applications_detail": "/applications/lm-79-and-lm-80-test-solutions.html",
             "news_archive": "/news/",
             "news_detail": "/news/",
-            "about": "/about-us/",
-            "contact": "/contact-us/",
+            "about": "/about-us.html",
+            "contact": "/contact-us.html",
             "catalog": "/e-catalog.html",
             "not_found": "/__screenshot-audit-not-found__",
             "search": "/search/111",
@@ -199,10 +199,12 @@ def resolve_pages(page: Page, site: Site) -> list[dict[str, str]]:
     return pages
 
 
-def capture(browser: Browser, site: Site, output_dir: Path) -> list[dict]:
+def capture(browser: Browser, site: Site, output_dir: Path, only_pages: set[str] | None = None) -> list[dict]:
     resolver_context = browser.new_context(viewport={"width": 1440, "height": 1100}, ignore_https_errors=True)
     resolver_page = resolver_context.new_page()
     pages = resolve_pages(resolver_page, site)
+    if only_pages:
+        pages = [target for target in pages if target["key"] in only_pages]
     resolver_context.close()
 
     records: list[dict] = []
@@ -279,16 +281,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=None, help="Output directory (default: timestamped directory under artifacts).")
     parser.add_argument("--chrome-path", default=None, help="Chrome executable; defaults to the standard Windows installation.")
+    parser.add_argument("--pages", default="", help="Optional comma-separated page keys, for example: about,contact.")
     args = parser.parse_args()
     timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     output_dir = args.output or DEFAULT_OUTPUT / timestamp
     output_dir.mkdir(parents=True, exist_ok=True)
     chrome_path = args.chrome_path or find_chrome()
+    only_pages = {item.strip() for item in args.pages.split(",") if item.strip()} or None
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, executable_path=chrome_path, args=["--disable-gpu"])
         try:
-            records = [record for site in SITES for record in capture(browser, site, output_dir)]
+            records = [record for site in SITES for record in capture(browser, site, output_dir, only_pages)]
         finally:
             browser.close()
     write_report(output_dir, records)
