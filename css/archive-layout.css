@@ -281,6 +281,30 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         padding: 0 !important;
     }
 
+    /* Some archive pages do not receive ShareThis buttons.  The empty
+       placeholder used to retain its 48px height and push the card grid down. */
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .sns_share_wrap {
+        display: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .sns_share_wrap:has(.st-btn) {
+        display: block !important;
+        min-height: 48px !important;
+        margin-top: 10px !important;
+        padding-top: 10px !important;
+    }
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar:has(> .right_wrap.archive_form_wrap) {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar:has(> .right_wrap.archive_form_wrap) + .right_wrap {
+        padding-top: 20px !important;
+    }
     .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field input,
     .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field textarea,
     .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field select,
