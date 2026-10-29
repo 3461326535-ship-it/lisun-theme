@@ -138,7 +138,11 @@ def discover_href(page: Page, site: Site, archive_url: str, kind: str) -> str | 
     for link in hrefs:
         href = link["href"]
         parsed = urlparse(href)
-        if not same_site(site, href) or parsed.path.rstrip("/") + "/" == archive_path:
+        if (
+            not same_site(site, href)
+            or parsed.path.rstrip("/") + "/" == archive_path
+            or not parsed.path.startswith(archive_path)
+        ):
             continue
         if parsed.path in ("/", "") or parsed.path.endswith(".pdf"):
             continue
@@ -192,7 +196,10 @@ def resolve_pages(page: Page, site: Site) -> list[dict[str, str]]:
                 if not key:
                     continue
                 discovered = discover_href(page, site, archive["url"], kind)
-                if discovered:
+                # Explicit paths are curated audit targets. Runtime discovery is
+                # only permitted for pages with no stable path yet; otherwise a
+                # footer/header link can silently replace the intended page.
+                if discovered and lookup[key]["source"] == "fallback":
                     lookup[key].update(url=discovered, source="discovered")
         except Exception as exc:  # archive still gets independently recorded later
             archive["discovery_error"] = str(exc)
@@ -275,6 +282,27 @@ def write_report(output_dir: Path, records: list[dict]) -> None:
         lines.extend(["", "## Errors", ""])
         lines.extend(f"- `{record['language']}/{record['viewport']}/{record['page']}`: {record.get('error', 'unknown error')}" for record in errors)
     (output_dir / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Keep a compact, human-readable record of the actual URL used for each
+    # logical page. The manifest contains one record per viewport, which is
+    # useful for automation but cumbersome when checking a route by hand.
+    unique_pages: dict[tuple[str, str], dict] = {}
+    for record in records:
+        unique_pages.setdefault((record["language"], record["page"]), record)
+    url_lines = [
+        "# Screenshot page URL list",
+        "",
+        "This is the URL actually captured for each page. `not_found` is the intentional 404 test page.",
+        "",
+        "| Language | Page | Captured URL | Source | HTTP |",
+        "| --- | --- | --- | --- | ---: |",
+    ]
+    for language, page in sorted(unique_pages):
+        record = unique_pages[(language, page)]
+        url = record.get("final_url") or record["requested_url"]
+        status = record.get("response_status", record["status"])
+        url_lines.append(f"| {language} | {page} | {url} | {record['source']} | {status} |")
+    (output_dir / "page-urls.md").write_text("\n".join(url_lines) + "\n", encoding="utf-8")
 
 
 def main() -> int:
