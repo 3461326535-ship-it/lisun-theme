@@ -16,7 +16,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
     <title><?php echo esc_html( lisun_theme_text( 'Search Results' ) ); ?></title>
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'search.css', '20261028-search-heading1' ) ); ?>" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'search.css', '20261029-search-form-align1' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head(); ?>
 </head>
@@ -201,6 +201,27 @@
                 <p><?php echo esc_html( 'zh' === lisun_theme_language() ? '您的电子邮件地址不会被公开。必填字段已标记 *' : 'Your email address will not be published. Required fields are marked *' ); ?></p>
                 <?php echo do_shortcode( '[wpforms id="' . absint( lisun_theme_form_id( 'message' ) ) . '"]' ); ?>
             </div>
+            <script>
+            (function () {
+                function alignSearchEnquiryForms() {
+                    document.querySelectorAll('.search_info .leave_form .wpforms-form').forEach(function (form) {
+                        var captcha = form.querySelector('.wpforms-field-captcha');
+                        var submit = form.querySelector('.wpforms-submit-container');
+                        if (!captcha || !submit || captcha.closest('.search-captcha-submit-row')) return;
+
+                        var row = document.createElement('div');
+                        row.className = 'search-captcha-submit-row';
+                        captcha.parentNode.insertBefore(row, captcha);
+                        row.appendChild(captcha);
+                        row.appendChild(submit);
+                    });
+                }
+
+                alignSearchEnquiryForms();
+                window.setTimeout(alignSearchEnquiryForms, 300);
+                window.setTimeout(alignSearchEnquiryForms, 1000);
+            }());
+            </script>
             <div class="clearfix"></div>
         </div>
     </div>

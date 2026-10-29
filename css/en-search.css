@@ -785,3 +785,78 @@ html[lang|=ar] .top_info .content_wrap .email:before,html[lang|=ar] .top_info .c
 html[lang|=ar] .top_info .content_wrap .tel{
   direction: ltr!important;
 }
+
+/* Search-page enquiry form: keep field edges and the captcha/submit row aligned. */
+.search_info .leave_form .wpforms-field-container,
+.search_info .leave_form .wpforms-field,
+.search_info .leave_form .wpforms-field input:not([type="hidden"]):not([type="submit"]),
+.search_info .leave_form .wpforms-field textarea {
+  box-sizing: border-box;
+  max-width: 100% !important;
+}
+.search_info .leave_form .wpforms-field input:not([type="hidden"]):not([type="submit"]),
+.search_info .leave_form .wpforms-field textarea {
+  width: 100% !important;
+  float: none;
+  margin: 0 !important;
+}
+.search_info .leave_form .search-captcha-submit-row {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+.search_info .leave_form .search-captcha-submit-row .wpforms-field-captcha {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.search_info .leave_form .search-captcha-submit-row .wpforms-captcha-math {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  position: static !important;
+  top: auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+.search_info .leave_form .search-captcha-submit-row .wpforms-captcha-equation {
+  position: static !important;
+  top: auto !important;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.search_info .leave_form .search-captcha-submit-row .wpforms-captcha-math input {
+  width: 90px !important;
+  flex: 0 0 90px;
+  margin: 0 !important;
+}
+.search_info .leave_form .search-captcha-submit-row .wpforms-submit-container {
+  flex: 0 0 auto;
+  width: auto !important;
+  float: none !important;
+  clear: none !important;
+  position: static !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: right;
+}
+.search_info .leave_form .search-captcha-submit-row .wpforms-submit-container button,
+.search_info .leave_form .search-captcha-submit-row button[type="submit"].wpforms-submit {
+  position: static !important;
+  top: auto !important;
+  display: block;
+  width: 98px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0;
+  border-radius: 34px !important;
+  background: #08c !important;
+  color: #fff !important;
+  line-height: 34px !important;
+  cursor: pointer;
+}
