@@ -9,7 +9,7 @@
     <title><?php if ( ! $single_product_is_zh && get_field('product-no') ) { echo esc_html(get_field('product-no')) . ' - '; } if (get_field('title')) { echo esc_html(get_field('title')); } else { wp_title(''); } echo " - " . esc_html(get_bloginfo('name')); ?></title>
     <meta name="description" content="<?php echo esc_attr(get_field('description')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'products-s.css', '20261022-2' ) ); ?>" type="text/css" media="all" />
-    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261028-related-type4" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261029-share-align1" type="text/css" media="all" />
     <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-cn-mobile.css' ) ); ?>?20261028-12" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head();?>

@@ -861,6 +861,13 @@
         .left_col_sticky .sns_share_wrap .sharethis-inline-share-buttons[style*="display: none"] {
             display: flex !important;
         }
+        @media (max-width: 768px) {
+        div#st-1 {
+            justify-content: flex-start !important;
+            padding-left: 10px !important;
+            box-sizing: border-box !important;
+        }
+        }
         .left_col_sticky .sns_share_wrap .sharethis-inline-share-buttons > * {
             flex-shrink: 0 !important;
             display: inline-block !important;

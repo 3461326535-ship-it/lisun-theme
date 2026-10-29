@@ -279,6 +279,7 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         flex: none !important;
         align-self: flex-start !important;
         padding: 0 !important;
+        gap: 24px 30px !important;
     }
 
     /* Keep the share row visible. Its actual button row is 32px high; the
@@ -287,7 +288,7 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         display: block !important;
         height: 32px !important;
         min-height: 32px !important;
-        margin: 4px 0 0 !important;
+        margin: 0 !important;
         padding: 0 !important;
     }
 
@@ -300,7 +301,11 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     }
 
     .left_right_wrap > .content_wrap > .left_wrap.sidebar:has(> .right_wrap.archive_form_wrap) {
-        padding-bottom: 0 !important;
+        padding-bottom: 24px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .message_form {
         margin-bottom: 0 !important;
     }
 
