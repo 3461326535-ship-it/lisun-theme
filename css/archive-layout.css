@@ -281,20 +281,22 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         padding: 0 !important;
     }
 
-    /* Some archive pages do not receive ShareThis buttons.  The empty
-       placeholder used to retain its 48px height and push the card grid down. */
+    /* Keep the share row visible. Its actual button row is 32px high; the
+       old placeholder spacing was what made the archive feel detached. */
     .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .sns_share_wrap {
-        display: none !important;
-        min-height: 0 !important;
-        margin: 0 !important;
+        display: block !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        margin: 4px 0 0 !important;
         padding: 0 !important;
     }
 
-    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .sns_share_wrap:has(.st-btn) {
-        display: block !important;
-        min-height: 48px !important;
-        margin-top: 10px !important;
-        padding-top: 10px !important;
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .sns_share_wrap [id^="st-"] {
+        height: 32px !important;
+        min-height: 32px !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .left_right_wrap > .content_wrap > .left_wrap.sidebar:has(> .right_wrap.archive_form_wrap) {
@@ -303,7 +305,7 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     }
 
     .left_right_wrap > .content_wrap > .left_wrap.sidebar:has(> .right_wrap.archive_form_wrap) + .right_wrap {
-        padding-top: 20px !important;
+        padding-top: 4px !important;
     }
     .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field input,
     .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field textarea,

@@ -19,7 +19,7 @@ lisun_render_archive_page(
 		'document_title'          => 'LISUN Successful Cases',
 		'description'             => $description,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261029-archive-grid-gap1',
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261029-archive-share-row1',
 		'stylesheet'              => 'case.css?20261023-taxonomy-cases1',
 		'wrapper_class'           => 'case_info',
 		'post_type'               => 'cases',
