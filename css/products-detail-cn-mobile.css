@@ -18,7 +18,7 @@
     }
 
     html:lang(zh) .product_info .left_col_sticky {
-        margin: 0 0 16px !important;
+        margin: 0 !important;
         padding: 16px 0 20px !important;
     }
 
