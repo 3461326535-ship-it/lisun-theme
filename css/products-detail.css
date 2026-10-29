@@ -1807,11 +1807,6 @@
             .img_info .swiper-wrapper .switch_item {
                 width: 100% !important;
             }
-            .img_info .img_nav {
-                display: flex !important;
-                justify-content: center !important;
-                gap: 6px !important;
-            }
             /* 表单全宽 */
             .message_form,
             .message_form .leave_form,
