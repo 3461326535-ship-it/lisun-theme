@@ -252,3 +252,36 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         padding-left: 15px !important;
     }
 }
+
+/* Archive and taxonomy sidebars reuse .right_wrap around the enquiry form.
+ * On narrow screens that legacy class still carries the 75% archive-column
+ * width, while the cards below occupy the complete sidebar.  Reset only the
+ * nested form wrapper, then make the WPForms controls fill their own column.
+ * This is language-neutral and is shared by Chinese and English archives. */
+@media (max-width: 1000px) {
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap > .message_form,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap > .message_form > .formwrap,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap > .message_form > .leave_form,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-container,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-form,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap {
+        float: none !important;
+        padding: 0 !important;
+    }
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field input,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field textarea,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field select,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .iti {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
