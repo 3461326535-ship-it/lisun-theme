@@ -26,7 +26,7 @@
        production page.  The media gallery manages its own gutter above. */
     html:lang(zh) .product_info .right_col_scroll {
         border-top: 1px solid #eee !important;
-        padding: 0 16px 40px !important;
+        padding: 36px 16px 40px !important;
         box-sizing: border-box !important;
     }
 
