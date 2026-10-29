@@ -68,7 +68,7 @@ SITES = (
             "cases_archive": "/cases/",
             "cases_detail": "/cases/",
             "standards_archive": "/standards/",
-            "standards_term": "/standards/iec-international-electrotechnical-commission/",
+            "standards_term": "/standards/iec/",
             "standards_detail": "/standards/12226.html",
             "applications_archive": "/applications/",
             "applications_detail": "/applications/2394.html",
@@ -247,6 +247,8 @@ def capture(browser: Browser, site: Site, output_dir: Path, only_pages: set[str]
                     final_url=page.url,
                     title=page.title(),
                 )
+                if response and response.status >= 400 and target["key"] != "not_found":
+                    record.update(status="error", error=f"Unexpected HTTP {response.status}")
             except Exception as exc:
                 record.update(status="error", error=f"{type(exc).__name__}: {exc}")
                 try:
