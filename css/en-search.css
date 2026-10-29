@@ -776,6 +776,29 @@ textarea {
 .search_info .content_wrap form {
   margin-top: 80px;
 }
+.search-pagination {
+  clear: both;
+  margin: 50px 0 40px;
+  padding: 40px 0 0;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+.search-pagination .page-numbers {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 5px 12px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: #f5f5f5;
+  color: #08c;
+  font-size: 13px;
+  text-decoration: none;
+}
+.search-pagination .page-numbers.current {
+  border-color: #08c;
+  background: #08c;
+  color: #fff;
+}
 html[lang|=ar] .top_info .content_wrap .email:after{
   float: right;
 }
