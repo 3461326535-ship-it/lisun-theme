@@ -22,6 +22,17 @@
         padding: 16px 0 20px !important;
     }
 
+    /* Keep the complete detail column on the same 16px mobile gutter as the
+       production page.  The media gallery manages its own gutter above. */
+    html:lang(zh) .product_info .right_col_scroll {
+        padding: 0 16px 40px !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(zh) .product_info .right_col_scroll .right_header_sticky {
+        width: 100% !important;
+    }
+
     html:lang(zh) .product_info .left_col_sticky .img_nav,
     html:lang(en) .product_info .left_col_sticky .img_nav {
         justify-content: flex-start !important;
