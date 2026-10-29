@@ -47,9 +47,6 @@
         }
 
         /* ── 3. 主内容区 ── */
-        .product_info {
-            padding-top: 10px !important; 
-        }
         .product_info > .content_wrap {
             display: flex !important;
             flex-direction: row !important;
