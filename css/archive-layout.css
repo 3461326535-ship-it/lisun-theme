@@ -285,3 +285,15 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         max-width: 100% !important;
         box-sizing: border-box !important;
     }
+
+    /* WPForms applies its medium control width on the single-line fields.
+       Remove that narrower cap so their right edge matches the textarea. */
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap input.wpforms-field-medium,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap input.wpforms-field-large,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap textarea.wpforms-field-medium,
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap textarea.wpforms-field-large {
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+    }
+}
