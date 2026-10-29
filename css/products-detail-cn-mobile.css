@@ -13,7 +13,7 @@
     html:lang(en) .product_info .left_col_sticky .img_info {
         width: 100% !important;
         margin-bottom: 8px !important;
-        padding: 0 15px !important;
+        padding: 0 16px !important;
         box-sizing: border-box !important;
     }
 
