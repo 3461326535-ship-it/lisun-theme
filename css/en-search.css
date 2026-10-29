@@ -799,6 +799,11 @@ textarea {
   background: #08c;
   color: #fff;
 }
+.search_info .sharethis-inline-share-buttons {
+  margin: 35px 0 0;
+  padding: 20px 0 10px;
+  border-top: 1px solid #eee;
+}
 html[lang|=ar] .top_info .content_wrap .email:after{
   float: right;
 }
