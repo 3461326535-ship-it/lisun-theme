@@ -274,6 +274,10 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
 
     .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap {
         float: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        flex: none !important;
+        align-self: flex-start !important;
         padding: 0 !important;
     }
 
