@@ -296,4 +296,23 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         max-width: none !important;
         box-sizing: border-box !important;
     }
+
+    /* WPForms layout columns retain a 10px side inset even after the input
+       itself is full-width.  On phone layouts that leaves every text field
+       10px short of the textarea. */
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field-layout-columns {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .left_right_wrap > .content_wrap > .left_wrap.sidebar > .right_wrap.archive_form_wrap .wpforms-field-layout-columns .wpforms-layout-column {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
 }
