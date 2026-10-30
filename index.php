@@ -1,6 +1,7 @@
 <!doctype html>
 
 <?php $home_is_zh = ( 'zh' === lisun_theme_language() ); ?>
+<?php $home_subheading_tag = $home_is_zh ? 'h2' : 'h3'; ?>
 <?php $home_trim_zh = static function ( $text, $bytes ) { $chars = preg_split( '//u', (string) $text, -1, PREG_SPLIT_NO_EMPTY ); $result = ''; $used = 0; foreach ( $chars as $char ) { $char_bytes = strlen( $char ); if ( $used + $char_bytes > $bytes ) { break; } $result .= $char; $used += $char_bytes; } return $result . '...'; }; ?>
 <html lang="<?php echo esc_attr( $home_is_zh ? 'zh-CN' : 'en' ); ?>">
 
@@ -40,7 +41,7 @@
     <?php endif; ?>
 
     <!-- 2026-10-13: Bust the homepage CSS cache after reserving image slots. -->
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', '20261023-home-parity1' ) ); ?>" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261023-home-parity1' : '20261030-en-home-tablet-banner1' ) ); ?>" type="text/css" media="all" />
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 
@@ -135,7 +136,7 @@ img.p-show { width:100%}
     <div class="out_wrap product_info">
 
         <div class="content_wrap">
-            <h2><img src="/wp-content/themes/lisun/img/hot.png" alt="<?php echo esc_attr( lisun_theme_text( 'Hot Products' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Hot Products' ) ); ?></h2>
+            <h2<?php echo $home_is_zh ? '' : ' class="h1"'; ?>><img src="/wp-content/themes/lisun/img/hot.png" alt="<?php echo esc_attr( lisun_theme_text( 'Hot Products' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Hot Products' ) ); ?></h2>
 
             <?php foreach($posts as $id):$images=get_field('product-image',$id);$image=$images[0]['product-image-item'] ?? array();if(empty($image))$image['url']='/wp-content/themes/lisun/img/default-300x300.jpg';$product_img_src=$image['sizes']['medium'] ?? $image['url'];?>
 
@@ -306,9 +307,9 @@ $application = get_field('home-application');
 
             <div class="right_wrap">
 
-                <h2><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                <<?php echo $home_subheading_tag; ?>><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
 
-                        data-src="/wp-content/themes/lisun/img/news.png" alt="<?php echo esc_attr( lisun_theme_text( 'Latest News' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Latest News' ) ); ?></h2>
+                        data-src="/wp-content/themes/lisun/img/news.png" alt="<?php echo esc_attr( lisun_theme_text( 'Latest News' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Latest News' ) ); ?></<?php echo $home_subheading_tag; ?>>
 
                 <div class="switch_wrap">
 
@@ -392,9 +393,9 @@ $application = get_field('home-application');
 
         <div class="content_wrap">
 
-            <h2><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+            <<?php echo $home_subheading_tag; ?>><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
 
-                        data-src="/wp-content/themes/lisun/img/customer.png" alt="<?php echo esc_attr( lisun_theme_text( 'Our Customers' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Our Customers' ) ); ?></h2>
+                        data-src="/wp-content/themes/lisun/img/customer.png" alt="<?php echo esc_attr( lisun_theme_text( 'Our Customers' ) ); ?>" /><?php echo esc_html( lisun_theme_text( 'Our Customers' ) ); ?></<?php echo $home_subheading_tag; ?>>
 
             <div class="switch_wrap">
 

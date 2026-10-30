@@ -2442,6 +2442,18 @@ h6 {
 
 }
 
+/* Keep the English homepage banner proportional on tablet widths. The desktop
+   hero stays 644px above this range; the existing mobile rule remains below it. */
+@media screen and (min-width: 1001px) and (max-width: 1140px) {
+
+  .banner_info {
+
+    height: auto;
+
+  }
+
+}
+
 @media screen and (max-width: 1000px) {
 
   .banner_info {
