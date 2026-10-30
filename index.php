@@ -21,6 +21,10 @@
 
     <meta name="description" content="<?php echo esc_attr(get_field('description',425));?>">
 
+    <?php if ( ! $home_is_zh ) : ?>
+    <meta name="keywords" content="<?php echo esc_attr(get_field('keywords',425));?>">
+    <?php endif; ?>
+
     <?php
     // 2026-10-13: Preload the first homepage banner so it can become the LCP resource immediately.
     $home_banner_rows = get_field('home-banner');
@@ -41,7 +45,7 @@
     <?php endif; ?>
 
     <!-- 2026-10-13: Bust the homepage CSS cache after reserving image slots. -->
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261023-home-parity1' : '20261030-en-home-tablet-banner1' ) ); ?>" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261023-home-parity1' : '20261030-en-home-production-parity1' ) ); ?>" type="text/css" media="all" />
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 
@@ -84,7 +88,7 @@ img.p-show { width:100%}
     <?php if(have_rows('home-banner')):$lisun_first_banner=true;?>
 
     <!-- 2026-10-12: Reserve the first banner slot and lazy-load later slides to prevent CLS. -->
-    <div class="out_wrap banner_info switch_wrap">
+    <div class="out_wrap banner_info switch_wrap<?php echo $home_is_zh ? '' : ' heightauto'; ?>">
 
         <?php while(have_rows('home-banner')):the_row();$image=get_sub_field('home-banner-item');$mimage=get_sub_field('home-mbanner-item');
         $home_banner_url = is_array($image)
