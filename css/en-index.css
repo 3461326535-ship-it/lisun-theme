@@ -2568,6 +2568,17 @@ h6 {
 
 }
 
+/* Keep the English homepage product grid at four columns on tablets. */
+@media screen and (min-width: 768px) and (max-width: 1000px) {
+
+  .product_info .content_wrap .list {
+
+    width: 25%;
+
+  }
+
+}
+
 @media screen and (max-width: 766px) {
 
   .customer_info .content_wrap h3 {
