@@ -165,7 +165,7 @@
     top: -1px;
 }
 .out_wrap.top_info .content_wrap .language .cur_language:before {
-    content: url("/wp-content/themes/lisun/img/zh.jpg");
+    content: url("/wp-content/plugins/gtranslate/flags/16/zh-CN.png");
     position: absolute;
     top: 0;
     bottom: 0;

@@ -131,7 +131,7 @@
 }
 .cur_language:before,
 .cur_language::before {
-    content: url("/wp-content/themes/lisun/img/en.jpg") !important;
+    content: url("/wp-content/plugins/gtranslate/flags/16/en.png") !important;
     display: block !important;
     position: absolute;
     top: 0;
