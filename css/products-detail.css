@@ -1791,9 +1791,28 @@
             /* 2026-11-11 16:03 CST: Match the Chinese mobile product-detail 16px side gutters without changing tablet or desktop. */
             html:lang(en) .product_info .right_col_scroll {
                 padding: 0 16px 40px !important;
+                /* 2026-11-11 16:15 CST: Restore the production mobile divider and its 36px separation after SNS. */
+                margin-top: 36px !important;
+                border-top: 1px solid #e5e5e5 !important;
             }
             html:lang(en) .product_info .right_col_scroll .right_header_sticky {
                 width: 100% !important;
+                padding: 12px 0 8px !important;
+            }
+            /* 2026-11-11 16:15 CST: Match production mobile tab density and content-card typography without touching other breakpoints. */
+            html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav {
+                padding: 3px !important;
+            }
+            html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+                padding: 6px 8px !important;
+                font-size: 11px !important;
+            }
+            html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav .tab-icon {
+                width: 13px !important;
+                height: 13px !important;
+            }
+            html:lang(en) .product_info .right_col_scroll .tab_content > li.active {
+                padding: 16px 20px 20px !important;
             }
             .right_col_scroll .right_header_sticky {
                 position: sticky !important;
