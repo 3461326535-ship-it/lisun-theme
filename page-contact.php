@@ -167,6 +167,41 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
 	
 	.smicode{width:124px;}
 	</style>
+	<?php if ( ! $is_zh_contact ) : ?>
+	<style>
+	/* 2026-11-11 15:47 CST: Keep the English mobile captcha input and submit button on one aligned row, including 320px screens. */
+	@media only screen and (max-width: 768px) {
+		.formwrap .wpforms-form {
+			position: relative !important;
+		}
+		.formwrap .wpforms-field-captcha .wpforms-captcha-math input {
+			width: 70px !important;
+			max-width: 70px !important;
+			height: 38px !important;
+		}
+		.formwrap div.wpforms-container-full .wpforms-form .wpforms-submit-container {
+			position: absolute !important;
+			right: 0 !important;
+			bottom: 4px !important;
+			float: none !important;
+			clear: none !important;
+			width: 98px !important;
+			height: 38px !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			text-align: right !important;
+		}
+		.formwrap div.wpforms-container-full .wpforms-form .wpforms-submit-container button.wpforms-submit {
+			position: static !important;
+			top: auto !important;
+			width: 98px !important;
+			height: 38px !important;
+			line-height: 38px !important;
+			margin: 0 !important;
+		}
+	}
+	</style>
+	<?php endif; ?>
 	<?php if ( $is_zh_contact ) : ?>
 	<style>
 	/* Match the Chinese production contact form dimensions and two-column fields. */
