@@ -75,10 +75,52 @@
 	margin: 0 !important;
 	padding: 0 !important;
 	color: #078bc9 !important;
-	font-size: 28px !important;
+	/* 2026-11-11 14:18 CST: Match the corresponding production application/standard H1, not the product-detail 14px rule. */
+	font-size: 20px !important;
 	font-weight: 500 !important;
-	line-height: 1.35 !important;
+	line-height: 22px !important;
 	text-align: center !important;
+}
+
+/* 2026-11-11 14:18 CST: Apply the approved 13px detail-content scale to
+ * application/standard content and related-tab copy without touching products. */
+.application_info .detail_tabs .tab_panels,
+.standards_info .detail_tabs .tab_panels,
+.application_info .detail_tabs .tab_panels .rich_text,
+.standards_info .detail_tabs .tab_panels .rich_text,
+.application_info .detail_tabs .tab_panels p,
+.standards_info .detail_tabs .tab_panels p,
+.application_info .detail_tabs .tab_panels li,
+.standards_info .detail_tabs .tab_panels li,
+.application_info .detail_tabs .tab_panels a,
+.standards_info .detail_tabs .tab_panels a,
+.application_info .detail_tabs .tab_panels td,
+.standards_info .detail_tabs .tab_panels td,
+.application_info .detail_tabs .tab_panels th,
+.standards_info .detail_tabs .tab_panels th {
+	font-size: 13px !important;
+}
+
+/* 2026-11-11 14:18 CST: Legacy page CSS floats related-card headings left.
+ * Reset the card text flow so excerpts retain the full body column width. */
+.application_info .detail_tabs .related_articles h2,
+.standards_info .detail_tabs .related_articles h2,
+.application_info .detail_tabs .related_applications h2,
+.standards_info .detail_tabs .related_applications h2 {
+	float: none !important;
+	display: block !important;
+	width: 100% !important;
+	margin: 0 0 8px !important;
+}
+
+.application_info .detail_tabs .related_articles p,
+.standards_info .detail_tabs .related_articles p,
+.application_info .detail_tabs .related_applications p,
+.standards_info .detail_tabs .related_applications p {
+	float: none !important;
+	display: -webkit-box !important;
+	clear: both !important;
+	width: 100% !important;
 }
 
 .application_info .detail_tabs .right_header_sticky,
@@ -117,7 +159,7 @@
 @media (max-width: 767px) {
 	.application_info .application_title_info h1,
 	.standards_info .standards_title_info h1 {
-		font-size: 22px !important;
+		font-size: 20px !important;
 	}
 
 	.application_info .detail_tabs .tab_panel.active > .rich_text,
