@@ -1787,6 +1787,14 @@
                 min-width: 0 !important;
                 padding: 0 0 40px 0 !important;
             }
+
+            /* 2026-11-11 16:03 CST: Match the Chinese mobile product-detail 16px side gutters without changing tablet or desktop. */
+            html:lang(en) .product_info .right_col_scroll {
+                padding: 0 16px 40px !important;
+            }
+            html:lang(en) .product_info .right_col_scroll .right_header_sticky {
+                width: 100% !important;
+            }
             .right_col_scroll .right_header_sticky {
                 position: sticky !important;
                 top: 60px !important;

@@ -10,7 +10,7 @@
     <meta name="description" content="<?php echo esc_attr(get_field('description')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'products-s.css', '20261022-2' ) ); ?>" type="text/css" media="all" />
     <?php // 2026-11-11 14:57 CST: Bust the product-detail stylesheet cache for captcha/submit top alignment. ?>
-    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261111-captcha-submit-align" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261111-en-mobile-gutters" type="text/css" media="all" /> <?php // 2026-11-11 16:03 CST: Refresh English mobile product-detail gutters. ?>
     <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-cn-mobile.css' ) ); ?>?20261028-12" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head();?>
