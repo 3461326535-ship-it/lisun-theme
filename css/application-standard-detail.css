@@ -156,6 +156,19 @@
 	box-sizing: border-box !important;
 }
 
+/* 2026-11-11 14:26 CST: Related tabs already have the panel frame above.
+ * Remove detail-shared's second frame from the panel's first content wrapper
+ * while keeping the individual related cards and the Content panel intact. */
+.application_info .detail_tabs .tab_panel:not(#tab-content).active > div,
+.standards_info .detail_tabs .tab_panel:not(#tab-content).active > div {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
 @media (max-width: 767px) {
 	.application_info .application_title_info h1,
 	.standards_info .standards_title_info h1 {
