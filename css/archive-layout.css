@@ -253,6 +253,84 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     }
 }
 
+/* 2026-11-11 11:56 CST: English archive/taxonomy alignment audit.
+ * Scope deliberately excludes product/application/standard detail pages and
+ * every Chinese page. */
+@media (min-width: 1001px) {
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .archive_intro,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .archive_intro,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro {
+        float: left;
+        margin: 40px 0 0 !important;
+        padding: 0 !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap:has(> .archive_intro) > .right_wrap:not(.archive_form_wrap),
+    html:lang(en) .left_right_wrap.application_info > .content_wrap:has(> .archive_intro) > .right_wrap:not(.archive_form_wrap),
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap:has(> .archive_intro) > .right_wrap:not(.archive_form_wrap),
+    html:lang(en) .left_right_wrap.product_info > .content_wrap:has(> .archive_intro) > .left_wrap.sidebar,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap:has(> .archive_intro) > .left_wrap.sidebar,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap:has(> .archive_intro) > .left_wrap.sidebar {
+        padding-top: 48px !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links {
+        padding-left: 30px !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap {
+        width: calc(100% + clamp(80px, 5.4vw, 110px)) !important;
+        flex-shrink: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons {
+        display: flex !important;
+        width: 100% !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        gap: 0 !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .st-btn,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .st-btn,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .st-btn {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        margin: 0 !important;
+    }
+
+    /* 2026-11-11 11:56 CST: Standards taxonomy alone retained the nested form's legacy 48px top
+       inset. Align its blue form edge with the first standards card. */
+    html:lang(en) .left_right_wrap.standards_taxonomy_info > .content_wrap > .left_wrap.sidebar .message_form {
+        margin-top: -48px !important;
+    }
+}
+
+@media (max-width: 1000px) {
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links {
+        padding-left: 15px !important;
+    }
+}
+
 /* Archive and taxonomy sidebars reuse .right_wrap around the enquiry form.
  * On narrow screens that legacy class still carries the 75% archive-column
  * width, while the cards below occupy the complete sidebar.  Reset only the

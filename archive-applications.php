@@ -15,7 +15,8 @@ lisun_render_archive_page(
 		'document_title'  => 'LISUN supply LED lighting tester, automative testing and mobile tester.',
 		'description'     => 'LISUN supply the Test Instruments and Solutions for LED lighting, Mobile and Network, Automotive Electronics, Household Applicances, Plug & Switch.',
 		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
-		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261029-archive-form-gap2',
+		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
+		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-archive-audit5',
 		'stylesheet'      => 'application.css',
 		'script'          => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'   => 'application_info',

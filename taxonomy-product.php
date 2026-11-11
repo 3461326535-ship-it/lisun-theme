@@ -18,7 +18,8 @@ lisun_render_archive_page(
 		'document_title'          => 'LISUN Products',
 		'description'             => $description,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261029-archive-form-gap2',
+		// 2026-11-11 11:56 CST: Load English-scoped taxonomy alignment fixes; Chinese selectors remain untouched.
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-archive-audit5',
 		'stylesheet'              => 'products.css?20261023-taxonomy-products1',
 		'script'                  => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'           => 'product_info',
