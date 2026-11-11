@@ -947,8 +947,7 @@ add_action('lisun_product_data_updated', [Lisun_Nav::class, 'clear_cache']);
             <a class="<?php echo esc_attr( $top_contacts['phone']['class'] ); ?>" href="<?php echo esc_url( $top_contacts['phone']['href'] ); ?>"<?php echo ! empty( $top_contacts['phone']['style'] ) ? ' style="' . esc_attr( $top_contacts['phone']['style'] ) . '"' : ''; ?>><?php echo esc_html( $top_contacts['phone']['label'] ); ?><?php if ( ! empty( $top_contacts['phone']['image'] ) ) : ?><span><img src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="<?php echo esc_url( $top_contacts['phone']['image'] ); ?>" alt="wechat" width="150"></span><?php endif; ?></a>
         <?php endif; ?>
 
-        <div class="language">
-            <!-- 2026-11-11 11:55 CST: Render the English flag as real markup so its x/y alignment is independent of pseudo-element metrics. -->
+        <!-- 2026-11-11 11:55 CST: Render the English flag as real markup so its x/y alignment is independent of pseudo-element metrics. --><div class="language">
             <a class="cur_language fa" href="javascript:;" aria-label="<?php esc_attr_e('Choose language', 'lisun'); ?>">
                 <?php echo $is_zh ? '中文简体' : '<img src="//www.lisungroup.com/wp-content/plugins/gtranslate/flags/16/en.png" data-gt-lazy-src="//www.lisungroup.com/wp-content/plugins/gtranslate/flags/16/en.png" height="16" width="16" alt="en" style="position:absolute;top:0;bottom:0;left:0;margin:auto;background-color:#0088cc;"> English'; ?>
             </a>
