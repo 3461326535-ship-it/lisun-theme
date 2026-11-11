@@ -255,6 +255,24 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
 
 /* 2026-11-11 15:13 CST: Match the Chinese mobile archive pattern: one full-width card per row on all six English archive/taxonomy pages. */
 @media (max-width: 767px) {
+    /* 2026-11-11 15:37 CST: Restore production-like breathing room and readable leading around mobile archive descriptions. */
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .archive_intro,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .archive_intro,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .archive_intro {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px 15px !important;
+        line-height: 1.8 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 2026-11-11 15:37 CST: Remove the duplicated 48px card-area inset so SNS-to-card spacing equals form-to-SNS spacing. */
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap),
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap),
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) {
+        padding-top: 0 !important;
+    }
+
     html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
     html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list {

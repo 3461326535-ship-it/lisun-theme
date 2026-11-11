@@ -17,7 +17,7 @@ lisun_render_archive_page(
 		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
 		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
-		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-mobile-single-column1',
+		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-mobile-spacing1', // 2026-11-11 15:37 CST: Refresh mobile description/SNS spacing.
 		'stylesheet'      => 'application.css',
 		'script'          => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'   => 'application_info',
