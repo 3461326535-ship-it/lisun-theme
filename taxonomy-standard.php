@@ -17,7 +17,8 @@ lisun_render_archive_page(
 		'description'             => $description,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
 		// 2026-11-11 11:56 CST: Give the English standards taxonomy its isolated form-alignment hook and cache key.
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-standard-taxonomy-padding1',
+		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-mobile-single-column1',
 		'stylesheet'              => 'standards.css?20261023-taxonomy-standards1',
 		'script'                  => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'           => 'standards_info standards_archive_info standards_taxonomy_info',

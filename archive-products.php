@@ -23,7 +23,8 @@ lisun_render_archive_page(
 		// fall back to unstyled browser defaults.
 		'base_stylesheet'  => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
 		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
-		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-archive-audit5',
+		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
+		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-mobile-single-column1',
 		'script'           => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'    => 'product_info',
 		'post_type'       => 'products',

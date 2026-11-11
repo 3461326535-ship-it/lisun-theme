@@ -17,7 +17,8 @@ lisun_render_archive_page(
 		'description'             => $description,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
 		// 2026-11-11 11:56 CST: Load English-scoped taxonomy alignment fixes; Chinese selectors remain untouched.
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-archive-audit5',
+		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-mobile-single-column1',
 		'stylesheet'              => 'application.css?20261023-taxonomy-applications1',
 		'script'                  => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'           => 'application_info',
