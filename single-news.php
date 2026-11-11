@@ -1,4 +1,21 @@
-<?php $single_news_is_zh = ( 'zh' === lisun_theme_language() ); ?>
+<?php
+$single_news_is_zh = ( 'zh' === lisun_theme_language() );
+// 2026-11-11 11:58 CST: Route only English news into the new two-column editorial detail renderer.
+if ( ! $single_news_is_zh ) {
+	$lisun_editorial_detail = array(
+		'post_type'     => 'news',
+		'wrapper_class' => 'news_info',
+		'tabs_class'    => 'news_detail_tabs',
+		'image_field'   => 'news-image',
+		'content_field' => 'news-text',
+		'archive_url'   => home_url( '/news/' ),
+		'archive_label' => 'News',
+		'legacy_css'    => 'news-s.css',
+	);
+	require get_template_directory() . '/includes/single-editorial-detail.php';
+	return;
+}
+?>
 <!doctype html>
 
 

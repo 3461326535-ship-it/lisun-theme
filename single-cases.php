@@ -1,4 +1,21 @@
-<?php $single_case_is_zh = ( 'zh' === lisun_theme_language() ); ?>
+<?php
+$single_case_is_zh = ( 'zh' === lisun_theme_language() );
+// 2026-11-11 11:58 CST: Route only English cases into the new two-column editorial detail renderer.
+if ( ! $single_case_is_zh ) {
+	$lisun_editorial_detail = array(
+		'post_type'     => 'cases',
+		'wrapper_class' => 'case_info',
+		'tabs_class'    => 'case_detail_tabs',
+		'image_field'   => 'cases-image',
+		'content_field' => 'cases-text',
+		'archive_url'   => home_url( '/cases/' ),
+		'archive_label' => 'Successful Case',
+		'legacy_css'    => 'cases-s.css',
+	);
+	require get_template_directory() . '/includes/single-editorial-detail.php';
+	return;
+}
+?>
 <!doctype html>
 
 <html lang="<?php echo esc_attr( $single_case_is_zh ? 'zh-CN' : 'en' ); ?>">

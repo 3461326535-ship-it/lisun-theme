@@ -1,0 +1,67 @@
+/* 2026-11-11 11:58 CST: English-only news and case detail refinements layered on detail-shared.css. */
+html:lang(en) .editorial_detail_tabs .editorial_meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    margin: 0 0 6px;
+    color: #666;
+}
+
+/* 2026-11-11 11:59 CST: detail-shared styles the visual padding on <li>, while its click handler is
+   bound to the nested <a>. Put the padding on the link so the complete visible
+   tab is a reliable hit target, including its edges. */
+html:lang(en) .editorial_detail_tabs .tab_nav li {
+    padding: 0 !important;
+}
+
+html:lang(en) .editorial_detail_tabs .tab_nav li > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 100% !important;
+    padding: 7px 14px !important;
+    border-radius: 7px !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+}
+
+/* 2026-11-11 11:59 CST: Lock editorial titles/body to the approved 20px/13px typography. */
+html:lang(en) .editorial_detail_tabs .news_title_info h1,
+html:lang(en) .editorial_detail_tabs .case_title_info h1 {
+    font-size: 20px !important;
+    line-height: 22px !important;
+}
+
+html:lang(en) .editorial_detail_tabs .rich_text,
+html:lang(en) .editorial_detail_tabs .rich_text p,
+html:lang(en) .editorial_detail_tabs .rich_text p a,
+html:lang(en) .editorial_detail_tabs .rich_text li,
+html:lang(en) .editorial_detail_tabs .rich_text li a,
+html:lang(en) .editorial_detail_tabs .rich_text table,
+html:lang(en) .editorial_detail_tabs .rich_text th,
+html:lang(en) .editorial_detail_tabs .rich_text td,
+html:lang(en) .editorial_detail_tabs .rich_text td p {
+    font-size: 13px !important;
+}
+
+html:lang(en) .editorial_detail_tabs .editorial_meta span {
+    margin: 0 !important;
+    color: #666;
+    line-height: 22px;
+}
+
+html:lang(en) .editorial_detail_tabs .detail_tags {
+    clear: both;
+    margin-top: 20px;
+}
+
+html:lang(en) .editorial_detail_tabs .tab_panels img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 767px) {
+    html:lang(en) .editorial_detail_tabs .editorial_meta {
+        gap: 0 8px;
+    }
+}
