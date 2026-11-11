@@ -227,16 +227,20 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
                 $tel = get_sub_field('contact-tel');
                 $email = get_sub_field('contact-email');
                 $weixin = $contact_weixin;
+                // 2026-11-11 11:55 CST: English QQ/WeChat belong to Shanghai; retain the Chinese first-office rule.
+                $show_messaging_contacts = $is_zh_contact
+                    ? ( 0 === $i )
+                    : ( false !== stripos( (string) $title, 'SHANGHAI' ) );
             ?>
             <div class="list">
                 <h4><?=$title?></h4>
                 <?php if ($add): ?><p class="fa address"><?=$add?></p><?php endif;?>
-				<?php if ($tel): ?><p class="fa tel" style="width: 60%;"><a href="tel:<?=$tel?>"><?=$tel?></a></p><?php endif;?>
-                <?php if($i==0){
+				<?php if ($tel): ?><p class="fa tel"<?php if ( $is_zh_contact ) : ?> style="width: 60%;"<?php endif; ?>><a href="tel:<?=$tel?>"><?=$tel?></a></p><?php endif;?>
+                <?php if ( $show_messaging_contacts ) {
 				?>
 				<?php if ( ! empty( $weixin['wechat2'] ) ) : ?>
 
-                            <p class="fa wechat" style="width: 40%;">
+                            <p class="fa wechat"<?php if ( $is_zh_contact ) : ?> style="width: 40%;"<?php endif; ?>>
 
                                 <svg t="1583390107365" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="//www.w3.org/2000/svg" p-id="16533" width="22" height="22">
 
@@ -248,7 +252,7 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
 
                                 <a class="wechat2" href="tel:<?= "+86".str_replace("+86","",$weixin['wechat_text2']) ?>" target="_bank">
 
-                                    <?= str_replace("+86","",$weixin['wechat_text2']) ?>
+                                    <?= esc_html( ( $is_zh_contact ? '' : '+86' ) . str_replace( '+86', '', $weixin['wechat_text2'] ) ) ?>
 
                                     <img src="<?= $weixin['wechat2'] ?>" class="smicode" alt="wechat" >
 
@@ -257,13 +261,13 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
                             </p><br />
 
                         <?php endif; ?>
-				<?php }?>				<?php if ($email): ?><p class="fa email" <?php if (empty($weixin['wechat2'])) : ?>style="width:100%"<?php else : ?>style="width: 60%;"<?php endif; ?>><a href="mailto:<?php echo $email;?>"><?=$email?></a></p><?php endif;?>
-                <?php if($i==0){
+				<?php }?>				<?php if ($email): ?><p class="fa email"<?php if ( ! $show_messaging_contacts || empty($weixin['wechat2']) ) : ?> style="width:100%"<?php elseif ( $is_zh_contact ) : ?> style="width: 60%;"<?php endif; ?>><a href="mailto:<?php echo $email;?>"><?=$email?></a></p><?php endif;?>
+                <?php if ( $show_messaging_contacts ) {
 			
 				?>
 				<?php if ( $contact_qq ) : ?>
 
-                           <p class="fa qq" style="width: 40%;">
+                           <p class="fa qq"<?php if ( $is_zh_contact ) : ?> style="width: 40%;"<?php endif; ?>>
 
                                 <svg t="1583387675750" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="//www.w3.org/2000/svg" p-id="1192" width="20" height="20">
 

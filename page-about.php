@@ -72,15 +72,30 @@
 
         <div class="content_wrap">
 
-            <div class="left_wrap">
+            <?php // 2026-11-11 11:55 CST: Keep Bilibili for Chinese and restore the YouTube lazy-player markup for English. ?>
+            <?php if ( $about_is_zh ) : ?>
 
-                <div class="vedio">
+                <div class="left_wrap">
 
-                    <iframe src="//player.bilibili.com/player.html?aid=<?php echo esc_attr(get_field('about-video')); ?>&amp;page=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" autoplay=""> </iframe>
+                    <div class="vedio">
+
+                        <iframe src="//player.bilibili.com/player.html?aid=<?php echo esc_attr(get_field('about-video')); ?>&amp;page=1&amp;autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" autoplay=""> </iframe>
+
+                    </div>
 
                 </div>
 
-            </div>
+            <?php else : ?>
+
+                <div class="left_wrap vedio about-video" data-src="https://www.youtube.com/embed/<?php echo esc_attr(get_field('about-video')); ?>">
+
+                    <i class="vedio_play fa"></i>
+
+                    <img alt="LISUN Group Company Video" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="/wp-content/themes/lisun/img/vedio.jpg" loading="lazy" decoding="async" />
+
+                </div>
+
+            <?php endif; ?>
 
             <div class="right_wrap">
 
@@ -182,7 +197,8 @@
 
 
 
-    <script type="text/javascript" src="/wp-content/themes/lisun/js/about.js?20261023-about-parity1"></script>
+    <?php // 2026-11-11 11:55 CST: Load the platform-specific player script without changing the Chinese asset. ?>
+    <script type="text/javascript" src="/wp-content/themes/lisun/js/<?php echo $about_is_zh ? 'about.js?20261023-about-parity1' : 'en-about.js?20261111-about-video-platform1'; ?>"></script>
 
 
 
