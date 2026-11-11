@@ -1790,9 +1790,9 @@
 
             /* 2026-11-11 16:03 CST: Match the Chinese mobile product-detail 16px side gutters without changing tablet or desktop. */
             html:lang(en) .product_info .right_col_scroll {
-                padding: 0 16px 40px !important;
-                /* 2026-11-11 16:15 CST: Restore the production mobile divider and its 36px separation after SNS. */
-                margin-top: 36px !important;
+                /* 2026-11-11 16:33 CST: Split the production spacing around the divider so SNS has balanced space above and below. */
+                padding: 26px 16px 40px !important;
+                margin-top: 10px !important;
                 border-top: 1px solid #e5e5e5 !important;
             }
             html:lang(en) .product_info .right_col_scroll .right_header_sticky {
