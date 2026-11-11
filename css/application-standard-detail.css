@@ -142,6 +142,35 @@
 	box-sizing: border-box !important;
 }
 
+/* 2026-11-11 14:29 CST: Legacy editor content contains floated blocks. Make
+ * the Content card establish its own formatting context so its border grows
+ * around every paragraph instead of allowing later text to escape below it. */
+.application_info .detail_tabs #tab-content > .rich_text,
+.standards_info .detail_tabs #tab-content > .rich_text {
+	display: flow-root !important;
+	height: auto !important;
+	min-height: 0 !important;
+	overflow: visible !important;
+}
+
+/* 2026-11-11 14:29 CST: Tags belong after the complete article. Clear editor
+ * floats and keep generated tag links in a normal full-width line. */
+.application_info .detail_tabs #tab-content .detail_tags,
+.standards_info .detail_tabs #tab-content .detail_tags {
+	display: block !important;
+	float: none !important;
+	clear: both !important;
+	width: 100% !important;
+	margin: 20px 0 0 !important;
+	padding: 0 !important;
+}
+
+.application_info .detail_tabs #tab-content .detail_tags a,
+.standards_info .detail_tabs #tab-content .detail_tags a {
+	display: inline !important;
+	float: none !important;
+}
+
 .application_info .detail_tabs .tab_panel.active > .rich_text > h2:first-child,
 .standards_info .detail_tabs .tab_panel.active > .rich_text > h2:first-child {
 	margin-top: 0 !important;
