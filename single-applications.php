@@ -100,7 +100,8 @@ if ( $application_product_ids && ! $application_product_tab ) {
 								'applications' => $single_application_is_zh ? '应用' : 'Applications',
 								'standards'    => $single_application_is_zh ? '标准' : 'Standards',
 								'cases'        => $single_application_is_zh ? '案例' : 'Cases',
-								'articles'     => $single_application_is_zh ? '文章' : 'Articles',
+								// 2026-11-11 14:44 CST: Keep the English technical-article tab label consistent with product details.
+								'articles'     => $single_application_is_zh ? '文章' : 'Tech Articles',
 							);
 							$related_label = isset( $related_labels[ $related_key ] ) ? $related_labels[ $related_key ] : $application_related_tab['label'];
 							$related_target = 'tab-' . sanitize_title( $application_related_tab['name'] );

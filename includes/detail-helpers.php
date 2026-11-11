@@ -440,7 +440,8 @@ if ( ! function_exists( 'lisun_render_related_tab_panel' ) ) {
 					<?php endforeach; ?>
 				</div>
 			<?php elseif ( strpos( $tab_key, 'article' ) !== false || strpos( $tab_key, 'news' ) !== false || strpos( $tab_key, 'technical' ) !== false ) : ?>
-				<div class="related_articles">
+				<?php // 2026-11-11 14:44 CST: English detail pages use the product-detail article hierarchy; preserve the Chinese image-card design. ?>
+				<div class="related_articles<?php echo lisun_theme_language() !== 'zh' ? ' related_articles_text' : ''; ?>">
 					<?php
 					foreach ( $items as $item ) :
 						$item_id = is_object( $item ) ? intval( $item->ID ) : intval( $item );
@@ -448,15 +449,23 @@ if ( ! function_exists( 'lisun_render_related_tab_panel' ) ) {
 							continue;
 						}
 						?>
-						<div class="article_item">
-							<div class="article_thumb">
-								<a href="<?php echo esc_url( get_permalink( $item_id ) ); ?>"><img alt="<?php echo esc_attr( get_the_title( $item_id ) ); ?>" src="<?php echo esc_url( lisun_render_related_image( $item_id ) ); ?>" width="400" height="300" loading="lazy" decoding="async"></a>
-							</div>
-							<div class="article_body">
+						<?php if ( lisun_theme_language() !== 'zh' ) : ?>
+							<article class="article_item">
 								<h2><a href="<?php echo esc_url( get_permalink( $item_id ) ); ?>" class="article-title-link"><?php echo esc_html( get_the_title( $item_id ) ); ?></a></h2>
+								<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $item_id ) ); ?>"><?php echo esc_html( get_the_date( 'd M, Y', $item_id ) ); ?></time>
 								<p><?php echo esc_html( lisun_get_related_excerpt( $item_id ) ); ?></p>
+							</article>
+						<?php else : ?>
+							<div class="article_item">
+								<div class="article_thumb">
+									<a href="<?php echo esc_url( get_permalink( $item_id ) ); ?>"><img alt="<?php echo esc_attr( get_the_title( $item_id ) ); ?>" src="<?php echo esc_url( lisun_render_related_image( $item_id ) ); ?>" width="400" height="300" loading="lazy" decoding="async"></a>
+								</div>
+								<div class="article_body">
+									<h2><a href="<?php echo esc_url( get_permalink( $item_id ) ); ?>" class="article-title-link"><?php echo esc_html( get_the_title( $item_id ) ); ?></a></h2>
+									<p><?php echo esc_html( lisun_get_related_excerpt( $item_id ) ); ?></p>
+								</div>
 							</div>
-						</div>
+						<?php endif; ?>
 					<?php endforeach; ?>
 				</div>
 			<?php else : ?>
@@ -701,7 +710,8 @@ if ( ! function_exists( 'lisun_detail_assets' ) ) {
 		$base = get_template_directory_uri();
 		// 2026-10-12: Bump the CSS key so the image/CLS rules cannot reuse the old v16 response.
 		// 2026-10-13: Bump after restoring production detail typography (13px body text / 22px H1 line box).
-		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=30' ) . '" media="all" />' . "\n";
+		// 2026-11-11 14:44 CST: Bust the shared detail stylesheet cache for unified English Tech Articles cards.
+		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=31' ) . '" media="all" />' . "\n";
 		// 2026-10-12: JS v16 already contains the deterministic detail-image loader.
 		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=18' ) . '"></script>' . "\n";
 		echo '<script src="' . esc_url( $base . '/js/application-standard-tabs.js?v=1' ) . '" defer></script>' . "\n";

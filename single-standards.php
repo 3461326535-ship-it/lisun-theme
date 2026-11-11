@@ -98,7 +98,8 @@ if ( $standard_product_ids && ! $standard_product_tab ) {
 								'applications' => $single_standard_is_zh ? '应用' : 'Applications',
 								'standards'    => $single_standard_is_zh ? '标准' : 'Standards',
 								'cases'        => $single_standard_is_zh ? '案例' : 'Cases',
-								'articles'     => $single_standard_is_zh ? '文章' : 'Articles',
+								// 2026-11-11 14:44 CST: Keep the English technical-article tab label consistent with product details.
+								'articles'     => $single_standard_is_zh ? '文章' : 'Tech Articles',
 							);
 							$related_label  = isset( $related_labels[ $related_key ] ) ? $related_labels[ $related_key ] : $standard_related_tab['label'];
 							$related_target = 'tab-' . sanitize_title( $standard_related_tab['name'] );
