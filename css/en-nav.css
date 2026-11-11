@@ -131,13 +131,9 @@
 }
 .cur_language:before,
 .cur_language::before {
-    content: url("/wp-content/plugins/gtranslate/flags/16/en.png") !important;
-    display: block !important;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    margin: auto;
+    /* 2026-11-11 11:55 CST: nav.php now owns the English flag markup and positioning. */
+    content: none !important;
+    display: none !important;
 }
 
 .out_wrap.top_info .content_wrap .language 

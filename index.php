@@ -44,8 +44,8 @@
     <link rel="preload" as="image" href="<?php echo esc_url($home_first_banner_url); ?>" fetchpriority="high"<?php if ($home_first_banner_srcset): ?> imagesrcset="<?php echo esc_attr($home_first_banner_srcset); ?>" imagesizes="100vw"<?php endif; ?>>
     <?php endif; ?>
 
-    <!-- 2026-10-13: Bust the homepage CSS cache after reserving image slots. -->
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261023-home-parity1' : '20261030-en-home-product-grid1' ) ); ?>" type="text/css" media="all" />
+    <!-- 2026-11-11 11:55 CST: Bust English homepage CSS after restoring the production two-column tablet grid; Chinese key is unchanged. -->
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261023-home-parity1' : '20261111-en-home-product-grid2' ) ); ?>" type="text/css" media="all" />
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 

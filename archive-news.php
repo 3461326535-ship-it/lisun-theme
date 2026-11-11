@@ -39,7 +39,8 @@
 
             <a class="fa" href="/"><?php echo esc_html( lisun_theme_text( 'Home' ) ); ?></a>
 
-            <h1><?php echo esc_html( lisun_theme_text( 'News Updates' ) ); ?></h1>
+            <?php // 2026-11-11 11:55 CST: Match the English production breadcrumb while retaining the Chinese translation. ?>
+            <h1><?php echo esc_html( $archive_news_is_zh ? lisun_theme_text( 'News Updates' ) : 'News' ); ?></h1>
 
             <div class="clearfix"></div>
 

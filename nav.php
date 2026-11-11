@@ -948,8 +948,9 @@ add_action('lisun_product_data_updated', [Lisun_Nav::class, 'clear_cache']);
         <?php endif; ?>
 
         <div class="language">
+            <!-- 2026-11-11 11:55 CST: Render the English flag as real markup so its x/y alignment is independent of pseudo-element metrics. -->
             <a class="cur_language fa" href="javascript:;" aria-label="<?php esc_attr_e('Choose language', 'lisun'); ?>">
-                <?php echo $is_zh ? '中文简体' : 'English'; ?>
+                <?php echo $is_zh ? '中文简体' : '<img src="//www.lisungroup.com/wp-content/plugins/gtranslate/flags/16/en.png" data-gt-lazy-src="//www.lisungroup.com/wp-content/plugins/gtranslate/flags/16/en.png" height="16" width="16" alt="en" style="position:absolute;top:0;bottom:0;left:0;margin:auto;background-color:#0088cc;"> English'; ?>
             </a>
             <div class="list_language">
                 <a href="//www.lisungroup.cn"><img src="//www.lisungroup.com/wp-content/plugins/gtranslate/flags/16/zh-CN.png" alt="" aria-hidden="true" /> 中文简体</a>
