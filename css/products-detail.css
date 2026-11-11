@@ -1884,6 +1884,14 @@
             align-self: center !important;
         }
 
+        /* 2026-11-11 14:57 CST: Top-align the English product-detail submit control with the equal-height captcha input. */
+        html:not(:lang(zh)) .product_info .left_col_sticky .message_form .wpforms-form
+        .captcha-submit-row .wpforms-submit-container {
+            align-self: flex-start !important;
+            top: 0.6px !important;
+            margin-top: 0 !important;
+        }
+
         /* Keep the generated 8855 captcha field on the same metrics as the
          * production form (production uses a fixed input basis and preserves
          * the native textarea resize handle). */
