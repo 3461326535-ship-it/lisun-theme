@@ -1814,6 +1814,18 @@
             html:lang(en) .product_info .right_col_scroll .tab_content > li.active {
                 padding: 16px 20px 20px !important;
             }
+
+            /* 2026-11-11 16:24 CST: Match production's 48px SNS row with approximately equal 10px space above and below 28px icons. */
+            html:lang(en) .product_info .left_col_sticky .sns_share_wrap {
+                height: 48px !important;
+                min-height: 48px !important;
+                margin-top: 10px !important;
+                padding: 10px 16px 0 !important;
+                box-sizing: border-box !important;
+            }
+            html:lang(en) .product_info .left_col_sticky .sns_share_wrap [id^="st-"] {
+                padding-left: 0 !important;
+            }
             .right_col_scroll .right_header_sticky {
                 position: sticky !important;
                 top: 60px !important;
