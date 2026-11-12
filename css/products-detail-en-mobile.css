@@ -58,6 +58,15 @@
         line-height: 16.9px !important;
     }
 
+    /* 2026-11-12 11:10 CST: WPForms' ID-scoped mobile rule otherwise raises
+     * English product-detail field text and placeholders from 13px to 14px. */
+    html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 input,
+    html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 textarea,
+    html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 input::placeholder,
+    html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 textarea::placeholder {
+        font-size: 13px !important;
+    }
+
     html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-layout {
         display: block !important;
     }
