@@ -712,8 +712,8 @@ if ( ! function_exists( 'lisun_detail_assets' ) ) {
 		// 2026-10-13: Bump after restoring production detail typography (13px body text / 22px H1 line box).
 		// 2026-11-11 14:44 CST: Bust the shared detail stylesheet cache for unified English Tech Articles cards.
 		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=31' ) . '" media="all" />' . "\n";
-		// 2026-10-12: JS v16 already contains the deterministic detail-image loader.
-		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=18' ) . '"></script>' . "\n";
+		// 2026-11-12 11:22 CST: Refresh the English-news legacy video click handler; its selector is news-only.
+		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=20' ) . '"></script>' . "\n";
 		echo '<script src="' . esc_url( $base . '/js/application-standard-tabs.js?v=1' ) . '" defer></script>' . "\n";
 	}
 }

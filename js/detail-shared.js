@@ -267,6 +267,28 @@
         }
     }
 
+    /* 2026-11-12 11:22 CST: English news content still contains the legacy
+     * .video[data-url] placeholder. Restore its YouTube click-to-play handler
+     * inside news tabs only; other detail types and Chinese templates remain
+     * outside this selector. */
+    function initNewsVideoPlayback() {
+        $('.news_detail_tabs').on('click', '.rich_text .video[data-url]', function (event) {
+            event.preventDefault();
+            var $video = $(this);
+            var source = $video.attr('data-url');
+            if (!source || !/^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\//i.test(source)) {
+                return;
+            }
+            $video.css({ position: 'relative', width: '100%', aspectRatio: '16 / 9' });
+            $video.empty().append(
+                '<iframe src="' + source + '" style="display:block;width:100%;height:100%;border:0;" frameborder="0"' +
+                ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"' +
+                ' allowfullscreen playsinline webkit-playsinline></iframe>'
+            );
+            $video.removeClass('video').addClass('video-playing');
+        });
+    }
+
     $(function () {
         initDetailTabs();
         initTableToolbar();
@@ -274,5 +296,6 @@
         initSidebarPhoneDropdownWidth();
         initSidebarFormTitle();
         initDetailImageLoading();
+        initNewsVideoPlayback();
     });
 })(jQuery);
