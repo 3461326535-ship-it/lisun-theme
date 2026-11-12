@@ -1,0 +1,127 @@
+/* 2026-11-12 10:47 CST: English product-detail mobile parity layer.
+ * Scope is deliberately limited to English and <=766px so Chinese, tablet,
+ * and desktop layouts retain their existing cascade and computed geometry. */
+@media (max-width: 766px) {
+    html:lang(en) .product_info > .content_wrap {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky {
+        margin: 0 0 16px !important;
+        padding: 16px 0 20px !important;
+        border-bottom: 1px solid #f0f0f0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .img_info {
+        width: 100% !important;
+        margin-bottom: 8px !important;
+        padding: 0 4% !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .img_nav {
+        justify-content: flex-start !important;
+        width: 92% !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form {
+        width: 100% !important;
+        margin-top: 6px !important;
+        padding: 0 4% !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form .leave_form,
+    html:lang(en) .product_info .left_col_sticky .message_form .formwrap {
+        padding: 14px 18px 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 2026-11-12 10:47 CST: Reproduce the production form's field inset and
+     * typography despite the demo helper's additional captcha row wrapper. */
+    html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-container {
+        padding-top: 22px !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form input,
+    html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form textarea,
+    html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form button {
+        font-size: 13px !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form textarea {
+        line-height: 16.9px !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-layout {
+        display: block !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 .captcha-submit-row {
+        height: 49.484375px !important;
+        min-height: 49.484375px !important;
+        max-height: 49.484375px !important;
+        margin-bottom: 0 !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 .captcha-submit-row > .wpforms-field.wpforms-field-captcha {
+        height: 31.484375px !important;
+        min-height: 31.484375px !important;
+        margin-bottom: 0 !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-math input {
+        margin-left: 8px !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .sns_share_wrap {
+        height: 48px !important;
+        min-height: 48px !important;
+        margin-top: 10px !important;
+        padding: 10px 4% 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .product_info .left_col_sticky .sns_share_wrap [id^="st-"] {
+        padding-left: 0 !important;
+    }
+
+    html:lang(en) .product_info .right_col_scroll {
+        width: 92% !important;
+        margin: 0 4% !important;
+        padding: 0 0 40px !important;
+        border: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky {
+        position: relative !important;
+        top: auto !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 12px 0 8px !important;
+    }
+
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav {
+        padding: 3px !important;
+    }
+
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+    }
+
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav .tab-icon {
+        width: 13px !important;
+        height: 13px !important;
+    }
+
+    html:lang(en) .product_info .right_col_scroll .tab_content > li.active {
+        padding: 16px 20px 20px !important;
+    }
+}

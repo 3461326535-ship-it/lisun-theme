@@ -1788,44 +1788,8 @@
                 padding: 0 0 40px 0 !important;
             }
 
-            /* 2026-11-11 16:03 CST: Match the Chinese mobile product-detail 16px side gutters without changing tablet or desktop. */
-            html:lang(en) .product_info .right_col_scroll {
-                /* 2026-11-11 16:33 CST: Split the production spacing around the divider so SNS has balanced space above and below. */
-                padding: 26px 16px 40px !important;
-                margin-top: 10px !important;
-                border-top: 1px solid #e5e5e5 !important;
-            }
-            html:lang(en) .product_info .right_col_scroll .right_header_sticky {
-                width: 100% !important;
-                padding: 12px 0 8px !important;
-            }
-            /* 2026-11-11 16:15 CST: Match production mobile tab density and content-card typography without touching other breakpoints. */
-            html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav {
-                padding: 3px !important;
-            }
-            html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav li {
-                padding: 6px 8px !important;
-                font-size: 11px !important;
-            }
-            html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav .tab-icon {
-                width: 13px !important;
-                height: 13px !important;
-            }
-            html:lang(en) .product_info .right_col_scroll .tab_content > li.active {
-                padding: 16px 20px 20px !important;
-            }
-
-            /* 2026-11-11 16:24 CST: Match production's 48px SNS row with approximately equal 10px space above and below 28px icons. */
-            html:lang(en) .product_info .left_col_sticky .sns_share_wrap {
-                height: 48px !important;
-                min-height: 48px !important;
-                margin-top: 10px !important;
-                padding: 10px 16px 0 !important;
-                box-sizing: border-box !important;
-            }
-            html:lang(en) .product_info .left_col_sticky .sns_share_wrap [id^="st-"] {
-                padding-left: 0 !important;
-            }
+            /* 2026-11-12 10:47 CST: English mobile product-detail metrics moved
+             * to products-detail-en-mobile.css; this base block remains shared. */
             .right_col_scroll .right_header_sticky {
                 position: sticky !important;
                 top: 60px !important;

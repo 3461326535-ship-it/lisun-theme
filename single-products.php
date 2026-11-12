@@ -10,8 +10,12 @@
     <meta name="description" content="<?php echo esc_attr(get_field('description')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'products-s.css', '20261022-2' ) ); ?>" type="text/css" media="all" />
     <?php // 2026-11-11 14:57 CST: Bust the product-detail stylesheet cache for captcha/submit top alignment. ?>
-    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261111-en-mobile-sns-divider-balance" type="text/css" media="all" /> <?php // 2026-11-11 16:33 CST: Refresh balanced SNS-to-divider spacing. ?>
-    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-cn-mobile.css' ) ); ?>?20261028-12" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261112-en-mobile-refactor" type="text/css" media="all" /> <?php // 2026-11-12 10:47 CST: Refresh the product-detail base after extracting the English mobile cascade. ?>
+    <?php if ( $single_product_is_zh ) : // 2026-11-12 10:47 CST: Keep the Chinese mobile stylesheet exclusive to Chinese output. ?>
+        <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-cn-mobile.css' ) ); ?>?20261112-zh-only" type="text/css" media="all" />
+    <?php else : // 2026-11-12 10:47 CST: Load the isolated English mobile parity layer only on English product details. ?>
+        <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-en-mobile.css' ) ); ?>?20261112-1108" type="text/css" media="all" /> <?php // 2026-11-12 11:08 CST: Refresh the finalized mobile form flow geometry. ?>
+    <?php endif; ?>
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head();?>
 </head>
