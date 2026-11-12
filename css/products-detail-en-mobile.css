@@ -133,4 +133,19 @@
     html:lang(en) .product_info .right_col_scroll .tab_content > li.active {
         padding: 16px 20px 20px !important;
     }
+
+    /* 2026-11-12 11:11 CST: Preserve readable natural column widths and let
+     * product specification tables scroll horizontally below 768px, matching
+     * production instead of compressing every column into the mobile card. */
+    html:lang(en) .product_info .rich_text .table-scroll-container {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    html:lang(en) .product_info .rich_text .table-scroll-container table {
+        width: max-content !important;
+        min-width: 640px !important;
+    }
 }

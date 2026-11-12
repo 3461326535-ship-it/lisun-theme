@@ -14,7 +14,7 @@
     <?php if ( $single_product_is_zh ) : // 2026-11-12 10:47 CST: Keep the Chinese mobile stylesheet exclusive to Chinese output. ?>
         <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-cn-mobile.css' ) ); ?>?20261112-zh-only" type="text/css" media="all" />
     <?php else : // 2026-11-12 10:47 CST: Load the isolated English mobile parity layer only on English product details. ?>
-        <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-en-mobile.css' ) ); ?>?20261112-1110" type="text/css" media="all" /> <?php // 2026-11-12 11:10 CST: Refresh the mobile placeholder typography correction. ?>
+        <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-en-mobile.css' ) ); ?>?20261112-1111" type="text/css" media="all" /> <?php // 2026-11-12 11:11 CST: Refresh mobile product-table scrolling. ?>
     <?php endif; ?>
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head();?>
