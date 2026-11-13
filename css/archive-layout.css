@@ -373,10 +373,10 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
     html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons {
-        /* 2026-11-13 10:08 CST: Seven fixed-size buttons use the same four
-           fixed columns on both rows: 1-4 above and 5-7 below. */
+        /* 2026-11-13 10:47 CST: Use five fixed columns to reduce the overly
+           wide tablet gaps; the second row reuses columns one and two. */
         display: grid !important;
-        grid-template-columns: repeat(4, 40px) !important;
+        grid-template-columns: repeat(5, 40px) !important;
         grid-auto-rows: 40px !important;
         height: 88px !important;
         min-height: 88px !important;
