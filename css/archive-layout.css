@@ -363,11 +363,10 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
     html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap {
-        /* 2026-11-13 09:45 CST: Keep the wrapped tablet share block inside
-           the enquiry column; the desktop negative offset intruded into cards. */
+        /* 2026-11-13 10:08 CST: Match the share component's first column to
+           the enquiry card's outer left edge while retaining its safe width. */
         width: 100% !important;
         max-width: 100% !important;
-        margin-left: 0 !important;
         margin-right: 0 !important;
         height: auto !important;
         min-height: 88px !important;
@@ -376,8 +375,8 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
     html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons {
-        /* 2026-11-12 12:26 CST: Seven fixed-size buttons use balanced 4+3
-           rows; both rows retain the enquiry form's left and right edges. */
+        /* 2026-11-13 10:08 CST: Seven fixed-size buttons use the same four
+           fixed columns on both rows: 1-4 above and 5-7 below. */
         display: grid !important;
         grid-template-columns: repeat(4, 40px) !important;
         grid-auto-rows: 40px !important;
@@ -386,13 +385,6 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         justify-content: space-between !important;
         column-gap: 0 !important;
         row-gap: 8px !important;
-    }
-
-    html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .st-btn:nth-of-type(6),
-    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .st-btn:nth-of-type(6),
-    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .st-btn:nth-of-type(6) {
-        grid-column: 2 / 4 !important;
-        justify-self: center !important;
     }
 }
 
