@@ -353,6 +353,43 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     }
 }
 
+/* 2026-11-12 11:59 CST: English archive/taxonomy tablet SNS audit.
+ * The six product/application/standard archive and taxonomy templates share
+ * these wrappers.  At narrow desktop-layout tablet widths seven 40px buttons
+ * exceed the sidebar, so allow rows to wrap while preserving edge alignment.
+ * Deliberately excludes <=1000px mobile/tablet layout, desktop >1250px,
+ * detail pages and every Chinese page. */
+@media (min-width: 1001px) and (max-width: 1250px) {
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap {
+        height: auto !important;
+        min-height: 88px !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .sharethis-inline-share-buttons {
+        /* 2026-11-12 12:26 CST: Seven fixed-size buttons use balanced 4+3
+           rows; both rows retain the enquiry form's left and right edges. */
+        display: grid !important;
+        grid-template-columns: repeat(4, 40px) !important;
+        grid-auto-rows: 40px !important;
+        height: 88px !important;
+        min-height: 88px !important;
+        justify-content: space-between !important;
+        column-gap: 0 !important;
+        row-gap: 8px !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .st-btn:nth-of-type(6),
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .st-btn:nth-of-type(6),
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap .st-btn:nth-of-type(6) {
+        grid-column: 2 / 4 !important;
+        justify-self: center !important;
+    }
+}
+
 @media (max-width: 1000px) {
     html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,

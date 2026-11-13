@@ -20,7 +20,7 @@ lisun_render_archive_page(
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
 		// 2026-11-11 11:56 CST: Load English-scoped taxonomy alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261111-en-mobile-spacing1', // 2026-11-11 15:37 CST: Refresh mobile description/SNS spacing.
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261112-en-tablet-sns4', // 2026-11-12 12:26 CST: Refresh edge-aligned 4+3 tablet SNS rows.
 		'stylesheet'              => 'products.css?20261023-taxonomy-products1',
 		'script'                  => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'           => 'product_info',
