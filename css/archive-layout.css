@@ -363,6 +363,12 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
     html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap {
+        /* 2026-11-13 09:45 CST: Keep the wrapped tablet share block inside
+           the enquiry column; the desktop negative offset intruded into cards. */
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
         height: auto !important;
         min-height: 88px !important;
     }

@@ -18,7 +18,7 @@ lisun_render_archive_page(
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-taxonomy-shared1',
 		// 2026-11-11 11:56 CST: Load English-scoped taxonomy alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
-		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261112-en-tablet-sns4', // 2026-11-12 12:26 CST: Refresh edge-aligned 4+3 tablet SNS rows.
+		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261113-en-tablet-sns5', // 2026-11-13 09:45 CST: Keep tablet SNS inside the enquiry column.
 		'stylesheet'              => 'application.css?20261023-taxonomy-applications1',
 		'script'                  => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'           => 'application_info',
