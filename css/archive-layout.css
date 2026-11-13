@@ -363,10 +363,8 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     html:lang(en) .left_right_wrap.product_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap,
     html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .left_wrap.sidebar > .archive_form_wrap .sns_share_wrap {
-        /* 2026-11-13 10:08 CST: Match the share component's first column to
-           the enquiry card's outer left edge while retaining its safe width. */
-        width: 100% !important;
-        max-width: 100% !important;
+        /* 2026-11-13 10:32 CST: Retain the enquiry card's full outer width so
+           columns one and four align with its left and right edges. */
         margin-right: 0 !important;
         height: auto !important;
         min-height: 88px !important;
