@@ -878,6 +878,18 @@
             margin-right: 3px !important;
         }
 
+        /* 2026-11-13 11:24 CST: English product-detail tablet SNS audit.
+           ShareThis initializes only after the block enters the viewport.
+           Allow its seven buttons to wrap when the tablet sidebar is too
+           narrow; desktop, mobile and every Chinese page remain unchanged. */
+        @media (min-width: 768px) and (max-width: 1250px) {
+            html:lang(en) .product_info .left_col_sticky .sns_share_wrap .sharethis-inline-share-buttons {
+                flex-wrap: wrap !important;
+                height: auto !important;
+                min-height: 0 !important;
+            }
+        }
+
         /* ── 11. 清理旧浮动结�?── */
         .product_info .clearfix {
             display: none !important;
