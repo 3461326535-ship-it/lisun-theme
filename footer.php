@@ -52,6 +52,17 @@
                 </ul>
             </div>
             <?php
+        } else {
+            // 2026-11-16 11:22 CST: Match the production English quick links when no Footer menu is assigned.
+            ?>
+            <div class="menu-footer-menu-container">
+                <ul>
+                    <li><a href="<?php echo esc_url( home_url( '/products/goniophotometer/' ) ); ?>">Goniophotometer</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/products/integrating-sphere/integrating-spheres.html' ) ); ?>">Integrating Sphere</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/products/emi-and-emc-test-system/surge-generator.html' ) ); ?>">Surge Generator</a></li>
+                </ul>
+            </div>
+            <?php
         }
         ?>
         <?php $sns = get_field('sns', 425); ?>
