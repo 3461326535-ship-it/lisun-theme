@@ -10,10 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $news_id      = get_the_ID();
+// 2026-11-16 18:11 CST: News must only link to other content types that share tags; never list news itself as a related tab.
 $news_targets = array(
-	'applications' => '应用',
-	'standards'    => '标准',
-	'news'         => '最新资讯',
+	'products'     => '相关产品',
+	'applications' => '相关应用',
+	'standards'    => '相关标准',
+	'cases'        => '相关案例',
 );
 $news_fields  = function_exists( 'get_field_objects' ) ? (array) get_field_objects( $news_id ) : array();
 $news_tabs    = array();
@@ -62,7 +64,7 @@ if ( ! isset( $_COOKIE[ 'views' . $news_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/news-detail-tabs.css' ) ); ?>?20261116-zh-news-detail-restore1" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/news-detail-tabs.css' ) ); ?>?20261116-zh-news-related-tabs2" media="all">
 	<script src="<?php echo esc_url( get_theme_file_uri( 'js/news-detail-tabs.js' ) ); ?>?20261116-zh-news-detail-restore1" defer></script>
 </head>
 <body>

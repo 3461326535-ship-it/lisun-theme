@@ -31,6 +31,8 @@
 .news_info .detail_tabs .right_header_sticky { margin: 0 0 18px !important; padding-top: 0 !important; }
 .news_info .detail_tabs .tab_panel.active > .rich_text,
 .news_info .detail_tabs .tab_panel:not(#tab-content) { float: none !important; width: 100% !important; margin: 0 0 24px !important; padding: 16px 20px 20px !important; border: 1px solid #e5e5e5 !important; border-radius: 8px !important; background: #fff !important; box-shadow: 0 1px 4px rgba(0, 0, 0, .05) !important; box-sizing: border-box !important; }
+/* 2026-11-16 18:11 CST: The tab panel is the single outer frame; suppress detail-shared's duplicate frame on its related-content wrapper. */
+.news_info .detail_tabs .tab_panel:not(#tab-content).active > div { margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
 .news_info .detail_tabs .tab_panel.active > .rich_text > h2:first-child { margin-top: 0 !important; }
 .news_info .detail_tabs .detail_tags { clear: both !important; height: auto !important; min-height: 0 !important; }
 .news_info .detail_tabs .sharethis-inline-share-buttons { padding-top: 10px; text-align: right; }
