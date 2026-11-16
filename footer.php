@@ -120,6 +120,8 @@
 <!-- 转化行为埋点：PDF 下载 / 视频播放 / 产品点击 / 咨询（第 11 项） -->
 <script src="/wp-content/themes/lisun/js/lisun-conversion-tracking.js" defer></script>
 
+<?php if ( ! $footer_is_zh ) : ?>
+<!-- 2026-11-16 17:06 CST: Tawk belongs to the English site only; the Chinese production Baidu customer-service loader is in the language branch below. -->
 <!-- Tawk.to 在线客服 + 转化事件上报 dataLayer -->
 <script>
 window.addEventListener('load', function(){
@@ -145,6 +147,18 @@ window.Tawk_API.onChatStarted = function(){
   dataLayer.push({"event":"onChatStarted"});
 };
 </script>
+<?php else : ?>
+<!-- 2026-11-16 17:06 CST: Match the Chinese production site's Baidu customer-service/analytics loader instead of the English Tawk widget. -->
+<script>
+var _hmt = window._hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?cba09e0f6e30fc47569672817de14c61";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<?php endif; ?>
 <?php wp_footer(); ?>
  </body>
 </html>
