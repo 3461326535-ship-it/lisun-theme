@@ -831,6 +831,28 @@ textarea {
        padding-right: 25px;
   }
 }
+
+/* 2026-11-16 10:42 CST: Prevent English Shanghai WeChat/QQ details from colliding at tablet widths only. */
+@media screen and (min-width: 946px) and (max-width: 1140px) {
+  .address_info .content_wrap .list {
+    padding-right: 25px;
+  }
+
+  .address_info .content_wrap .list p.tel,
+  .address_info .content_wrap .list p.email {
+    width: 60%;
+  }
+
+  .address_info .content_wrap .list p.wechat,
+  .address_info .content_wrap .list p.qq {
+    width: 40%;
+  }
+
+  .address_info .content_wrap .list p.wechat + br {
+    display: none;
+  }
+}
+
 @media screen and (max-width: 945px) {
   .contact_info .content_wrap .left_wrap {
     width: 100%;
