@@ -1,5 +1,10 @@
 <?php
 $single_news_is_zh = ( 'zh' === lisun_theme_language() );
+// 2026-11-16 17:49 CST: Restore the Chinese two-column news detail template that was lost during the server sync; English keeps its existing renderer below.
+if ( $single_news_is_zh ) {
+	require get_template_directory() . '/includes/single-news-zh-detail.php';
+	return;
+}
 // 2026-11-11 11:58 CST: Route only English news into the new two-column editorial detail renderer.
 if ( ! $single_news_is_zh ) {
 	$lisun_editorial_detail = array(
