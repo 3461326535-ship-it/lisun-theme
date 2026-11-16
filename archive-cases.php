@@ -24,8 +24,8 @@ $archive_html_lang = ( function_exists( 'lisun_theme_language' ) && 'zh' === lis
     <link rel="dns-prefetch" href="https://www.google-analytics.com">
     <?php wp_head(); ?>
 <?php flush(); // Send head immediately, don't wait for body queries ?>
-    <!-- 2026-11-11 11:57 CST: Bust the English cases archive search/phone alignment CSS; rules are lang-scoped. -->
-    <link rel="stylesheet" href="/wp-content/themes/lisun/css/case-archive.css?20261111-en-search-phone1">
+    <!-- 2026-11-16 10:59 CST: Refresh the English tablet search/sidebar alignment CSS; rules are lang-scoped. -->
+    <link rel="stylesheet" href="/wp-content/themes/lisun/css/case-archive.css?20261116-en-tablet-search1">
 
 <?php
 /**

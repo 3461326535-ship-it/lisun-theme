@@ -926,6 +926,14 @@
             .card-image { height: 150px; }
         }
 
+        /* 2026-11-16 10:59 CST: Align the English tablet search control with the 260px enquiry sidebar below it. */
+        @media (min-width: 993px) and (max-width: 1200px) {
+            html:lang(en) .toolbar-search {
+                flex-basis: 260px;
+                max-width: 260px;
+            }
+        }
+
         /* ── ≤992px: Tablet Portrait ───────────────────────────────────────── */
         @media (max-width: 992px) {
             /* Hero */
