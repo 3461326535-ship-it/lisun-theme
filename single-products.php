@@ -311,10 +311,7 @@
 
                         <?php if (get_field('product-video')) : ?>
                             <li id="tab-video" class="rich_text<?php if ($first_tab) { echo ' active'; $first_tab = false; } ?>">
-                                <?php
-                                // 2026-11-16 12:31 CST: Preload the first Chinese Bilibili player so the first mobile/tablet play tap is not lost while a hidden lazy iframe initializes.
-                                $product_video_index = 0;
-                                while (have_rows('product-video')) : the_row();
+                                <?php while (have_rows('product-video')) : the_row();
                                     $video = get_sub_field('product-video-item');
                                     $video_text = get_sub_field('product-video-text');
                                     $display_title = $video_text ? $video_text : get_the_title();
@@ -322,7 +319,7 @@
                                     // 2026-11-16 12:01 CST: Chinese ACF values are Bilibili aid IDs; preserve the existing YouTube URLs for English only.
                                     if ( $single_product_is_zh ) {
                                         $video_url = 'https://www.bilibili.com/video/av' . rawurlencode( (string) $video );
-                                        $embed_src = 'https://player.bilibili.com/player.html?aid=' . rawurlencode( (string) $video ) . '&page=1&autoplay=0';
+                                        $embed_src = '//player.bilibili.com/player.html?aid=' . rawurlencode( (string) $video ) . '&page=1&autoplay=0';
                                     } else {
                                         $video_url = 'https://www.youtube.com/watch?v=' . rawurlencode( (string) $video );
                                         // iframe src 不带 autoplay，由用户在 iframe 内点击播放（真机兼容）
@@ -340,14 +337,18 @@
                                             <iframe
                                                 src="<?php echo esc_url($embed_src); ?>"
                                                 style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                                                <?php if ( $single_product_is_zh ) : // 2026-11-16 14:10 CST: Match the Chinese production Bilibili iframe so its unopened poster and touch playback stay identical. ?>
+                                                scrolling="no"
+                                                <?php else : ?>
                                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                <?php endif; ?>
                                                 allowfullscreen
-                                                loading="<?php echo esc_attr( $single_product_is_zh && 0 === $product_video_index ? 'eager' : 'lazy' ); ?>"
+                                                loading="lazy"
                                                 title="<?php echo esc_attr($display_title); ?>"
                                             ></iframe>
                                         </div>
                                     </div>
-                                <?php $product_video_index++; endwhile; ?>
+                                <?php endwhile; ?>
                             </li>
                         <?php endif; ?>
 
