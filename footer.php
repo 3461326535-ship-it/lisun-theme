@@ -93,24 +93,8 @@
 <!-- 广告归因：仅在 Zaraz 广告同意后写入 Cookie，并通知 GCLID 回注脚本 -->
 <script>window.dataLayer = window.dataLayer || [];</script>
 <script src="/wp-content/themes/lisun/js/lisun-attribution-consent.js?v=1"></script>
-<?php if ( $footer_is_zh ) : ?>
-<!-- 2026-11-16 17:28 CST: The shared GTM container can inject English Tawk on Chinese pages; block only that script before GTM runs, without disabling other GTM tags. -->
-<script>
-(function() {
-  function isEnglishTawkScript(node) {
-    return node && node.tagName === 'SCRIPT' && String(node.src || '').indexOf('https://embed.tawk.to/') === 0;
-  }
-  var nativeInsertBefore = Node.prototype.insertBefore;
-  var nativeAppendChild = Node.prototype.appendChild;
-  Node.prototype.insertBefore = function(node, referenceNode) {
-    return isEnglishTawkScript(node) ? node : nativeInsertBefore.call(this, node, referenceNode);
-  };
-  Node.prototype.appendChild = function(node) {
-    return isEnglishTawkScript(node) ? node : nativeAppendChild.call(this, node);
-  };
-})();
-</script>
-<?php endif; ?>
+<?php if ( ! $footer_is_zh ) : ?>
+<!-- 2026-11-16 17:42 CST: Chinese production does not start the active GTM container; keep GTM on English only so its Tawk and cookie-settings Custom HTML tags are never requested or created on Chinese pages. -->
 <!-- Google Tag Manager (GTM-KN5GCNW) -->
 <script>
 (function(w,d,s,l,i){
@@ -131,6 +115,7 @@
 </script>
 <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-KN5GCNW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager -->
+<?php endif; ?>
 
 <!-- 广告归因：GCLID 回注 WPForms _wpfuj 隐藏字段 -->
 <script src="/wp-content/themes/lisun/js/lisun-gclid-preserver.js?v=2"></script>
@@ -166,31 +151,6 @@ window.Tawk_API.onChatStarted = function(){
 };
 </script>
 <?php else : ?>
-<!-- 2026-11-16 17:23 CST: GTM can inject the English Tawk widget after page load and the consent helper can inject an English cookie-settings link; suppress both on Chinese while retaining GTM and Baidu support. -->
-<style>
-.lisun-cookie-settings,
-#tawkchat-container,
-iframe[src*="tawk.to"],
-iframe[title*="chat widget" i],
-[id*="tawk"] {
-  display: none !important;
-  visibility: hidden !important;
-}
-</style>
-<script>
-(function() {
-  function removeEnglishWidgets() {
-    document.querySelectorAll('.lisun-cookie-settings, #tawkchat-container, iframe[src*="tawk.to"], iframe[title*="chat widget" i], [id*="tawk"]').forEach(function(element) {
-      element.remove();
-    });
-    if (window.Tawk_API && typeof window.Tawk_API.hideWidget === 'function') {
-      try { window.Tawk_API.hideWidget(); } catch (error) {}
-    }
-  }
-  removeEnglishWidgets();
-  new MutationObserver(removeEnglishWidgets).observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script>
 <!-- 2026-11-16 17:06 CST: Match the Chinese production site's Baidu customer-service/analytics loader instead of the English Tawk widget. -->
 <script>
 var _hmt = window._hmt || [];
