@@ -316,12 +316,19 @@
                                     $video_text = get_sub_field('product-video-text');
                                     $display_title = $video_text ? $video_text : get_the_title();
                                     $thumb_src = 'https://i.ytimg.com/vi/' . esc_attr($video) . '/sddefault.jpg';
-                                    // iframe src 不带 autoplay，由用户在 iframe 内点击播放（真机兼容）
-                                    $embed_src = 'https://www.youtube.com/embed/' . esc_attr($video) . '?rel=0&playsinline=1&enablejsapi=1';
+                                    // 2026-11-16 12:01 CST: Chinese ACF values are Bilibili aid IDs; preserve the existing YouTube URLs for English only.
+                                    if ( $single_product_is_zh ) {
+                                        $video_url = 'https://www.bilibili.com/video/av' . rawurlencode( (string) $video );
+                                        $embed_src = 'https://player.bilibili.com/player.html?aid=' . rawurlencode( (string) $video ) . '&page=1&autoplay=0';
+                                    } else {
+                                        $video_url = 'https://www.youtube.com/watch?v=' . rawurlencode( (string) $video );
+                                        // iframe src 不带 autoplay，由用户在 iframe 内点击播放（真机兼容）
+                                        $embed_src = 'https://www.youtube.com/embed/' . rawurlencode( (string) $video ) . '?rel=0&playsinline=1&enablejsapi=1';
+                                    }
                                     ?>
                                     <div style="margin:0 0 20px 0;">
                                         <h2 style="margin:0 0 8px 0;font-size:var(--font-size-video-title);line-height:1.5;">
-                                            <a href="https://www.youtube.com/watch?v=<?php echo esc_attr($video); ?>" target="_blank" rel="noopener">
+                                            <a href="<?php echo esc_url( $video_url ); ?>" target="_blank" rel="noopener">
                                                 <?php echo esc_html($display_title); ?>
                                             </a>
                                         </h2>

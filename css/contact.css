@@ -1171,6 +1171,28 @@ textarea {
   }
 }
 
+/* 2026-11-16 12:01 CST: At the 1032px tablet breakpoint, reduce only the
+   Chinese office-card gutter and keep email/QQ on the same non-overlapping row. */
+@media screen and (min-width: 946px) and (max-width: 1140px) {
+  html:lang(zh) .address_info .content_wrap .list {
+    padding-right: 25px;
+  }
+
+  html:lang(zh) .address_info .content_wrap .list p.tel,
+  html:lang(zh) .address_info .content_wrap .list p.email {
+    width: 60% !important;
+  }
+
+  html:lang(zh) .address_info .content_wrap .list p.wechat,
+  html:lang(zh) .address_info .content_wrap .list p.qq {
+    width: 40% !important;
+  }
+
+  html:lang(zh) .address_info .content_wrap .list p.wechat + br {
+    display: none;
+  }
+}
+
 @media screen and (max-width:945px) {
   .contact_info .content_wrap .left_wrap {
     width: 100%;
