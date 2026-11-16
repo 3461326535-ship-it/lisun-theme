@@ -311,7 +311,10 @@
 
                         <?php if (get_field('product-video')) : ?>
                             <li id="tab-video" class="rich_text<?php if ($first_tab) { echo ' active'; $first_tab = false; } ?>">
-                                <?php while (have_rows('product-video')) : the_row();
+                                <?php
+                                // 2026-11-16 12:31 CST: Preload the first Chinese Bilibili player so the first mobile/tablet play tap is not lost while a hidden lazy iframe initializes.
+                                $product_video_index = 0;
+                                while (have_rows('product-video')) : the_row();
                                     $video = get_sub_field('product-video-item');
                                     $video_text = get_sub_field('product-video-text');
                                     $display_title = $video_text ? $video_text : get_the_title();
@@ -339,12 +342,12 @@
                                                 style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
                                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                                 allowfullscreen
-                                                loading="lazy"
+                                                loading="<?php echo esc_attr( $single_product_is_zh && 0 === $product_video_index ? 'eager' : 'lazy' ); ?>"
                                                 title="<?php echo esc_attr($display_title); ?>"
                                             ></iframe>
                                         </div>
                                     </div>
-                                <?php endwhile; ?>
+                                <?php $product_video_index++; endwhile; ?>
                             </li>
                         <?php endif; ?>
 
