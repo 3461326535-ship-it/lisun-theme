@@ -1,5 +1,10 @@
 <?php
 $single_case_is_zh = ( 'zh' === lisun_theme_language() );
+// 2026-11-17 11:21 CST: Route Chinese cases into their own two-column detail renderer; the English renderer remains unchanged below.
+if ( $single_case_is_zh ) {
+	require get_template_directory() . '/includes/single-case-zh-detail.php';
+	return;
+}
 // 2026-11-11 11:58 CST: Route only English cases into the new two-column editorial detail renderer.
 if ( ! $single_case_is_zh ) {
 	$lisun_editorial_detail = array(

@@ -1,0 +1,47 @@
+/* 2026-11-17 11:21 CST: Chinese case detail two-column and tab styling; English is intentionally unaffected. */
+@media (min-width: 768px) {
+	.left_right_wrap.case_info > .content_wrap {
+		width: 1250px !important;
+		max-width: 1250px !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+
+	.left_right_wrap.case_info > .content_wrap > .left_wrap.sidebar {
+		padding-left: 0 !important;
+	}
+}
+
+@media (min-width: 1251px) and (max-width: 1400px) {
+	.left_right_wrap.case_info > .content_wrap { width: 90% !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1250px) {
+	.left_right_wrap.case_info > .content_wrap { width: 95% !important; }
+}
+
+.case_info .right_wrap.detail_tabs { min-width: 0 !important; box-sizing: border-box !important; }
+.case_info .case_title_info { width: 100% !important; margin: 0 0 18px !important; padding: 0 !important; text-align: center !important; }
+.case_info .case_title_info h1 { float: none !important; margin: 0 !important; padding: 0 !important; color: #078bc9 !important; font-size: 20px !important; font-weight: 500 !important; line-height: 1.35 !important; text-align: center !important; }
+.case_info .case_meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin: 0 0 8px; color: #999; }
+.case_info .case_meta span { float: none !important; margin: 0 !important; color: #999 !important; font-size: 13px !important; }
+.case_info .case_meta .time:before { content: "\f073"; margin-right: 5px; }
+.case_info .case_meta .bar_char:before { content: "\f080"; margin-right: 5px; }
+.case_info .detail_tabs .right_header_sticky { margin: 0 0 18px !important; padding-top: 0 !important; }
+.case_info .detail_tabs .tab_panel.active > .rich_text,
+.case_info .detail_tabs .tab_panel:not(#tab-content) { float: none !important; width: 100% !important; margin: 0 0 24px !important; padding: 16px 20px 20px !important; border: 1px solid #e5e5e5 !important; border-radius: 8px !important; background: #fff !important; box-shadow: 0 1px 4px rgba(0, 0, 0, .05) !important; box-sizing: border-box !important; }
+/* 2026-11-17 11:21 CST: Keep one panel frame and remove detail-shared's duplicate frame on the first related-content wrapper. */
+.case_info .detail_tabs .tab_panel:not(#tab-content).active > div { margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.case_info .detail_tabs .tab_panel.active > .rich_text > h2:first-child { margin-top: 0 !important; }
+.case_info .detail_tabs .detail_tags { clear: both !important; height: auto !important; min-height: 0 !important; }
+
+@media (max-width: 767px) {
+	.case_info .case_title_info h1 { font-size: 20px !important; }
+	.case_info .detail_tabs .tab_panel.active > .rich_text,
+	.case_info .detail_tabs .tab_panel:not(#tab-content) { padding: 14px !important; }
+	.case_info .left_wrap.sidebar .message_form .wpforms-field-captcha { display: flex !important; align-items: center !important; gap: 8px !important; }
+	.case_info .left_wrap.sidebar .message_form .wpforms-captcha-math { flex: 1 1 auto !important; width: auto !important; }
+	.case_info .left_wrap.sidebar .message_form .wpforms-captcha-math input { width: 62px !important; flex: 0 0 62px !important; }
+	.case_info .left_wrap.sidebar .message_form .wpforms-submit-container { flex: 0 0 auto !important; width: auto !important; margin-top: 0 !important; text-align: right !important; }
+	.case_info .left_wrap.sidebar .message_form .wpforms-submit { width: 65px !important; }
+}
