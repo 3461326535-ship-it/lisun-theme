@@ -58,10 +58,10 @@
                             <?php echo esc_html( lisun_theme_text( 'Specifications' ) ); ?>
                         </li>
                         <?php endif; ?>
-                        <?php if (get_field('product-video')) : ?>
+                        <?php if (get_field('product-video')) : // 2026-11-17 15:35 CST: Canonical English tab label is singular "Video". ?>
                         <li data-tab="video" data-anim="zoom">
                             <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                            <?php echo esc_html( lisun_theme_text( 'Videos' ) ); ?>
+                            <?php echo esc_html( lisun_theme_text( 'Video' ) ); ?>
                         </li>
                         <?php endif; ?>
                         <?php if (get_field('product-download')) : ?>
@@ -230,12 +230,7 @@
                             <?php echo esc_html( lisun_theme_text( 'Installations' ) ); ?>
                         </li>
                         <?php endif; ?>
-                        <?php $support = get_field('product-support'); if (!empty($support)) : ?>
-                        <li data-tab="support" data-anim="swing">
-                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18.86a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M6 18.86a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M18 13.86v-3a6 6 0 0 0-6-6 6 6 0 0 0-6 6v3"/><path d="M12 4.86v-2"/></svg>
-                            Support
-                        </li>
-                        <?php endif; ?>
+                        <?php // 2026-11-17 15:35 CST: Product detail tabs intentionally exclude the obsolete Support entry. ?>
                         <?php
                         $technology = array();
                         if ($product_tags && !is_wp_error($product_tags)) {
@@ -528,18 +523,6 @@
                                 </article>
                                 <?php endforeach; ?>
                                 </div>
-                            </li>
-                        <?php endif; ?>
-
-                        <?php
-                        $support = get_field('product-support');
-                        if (!empty($support) && !is_array($support)) : ?>
-                            <li id="tab-support" class="rich_text<?php if ($first_tab) { echo ' active'; $first_tab = false; } ?>">
-                                <?php echo wp_kses_post($support); ?>
-                            </li>
-                        <?php elseif (!empty($support) && is_array($support)) : ?>
-                            <li id="tab-support" class="rich_text<?php if ($first_tab) { echo ' active'; $first_tab = false; } ?>">
-                                <?php foreach ($support as $item) { echo esc_html($item) . '<br>'; } ?>
                             </li>
                         <?php endif; ?>
 

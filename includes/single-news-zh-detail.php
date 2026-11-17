@@ -10,12 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $news_id      = get_the_ID();
-// 2026-11-16 18:11 CST: News must only link to other content types that share tags; never list news itself as a related tab.
+// 2026-11-17 15:35 CST: News links only to the canonical related types, labels and order; never list news itself.
 $news_targets = array(
 	'products'     => '相关产品',
-	'applications' => '相关应用',
+	'applications' => '行业应用',
 	'standards'    => '相关标准',
-	'cases'        => '相关案例',
+	'cases'        => '成功案例',
 );
 $news_fields  = function_exists( 'get_field_objects' ) ? (array) get_field_objects( $news_id ) : array();
 $news_tabs    = array();
@@ -103,7 +103,7 @@ if ( ! isset( $_COOKIE[ 'views' . $news_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 
 				<div class="right_header_sticky">
 					<ul class="tab_nav">
-						<li class="active"><a href="javascript:void(0)" data-tab="tab-content"><?php echo lisun_render_tab_icon( 'article' ); ?>内容</a></li>
+						<li class="active"><a href="javascript:void(0)" data-tab="tab-content"><?php echo lisun_render_tab_icon( 'article' ); ?>文章详情</a></li><?php // 2026-11-17 15:35 CST: Canonical Chinese Tech Article self-tab label. ?>
 						<?php foreach ( $news_tabs as $news_tab ) : ?>
 							<?php $news_related_type = lisun_infer_related_post_type( $news_tab['name'] ); ?>
 							<li><a href="javascript:void(0)" data-tab="tab-<?php echo esc_attr( sanitize_title( $news_tab['name'] ) ); ?>"><?php echo lisun_render_tab_icon( $news_related_type ); ?><?php echo esc_html( $news_tab['label'] ); ?></a></li>

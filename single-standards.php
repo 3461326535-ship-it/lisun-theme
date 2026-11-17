@@ -39,6 +39,11 @@ if ( $standard_product_ids && ! $standard_product_tab ) {
 		)
 	);
 }
+// 2026-11-17 15:35 CST: Standard details allow only Products, Applications, Installations and Tech Articles, in that order.
+$standard_related_tabs = lisun_normalize_detail_related_tabs(
+	$standard_related_tabs,
+	array( 'products', 'applications', 'cases', 'news' )
+);
 ?>
 <!doctype html>
 <html lang="<?php echo esc_attr( $single_standard_is_zh ? 'zh-CN' : 'en' ); ?>">
@@ -88,18 +93,16 @@ if ( $standard_product_ids && ! $standard_product_tab ) {
 
 				<div class="right_header_sticky">
 					<ul class="tab_nav">
-						<li class="active"><a href="javascript:void(0)" data-tab="tab-content"><?php echo lisun_render_tab_icon( 'article' ); ?><?php echo esc_html( $single_standard_is_zh ? '内容' : 'Content' ); ?></a></li>
+						<li class="active"><a href="javascript:void(0)" data-tab="tab-content"><?php echo lisun_render_tab_icon( 'article' ); ?><?php echo esc_html( $single_standard_is_zh ? '标准详情' : 'Overview' ); ?></a></li>
 						<?php foreach ( $standard_related_tabs as $standard_related_tab ) : ?>
 							<?php
 							$related_type   = lisun_infer_related_post_type( $standard_related_tab['name'] . ' ' . $standard_related_tab['label'] );
 							$related_key    = ( 'news' === $related_type ) ? 'articles' : $related_type;
 							$related_labels = array(
-								'products'     => $single_standard_is_zh ? '产品' : 'Products',
-								'applications' => $single_standard_is_zh ? '应用' : 'Applications',
-								'standards'    => $single_standard_is_zh ? '标准' : 'Standards',
-								'cases'        => $single_standard_is_zh ? '案例' : 'Cases',
-								// 2026-11-11 14:44 CST: Keep the English technical-article tab label consistent with product details.
-								'articles'     => $single_standard_is_zh ? '文章' : 'Tech Articles',
+								'products'     => $single_standard_is_zh ? '相关产品' : 'Products',
+								'applications' => $single_standard_is_zh ? '行业应用' : 'Applications',
+								'cases'        => $single_standard_is_zh ? '成功案例' : 'Installations',
+								'articles'     => $single_standard_is_zh ? '技术文章' : 'Tech Articles',
 							);
 							$related_label  = isset( $related_labels[ $related_key ] ) ? $related_labels[ $related_key ] : $standard_related_tab['label'];
 							$related_target = 'tab-' . sanitize_title( $standard_related_tab['name'] );

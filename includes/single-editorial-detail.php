@@ -55,6 +55,7 @@ $editorial_labels = array(
 	'cases'        => 'Installations',
 	'news'         => 'Tech Articles',
 );
+$editorial_overview_label = 'Overview'; // 2026-11-17 15:35 CST: Use the canonical self-tab label for English Installation and Tech Article details.
 
 if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) {
 	setPostViews( $editorial_id );
@@ -114,7 +115,7 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 
 				<div class="right_header_sticky">
 					<ul class="tab_nav">
-						<li class="active"><a href="javascript:void(0)" data-tab="tab-content"><?php echo lisun_render_tab_icon( 'article' ); ?>Content</a></li>
+						<li class="active"><a href="javascript:void(0)" data-tab="tab-content"><?php echo lisun_render_tab_icon( 'article' ); ?><?php echo esc_html( $editorial_overview_label ); ?></a></li>
 						<?php foreach ( $editorial_tabs as $editorial_tab ) : ?>
 							<?php
 							$related_type = lisun_infer_related_post_type( $editorial_tab['name'] . ' ' . $editorial_tab['label'] );

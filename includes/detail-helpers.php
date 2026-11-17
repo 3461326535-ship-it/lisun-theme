@@ -301,6 +301,45 @@ if ( ! function_exists( 'lisun_build_related_tabs' ) ) {
 	}
 }
 
+if ( ! function_exists( 'lisun_normalize_detail_related_tabs' ) ) {
+	/**
+	 * Keep a detail page's related tabs within its canonical type whitelist and order.
+	 *
+	 * @param array $tabs          Related tabs produced by lisun_build_related_tabs().
+	 * @param array $allowed_types Ordered related post-type keys allowed on this page.
+	 * @return array
+	 */
+	function lisun_normalize_detail_related_tabs( $tabs, $allowed_types ) {
+		// 2026-11-17 15:35 CST: Standardize all detail tab components and prevent a page's own content type leaking back in through generic ACF fields.
+		$grouped = array();
+		foreach ( (array) $tabs as $tab ) {
+			$type = lisun_infer_related_post_type( ( isset( $tab['name'] ) ? $tab['name'] : '' ) . ' ' . ( isset( $tab['label'] ) ? $tab['label'] : '' ) );
+			if ( ! $type || ! in_array( $type, $allowed_types, true ) ) {
+				continue;
+			}
+			if ( ! isset( $grouped[ $type ] ) ) {
+				$grouped[ $type ] = array();
+			}
+			$grouped[ $type ] = array_merge( $grouped[ $type ], lisun_normalize_related_ids( isset( $tab['value'] ) ? $tab['value'] : array() ) );
+		}
+
+		$normalized = array();
+		foreach ( $allowed_types as $type ) {
+			$ids = isset( $grouped[ $type ] ) ? array_values( array_unique( $grouped[ $type ] ) ) : array();
+			if ( ! $ids ) {
+				continue;
+			}
+			$normalized[] = array(
+				'name'  => 'related-' . $type,
+				'label' => $type,
+				'value' => $ids,
+			);
+		}
+
+		return $normalized;
+	}
+}
+
 if ( ! function_exists( 'lisun_render_related_image' ) ) {
 	/**
 	 * Resolve the thumbnail URL for a related post of any supported type.

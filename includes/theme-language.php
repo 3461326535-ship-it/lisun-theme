@@ -139,6 +139,7 @@ function lisun_theme_ui_translations() {
 		'Please add categories in Tools → Product Management' => '请在“工具 → 产品管理”中添加分类',
 		'Specifications'                  => '规格参数',
 		'Videos'                          => '视频',
+		'Video'                           => '视频', // 2026-11-17 15:35 CST: Canonical product-detail tab uses the singular English label.
 		'Downloads'                       => '下载',
 		'Tech Articles'                   => '技术文章',
 		'Other Downloads'                 => '其他下载',
