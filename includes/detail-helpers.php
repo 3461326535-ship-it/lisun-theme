@@ -738,8 +738,8 @@ if ( ! function_exists( 'lisun_detail_assets' ) ) {
 		// 2026-10-12: Bump the CSS key so the image/CLS rules cannot reuse the old v16 response.
 		// 2026-10-13: Bump after restoring production detail typography (13px body text / 22px H1 line box).
 		// 2026-11-17 11:58 CST: Bust the shared stylesheet cache for the bilingual product-style Tech Articles cards.
-		// 2026-11-17 14:00 CST: Bust cache for intrinsic PDF/download icon sizing in application details.
-		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=34' ) . '" media="all" />' . "\n";
+		// 2026-11-17 14:18 CST: Bust cache for balanced English mobile detail SNS spacing.
+		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=35' ) . '" media="all" />' . "\n";
 		// 2026-11-12 11:22 CST: Refresh the English-news legacy video click handler; its selector is news-only.
 		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=20' ) . '"></script>' . "\n";
 		echo '<script src="' . esc_url( $base . '/js/application-standard-tabs.js?v=1' ) . '" defer></script>' . "\n";

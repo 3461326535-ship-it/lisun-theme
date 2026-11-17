@@ -433,6 +433,16 @@
     .left_wrap.sidebar .message_form .wpforms-submit-container{width:auto!important;text-align:right!important;margin-top:0!important;flex:0 0 auto!important}
     .left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:65px!important}
     .left_wrap.sidebar .message_form .wpforms-captcha-math input{width:62px!important;flex:0 0 62px!important}
+    /* 2026-11-17 14:18 CST: On English application, standard, news and case
+     * details, match the space below the SNS row to the compact 14px gap above
+     * it.  Keep product details, Chinese pages and wider breakpoints unchanged. */
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar,
+    html:lang(en) .left_right_wrap.news_info > .content_wrap > .left_wrap.sidebar,
+    html:lang(en) .left_right_wrap.case_info > .content_wrap > .left_wrap.sidebar{
+        padding-bottom:0!important;
+        margin-bottom:14px!important;
+    }
 }
 @media(min-width:821px) and (max-width:1024px){.left_right_wrap>.content_wrap>.left_wrap.sidebar{padding-top:20px!important}.detail_tabs .right_header_sticky{padding-top:20px!important}}
 @media(min-width:768px) and (max-width:1000px){.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:62px!important;flex:0 0 62px!important}.left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:65px!important}}
