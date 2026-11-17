@@ -215,6 +215,26 @@
     margin-left:auto!important;
     margin-right:auto!important;
 }
+/* 2026-11-17 13:50 CST: PDF/download icons are authored as small captioned
+ * assets.  Exclude them from the application hero-image CLS reservation so
+ * their 34px intrinsic size and compact caption row are preserved. */
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption:has(img[src*="pdf-download-ico" i]),
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption:has(img[data-src*="pdf-download-ico" i]),
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption:has(img[srcset*="pdf-download-ico" i]){
+    width:100%!important;
+    min-height:0!important;
+}
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption img[src*="pdf-download-ico" i],
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption img[data-src*="pdf-download-ico" i],
+.application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption img[srcset*="pdf-download-ico" i]{
+    display:inline-block!important;
+    width:34px!important;
+    max-width:100%!important;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    object-fit:contain!important;
+    margin:0!important;
+}
 .left_wrap.sidebar .message_form .formwrap{padding:14px 18px;border:1px solid #eaeaea;border-radius:4px;border-top:4px solid #08c;background:#fff}
 .left_wrap.sidebar .message_form .leave_form{padding:14px 18px 0;border:1px solid #eaeaea;border-radius:4px;border-top:4px solid #08c;background:#fff}
 .left_wrap.sidebar .message_form .formwrap h3,
