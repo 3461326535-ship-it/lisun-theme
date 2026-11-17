@@ -433,26 +433,21 @@
     .left_wrap.sidebar .message_form .wpforms-submit-container{width:auto!important;text-align:right!important;margin-top:0!important;flex:0 0 auto!important}
     .left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:65px!important}
     .left_wrap.sidebar .message_form .wpforms-captcha-math input{width:62px!important;flex:0 0 62px!important}
-    /* 2026-11-17 14:18 CST, refined 14:48 CST: On English application,
-     * standard, news and case details, use a 4px container gap so the visible
-     * icon-to-title distance is 10px, matching the form-to-icon distance.
-     * Keep product details, Chinese pages and wider breakpoints unchanged. */
+    /* 2026-11-17 14:18 CST, refined 15:18 CST: On English application,
+     * standard, news and case details, use a 19px container gap so the visible
+     * icon-to-title distance is 25px. Keep product details, Chinese pages and
+     * wider breakpoints unchanged. */
     html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
     html:lang(en) .left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar,
     html:lang(en) .left_right_wrap.news_info > .content_wrap > .left_wrap.sidebar,
     html:lang(en) .left_right_wrap.case_info > .content_wrap > .left_wrap.sidebar{
         padding-bottom:0!important;
     }
-    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar{
-        margin-bottom:4px!important;
-    }
-    /* 2026-11-17 15:02 CST: These three WPForms wrappers retain their 14px
-     * bottom margin, making the visible form-to-icon gap 24px.  Use an 18px
-     * sidebar gap so the icon-to-title side is also exactly 24px. */
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
     html:lang(en) .left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar,
     html:lang(en) .left_right_wrap.news_info > .content_wrap > .left_wrap.sidebar,
     html:lang(en) .left_right_wrap.case_info > .content_wrap > .left_wrap.sidebar{
-        margin-bottom:18px!important;
+        margin-bottom:19px!important;
     }
     /* 2026-11-17 14:36 CST: Remove the legacy right-column top inset after
      * the sidebar stacks, so the first visible detail heading aligns with the
