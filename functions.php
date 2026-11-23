@@ -215,3 +215,16 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 } );
+
+
+// 2026-11-23 09:50 CST: Fix tag archive pagination 404. tag.php renders its own
+// WP_Query across 5 post types, but the main tag query only looks for the default
+// 'post' type. When a tag has no plain posts, page/2+ makes the main query empty
+// and WordPress serves a 404 template even though the custom query has results.
+// Align the main query post types with the template so paged tag URLs resolve.
+add_action( 'pre_get_posts', function ( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_tag() ) {
+		return;
+	}
+	$query->set( 'post_type', array( 'news', 'products', 'applications', 'standards', 'cases' ) );
+} );

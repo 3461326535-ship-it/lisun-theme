@@ -68,7 +68,8 @@ if ($tag_query->have_posts()) : while ($tag_query->have_posts()) : $tag_query->t
         <div class="detail">
             <span class="time fa"><?php the_time(' d '); ?><?php echo date('M, ', get_the_time('U ')); ?><?php echo get_the_time('Y'); ?></span>
             <span class="bar_char fa"><?php echo ' ' . getPostViews(get_the_ID()); ?></span>
-            <h2><a href="<?php the_permalink(); ?>" title="<?php echo esc_attr(get_the_title()); ?>"><?php echo esc_html(get_the_title()); ?></a></h2>
+            <!-- 2026-11-23 10:30 CST: Align tag archive item titles with production and other archives. -->
+            <h3><a href="<?php the_permalink(); ?>" title="<?php echo esc_attr(get_the_title()); ?>"><?php echo esc_html(get_the_title()); ?></a></h3>
             <p><?php echo esc_html($excerpt); ?></p>
         </div>
         <a class="read_more" href="<?php the_permalink(); ?>" title="<?php echo esc_attr(get_the_title()); ?>"><?php echo esc_html( lisun_theme_text( 'Read More' ) ); ?></a>
