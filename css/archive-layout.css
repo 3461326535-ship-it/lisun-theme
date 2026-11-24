@@ -509,3 +509,32 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         box-sizing: border-box !important;
     }
 }
+
+/* 2026-11-24 18:20 CST: 英语归档（products / applications / standards）卡片节奏统一。
+   问题一：.list 自带 margin-bottom:34px，栅格容器又有 row-gap:34px，两者叠加成 68px 行距，
+   手机上单列时尤其明显；问题二：standards 卡片沿用桌面的 padding:55px，440 宽时图片被挤到
+   261px、上下各留 55px 空白，768 宽三列时图片只剩 10px —— 与 products/applications 的满宽
+   图片版式完全不同。这里只在 ≤1000px、且 html:lang(en) 下：standards 卡片内边距清零，
+   行距只保留 30px 的 row-gap。桌面（>1000px）与中文站一律不动。 */
+@media (max-width: 1000px) {
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap .list > a,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap .list > a {
+        padding: 0 !important;
+        height: auto !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap {
+        row-gap: 30px !important;
+    }
+}
