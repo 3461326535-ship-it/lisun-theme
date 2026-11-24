@@ -133,6 +133,13 @@
             height: 16px;
             color: #aaa;
             pointer-events: none;
+            /* 2026-11-24 10:58 CST: applications-s.css opens with a global
+               `*{position:relative;z-index:1}`, which also lifts the sibling
+               <input> (solid #fff background) to z-index 1. The input comes
+               after the icon in the DOM, so at equal z-index it painted over
+               the magnifier and the icon was invisible at every breakpoint.
+               Lift the icon above the field to keep it visible. */
+            z-index: 2;
         }
 
         /* 2026-11-11 11:57 CST: English cases archive: match the desktop search control to the
@@ -1261,6 +1268,24 @@
 
             /* Breadcrumb */
         .breadcrumb_info h1 { font-size: var(--size-lg); }
+        }
+
+        /* 2026-11-23 17:40 CST: English-only mobile fix.
+           `html:lang(en) .toolbar-search` (specificity 0,1,1) above sets
+           `flex-basis: 300px` to align with the 300px enquiry sidebar on desktop.
+           Inside the mobile flex-column toolbar that basis applies to the
+           BLOCK axis, so the search field grew to 300px tall (huge empty gap),
+           its absolutely positioned magnifier dropped to y+150, and
+           `max-width: 300px` kept the field from filling the row.
+           Chinese branch never hit this because its plain `.toolbar-search`
+           rule is overridden by the ≤992px block; re-assert it here at higher
+           specificity for English only. Verified: matches zh branch 418x38. */
+        @media (max-width: 992px) {
+            html:lang(en) .toolbar-search {
+                flex: 1 1 auto;
+                width: 100%;
+                max-width: 100%;
+            }
         }
 
         /* ── ≤380px: Very Small Phones ─────────────────────────────────────── */
