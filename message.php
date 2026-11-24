@@ -175,6 +175,44 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
 }
   
   }
+
+/* 2026-11-24 16:20 CST: 目录册页（.catalog_info）移动端表单修正。
+   上面那段 ≤768 的规则把验证码和提交容器都撑成 width:100%、按钮 text-align:left，
+   于是算式和按钮被拆成上下两行、按钮孤零零贴在左边。这里按容器限定覆盖为：
+   验证码与按钮同排、按钮靠右并与输入框右边缘对齐；右栏底部 60px 留白收到 24px。
+   本 partial 也被 news / cases / 产品详情等侧栏复用，所以只在 .catalog_info 下生效。 */
+@media only screen and (max-width: 768px) {
+	.catalog_info .right_wrap .leave_form form {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		width: 100%;
+		box-sizing: border-box;
+	}
+	.catalog_info .right_wrap .leave_form .wpforms-field-container {
+		display: contents;
+	}
+	.catalog_info .right_wrap .leave_form .wpforms-field {
+		flex: 1 1 100%;
+	}
+	.catalog_info .right_wrap .leave_form .wpforms-field-captcha {
+		flex: 0 1 auto;
+	}
+	.catalog_info .right_wrap .leave_form .wpforms-captcha-math {
+		width: auto;
+	}
+	.catalog_info .right_wrap .leave_form .wpforms-submit-container {
+		width: auto;
+		float: none;
+		clear: none;
+		margin: 0 0 0 auto;
+		padding: 0 0 0 12px;
+		text-align: right;
+	}
+	.catalog_info .right_wrap {
+		padding-bottom: 24px;
+	}
+}
 	.wpforms-field-medium {height:<?php echo $message_is_quote ? '37px' : '45px'; ?> !important; font-size: 14px !important;}
     
     div.wpforms-container-full .wpforms-form textarea.wpforms-field-medium {
