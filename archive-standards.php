@@ -17,7 +17,7 @@ lisun_render_archive_page(
 		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261125-detail-table13',
 		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
-		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261113-en-tablet-sns8' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
+		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261124-en-card-rhythm1' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
 		'stylesheet'      => 'standards.css',
 		'script'          => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'   => 'standards_info standards_archive_info',
