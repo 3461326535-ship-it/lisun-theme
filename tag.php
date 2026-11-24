@@ -36,11 +36,18 @@
           
 <?php
 $paged = max(1, get_query_var('paged'));
-$post_types = array('news', 'products', 'applications', 'standards', 'cases');
+// 2026-11-24 14:50 CST: 与主查询共用同一份 post_type / 每页数（定义在 functions.php）。
+// 主查询负责判定 page/N 是 200 还是 404，渲染查询负责实际列表；两处每页数不一致时，
+// 后台 posts_per_page=9、模板固定 12 会让 23 篇文章的主查询算出 3 页、模板只渲染 2 页，
+// page/3 就成了 200 + "No posts found" 的空页。function_exists 兜底防止两文件部署不同步时白屏。
+$post_types = function_exists('lisun_tag_post_types')
+	? lisun_tag_post_types()
+	: array('news', 'products', 'applications', 'standards', 'cases');
+$per_page = function_exists('lisun_tag_posts_per_page') ? lisun_tag_posts_per_page() : 12;
 $tag_query = new WP_Query(array(
 	'post_type'      => $post_types,
 	'post_status'    => 'publish',
-	'posts_per_page' => 12,
+	'posts_per_page' => $per_page,
 	'paged'          => $paged,
 	'orderby'        => 'date',
 	'order'          => 'DESC',
@@ -57,8 +64,25 @@ if ($tag_query->have_posts()) : while ($tag_query->have_posts()) : $tag_query->t
 		: '/wp-content/themes/lisun/img/default-450x300.png';
 
 	// 摘要
-	$excerpt = ('news' === $active_type) ? get_field('news-text', get_the_ID()) : get_the_excerpt();
-	$excerpt = substr(strip_tags((string) $excerpt), 0, 400) . '...';
+	// 2026-11-24 14:50 CST: $active_type 在本模板里从未定义过，条件恒为 false，
+	// news 文章永远不会走 ACF 的 news-text 摘要分支（PHP 8 下还会报 undefined variable）。
+	// 改为按当前文章类型判断。
+	$excerpt = ( 'news' === get_post_type() ) ? get_field( 'news-text', get_the_ID() ) : get_the_excerpt();
+	if ( ! $excerpt ) {
+		$excerpt = get_the_excerpt();
+	}
+	// 2026-11-24 14:52 CST: news 的 post_content / post_excerpt 普遍为空，正文只存在
+	// news-text 字段里；个别条目的该字段只有图片或链接，去掉标签后仍是空串，列表里会留
+	// 一条空白摘要。为空时退回标题。截断改用 mb_strcut，原来的 substr 按字节切会切在
+	// 汉字中间，尾部出现半个乱码字符。
+	$excerpt = trim( wp_strip_all_tags( (string) $excerpt ) );
+	if ( '' === $excerpt ) {
+		$excerpt = get_the_title();
+	}
+	$excerpt = function_exists( 'mb_strcut' )
+		? mb_strcut( $excerpt, 0, 400, 'UTF-8' )
+		: substr( $excerpt, 0, 400 );
+	$excerpt = $excerpt . '...';
 ?>
     <div class="list">
         <a class="list_img" href="<?php the_permalink(); ?>" title="<?php echo esc_attr(get_the_title()); ?>">

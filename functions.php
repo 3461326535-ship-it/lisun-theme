@@ -217,6 +217,21 @@ add_action( 'template_redirect', function () {
 } );
 
 
+// 2026-11-24 14:50 CST: tag 归档的查询参数收敛到一处。主查询（决定 page/N 是 200 还是
+// 404，靠的是它的 max_num_pages）和 tag.php 的渲染查询必须是同一份 post_type 和每页数，
+// 否则两套查询会算出不同的总页数：后台 posts_per_page 是 9、模板写死 12 时，23 篇文章的
+// 主查询认为有 3 页、模板只渲染 2 页，page/3 就成了 200 + "No posts found" 的空页。
+if ( ! function_exists( 'lisun_tag_post_types' ) ) {
+	function lisun_tag_post_types() {
+		return array( 'news', 'products', 'applications', 'standards', 'cases' );
+	}
+}
+if ( ! function_exists( 'lisun_tag_posts_per_page' ) ) {
+	function lisun_tag_posts_per_page() {
+		return 12;
+	}
+}
+
 // 2026-11-23 09:50 CST: Fix tag archive pagination 404. tag.php renders its own
 // WP_Query across 5 post types, but the main tag query only looks for the default
 // 'post' type. When a tag has no plain posts, page/2+ makes the main query empty
@@ -226,5 +241,10 @@ add_action( 'pre_get_posts', function ( $query ) {
 	if ( is_admin() || ! $query->is_main_query() || ! $query->is_tag() ) {
 		return;
 	}
-	$query->set( 'post_type', array( 'news', 'products', 'applications', 'standards', 'cases' ) );
+	$query->set( 'post_type', lisun_tag_post_types() );
+	// 2026-11-24 14:50 CST: 每页数决定 max_num_pages，必须和模板一致；
+	// 排序也一并锁死，避免后台改排序影响分页边界。
+	$query->set( 'posts_per_page', lisun_tag_posts_per_page() );
+	$query->set( 'orderby', 'date' );
+	$query->set( 'order', 'DESC' );
 } );
