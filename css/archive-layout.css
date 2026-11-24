@@ -538,3 +538,25 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         row-gap: 30px !important;
     }
 }
+
+/* 2026-11-24 18:42 CST: 分页上方原来叠了两层 30px —— .nav-links 自带 margin-top:30px
+   （en-products/en-application/en-case 等），加上上面新设的 row-gap:30px，视觉上变成 60px，
+   跟卡片之间 30px 的节奏不一致。这里在 <=1000px、html:lang(en) 下把分页那层的 margin-top
+   归零，只留 row-gap 的 30px。products 的分页本身就是 .nav-links（无 .pagination 包裹），
+   applications/standards 是 .pagination > .nav-links，两种结构都覆盖。桌面与中文站不动。 */
+@media (max-width: 1000px) {
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links {
+        margin-top: 0 !important;
+    }
+}
