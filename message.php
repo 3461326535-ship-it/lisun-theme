@@ -176,32 +176,33 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
   
   }
 
-/* 2026-11-24 16:20 CST: 目录册页（.catalog_info）移动端表单修正。
-   上面那段 ≤768 的规则把验证码和提交容器都撑成 width:100%、按钮 text-align:left，
-   于是算式和按钮被拆成上下两行、按钮孤零零贴在左边。这里按容器限定覆盖为：
-   验证码与按钮同排、按钮靠右并与输入框右边缘对齐；右栏底部 60px 留白收到 24px。
-   本 partial 也被 news / cases / 产品详情等侧栏复用，所以只在 .catalog_info 下生效。 */
+/* 2026-11-24 17:15 CST: 移动端留言表单（message.php 供 catalog / privacy / news /
+   cases / 产品详情等 7 个模板复用）——上面那段 ≤768 的规则把验证码和提交容器都撑成
+   width:100%、按钮改成 text-align:left，于是算式与按钮被拆成上下两行、按钮贴在左边。
+   这里覆盖为同一行：验证码在左、按钮靠右并与输入框右边缘对齐；窄侧栏放不下时按
+   flex-wrap 自然换行。目录册页右栏底部 60px 留白另收到 24px（见最后一条，仍按
+   .catalog_info 限定，避免影响其它页面的栏间距）。 */
 @media only screen and (max-width: 768px) {
-	.catalog_info .right_wrap .leave_form form {
+	.leave_form form {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		width: 100%;
 		box-sizing: border-box;
 	}
-	.catalog_info .right_wrap .leave_form .wpforms-field-container {
+	.leave_form .wpforms-field-container {
 		display: contents;
 	}
-	.catalog_info .right_wrap .leave_form .wpforms-field {
+	.leave_form .wpforms-field {
 		flex: 1 1 100%;
 	}
-	.catalog_info .right_wrap .leave_form .wpforms-field-captcha {
+	.leave_form .wpforms-field-captcha {
 		flex: 0 1 auto;
 	}
-	.catalog_info .right_wrap .leave_form .wpforms-captcha-math {
+	.leave_form .wpforms-captcha-math {
 		width: auto;
 	}
-	.catalog_info .right_wrap .leave_form .wpforms-submit-container {
+	.leave_form .wpforms-container-full .wpforms-form .wpforms-submit-container {
 		width: auto;
 		float: none;
 		clear: none;
