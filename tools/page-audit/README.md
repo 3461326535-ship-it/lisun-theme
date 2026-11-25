@@ -1,0 +1,63 @@
+# page-audit
+
+页面版式与字体审计工具，用于对比 `demo1.lisungroup.com`（主题分支）与 `www.lisungroup.com`（生产站）在 PC / 平板 / 手机三端的落位与字体属性。
+
+## 依赖
+
+- Chrome（任意新版本，脚本通过 CDP 驱动）
+- Node 18+（使用内置 `WebSocket`）
+- Python 3（只用于结果比对，无第三方库）
+
+## 用法
+
+```bash
+# 1. 启动一个带调试端口的 headless Chrome（保持运行）
+chrome --headless=new --remote-debugging-port=9333 \
+       --user-data-dir=/tmp/audit-profile --hide-scrollbars
+
+# 2. 全量采集：两个站点 × 三端 × pages.tsv 里的页面
+node tools/page-audit/driver.js \
+     tools/page-audit/probe.js \
+     tools/page-audit/results.jsonl \
+     "https://demo1.lisungroup.com,https://www.lisungroup.com" \
+     "pc:1280x900,tablet:768x1024,mobile:390x844"
+
+# 3. 版式健康度 + 缺陷明细
+python tools/page-audit/analyze.py tools/page-audit/results.jsonl
+
+# 4. 字体属性矩阵与差异清单
+python tools/page-audit/typo.py
+```
+
+`probe.js` 返回的是探针结果，`q.js` 用来做单点溯源（某个选择器命中了哪些规则、最终计算值是多少）：
+
+```bash
+cat > /tmp/spec.json <<'JSON'
+[{"url":"https://demo1.lisungroup.com/standards/xxx.html","sel":"table td","props":["padding","line-height"]}]
+JSON
+node tools/page-audit/q.js /tmp/spec.json
+```
+
+## 指标含义
+
+- `ovf`：页面级横向溢版（`scrollWidth - innerWidth`），>0 表示整页被撑破
+- `offN`：文字元素超出视口左右边界（包含滚动容器内的正常越界）
+- `clipN`：`scrollWidth > clientWidth` 且容器 `overflow:hidden`，文字被裁
+- `escN`：子元素右边界超出父容器 6px 以上而父容器不裁剪
+- `ovl`：两个文字叶子元素两轴交叠都 >4px，即压字
+- `typo`：指定标签的 font-size / line-height / font-weight / color 众数
+- `marks`：header / h1 / 侧栏 / 主栏 / 表单 / 导航 / footer 的坐标与尺寸
+- `img0`：破图数量（`naturalWidth === 0` 且渲染宽度 >4px）
+
+## 判读注意
+
+1. **隐藏元素要排除**：`.wpforms-label-hide` 的必填星号、移出画布的移动端菜单都会制造假重叠/假裁切。
+2. **不要用全页众数当基准**：同一页里可以同时存在 13px 正文与 14px 简介，众数只代表分布最多的那个。对比必须落到同一区块（同结构）的选择器上。
+3. **结构不同的页面没有可比性**：生产站的 cases 归档按月分组、sitemap 是纯文本列表，字号差异属版式差异，不是缺陷。
+4. `?cb=` 缓存绕参：demo1 有 Cache Enabler + Cloudflare，改完样式后必须带随机参数重开页面，否则读到旧 HTML 里的旧版本号。
+
+## 输出
+
+- `results.jsonl`：每行一个采样点（含原始探针 JSON）
+- `report_raw.md`：版式健康度表 + 缺陷明细
+- `typo_matrix.csv` / `typo_diff.md`：字体属性矩阵与差异清单
