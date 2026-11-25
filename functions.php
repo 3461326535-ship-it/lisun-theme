@@ -122,6 +122,25 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 } );
 
+// 2026-11-25 18:40 CST：中文站的字号全线偏大，根因是 base.css 从未被加载。
+// 中文站用的 *-base.css、privacy.css、detail-shared.css 里大量写成
+// font-size: var(--font-size-content) / var(--size-*)，而定义这些变量的 base.css
+// 没有被任何模板引用；var() 在 computed-value time 失效、属性被丢弃并退回继承值，
+// 于是隐私页正文整页 16px（生产站 13px）、详情页表格 14px/21px（生产站 13px/normal）。
+// 只在中文站补上 base.css；英文站走 en-*.css 的字面值版本，不需要它。
+add_action( 'wp_enqueue_scripts', function () {
+	if ( 'zh' !== lisun_theme_language() ) {
+		return;
+	}
+	wp_enqueue_style(
+		'lisun-base-typography',
+		get_theme_file_uri( 'css/base.css' ),
+		array(),
+		'20261125-cn-base1',
+		'all'
+	);
+}, 5 );
+
 // 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
 // plugin styles there while keeping them available on the pages that use them.
 add_action( 'wp_enqueue_scripts', function () {

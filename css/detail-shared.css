@@ -107,6 +107,22 @@ html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-con
     padding:12px 0 10px !important;
     border-bottom:1px solid #eaeaea !important;
 }
+/* 2026-11-25 19:10 CST：中文站的标准/应用/新闻/案例详情表格盒模型对齐中文生产站
+   www.lisungroup.cn。生产站单元格是 13px / line-height:normal / padding:12px 0 10px /
+   下边线 #eaeaea；重设计版被 #tab-content 的 8px 10px 和 1.5 倍行高接管，每行 36px 对
+   生产站 42px。原先只写在中文站服务器上的副本里，两份文件因此漂移；现并入同一份源文件。 */
+html:lang(zh) .standards_detail_tabs .rich_text .table-scroll-container table th,
+html:lang(zh) .standards_detail_tabs .rich_text .table-scroll-container table td,
+html:lang(zh) .application_detail_tabs .rich_text .table-scroll-container table th,
+html:lang(zh) .application_detail_tabs .rich_text .table-scroll-container table td,
+html:lang(zh) .news_detail_tabs .rich_text .table-scroll-container table th,
+html:lang(zh) .news_detail_tabs .rich_text .table-scroll-container table td,
+html:lang(zh) .case_detail_tabs .rich_text .table-scroll-container table th,
+html:lang(zh) .case_detail_tabs .rich_text .table-scroll-container table td {
+    padding:12px 0 10px !important;
+    line-height:normal !important;
+    border-bottom:1px solid #eaeaea !important;
+}
 .detail_tabs .rich_text h2:not(.toc-heading) {
     font-size:var(--font-size-detail-subtitle);
 }
@@ -282,6 +298,11 @@ html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-con
 .left_wrap.sidebar .sns_share_wrap .sharethis-inline-share-buttons[style*="display: none"]{display:flex!important}
 .left_wrap.sidebar .sns_share_wrap .sharethis-inline-share-buttons>*{flex-shrink:0!important;display:inline-block!important}
 .left_wrap.sidebar .sns_share_wrap [id^="st-"] .st-btn,.left_wrap.sidebar .sns_share_wrap .st-btn{margin-left:3px!important;margin-right:3px!important}
+/* 2026-11-25 20:05 CST：侧栏表单控件原来写 font-size:var(--font-size-content)，
+   而 --font-size-content 只有 base.css 才有；中文站补载 base.css 后这条变量从
+   "失效→继承 14px" 变成 "生效→13px"，比生产站（14px/18.2px，提交按钮 14px/34px）小了 1px。
+   这里改成字面值 14px：英文站本来就算出 14px，行为不变；中文站回到生产站值。
+   表单标题 .form-title-neon-target 保持 15px —— 生产站案例页用的是同一个组件，也是 15px。 */
 .left_wrap.sidebar .message_form .wpforms-form,
 .left_wrap.sidebar .message_form .wpforms-form *,
 .left_wrap.sidebar .message_form .wpforms-field-container,
@@ -290,17 +311,17 @@ html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-con
 .left_wrap.sidebar .message_form textarea,
 .left_wrap.sidebar .message_form select,
 .left_wrap.sidebar .message_form button,
-.left_wrap.sidebar .message_form .wpforms-submit{font-size: var(--font-size-content)!important}
+.left_wrap.sidebar .message_form .wpforms-submit{font-size: 14px!important}
 .left_wrap.sidebar .message_form div.wpforms-container-full{margin:0px auto!important}
 .left_wrap.sidebar .message_form .wpforms-field{padding:2px 0!important;clear:both!important}
-.left_wrap.sidebar .message_form .wpforms-field-medium{height:37px!important;font-size: var(--font-size-content)!important}
+.left_wrap.sidebar .message_form .wpforms-field-medium{height:37px!important;font-size: 14px!important}
 .left_wrap.sidebar .message_form textarea.wpforms-field-medium{height:105px!important}
 .left_wrap.sidebar .message_form .wpforms-field-captcha{display:flex!important;align-items:center!important;gap:8px!important;clear:both!important;width:100%!important;margin-top:18px!important}
-.left_wrap.sidebar .message_form .wpforms-captcha-math{display:flex!important;align-items:center!important;gap:6px!important;position:static!important;top:auto!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;z-index:999!important;font-size: var(--font-size-content)!important;line-height:34px!important}
-.left_wrap.sidebar .message_form .wpforms-captcha-equation{position:static!important;top:auto!important;display:inline-flex!important;align-items:center!important;flex-shrink:0!important;font-size: var(--font-size-content)!important;line-height:34px!important}
-.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:90px!important;height:37px!important;font-size: var(--font-size-content)!important;flex:0 0 90px!important}
+.left_wrap.sidebar .message_form .wpforms-captcha-math{display:flex!important;align-items:center!important;gap:6px!important;position:static!important;top:auto!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;z-index:999!important;font-size: 14px!important;line-height:34px!important}
+.left_wrap.sidebar .message_form .wpforms-captcha-equation{position:static!important;top:auto!important;display:inline-flex!important;align-items:center!important;flex-shrink:0!important;font-size: 14px!important;line-height:34px!important}
+.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:90px!important;height:37px!important;font-size: 14px!important;flex:0 0 90px!important}
 .left_wrap.sidebar .message_form .wpforms-submit-container{padding:0!important;clear:none!important;position:static!important;width:auto!important;float:none!important;z-index:9999!important;text-align:right!important;flex:0 0 auto!important;margin:0!important}
-.left_wrap.sidebar .message_form .wpforms-submit-container button,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{position:static!important;top:auto!important;width:98px!important;height:34px!important;line-height:34px!important;padding:0!important;border-radius:34px!important;background:#08c!important;border:none!important;color:#fff!important;font-size: var(--font-size-content)!important;cursor:pointer!important;margin:0!important}
+.left_wrap.sidebar .message_form .wpforms-submit-container button,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{position:static!important;top:auto!important;width:98px!important;height:34px!important;line-height:34px!important;padding:0!important;border-radius:34px!important;background:#08c!important;border:none!important;color:#fff!important;font-size: 14px!important;cursor:pointer!important;margin:0!important}
 .left_wrap.sidebar .message_form .wpforms-field-captcha{flex-wrap:nowrap!important;min-width:0!important;overflow:visible!important}
 .left_wrap.sidebar .message_form .wpforms-field-captcha .wpforms-captcha-math{min-width:0!important;flex:1 1 auto!important;white-space:nowrap!important}
 .left_wrap.sidebar .message_form .wpforms-field-captcha .wpforms-captcha-math input{min-width:52px!important;max-width:90px!important}
