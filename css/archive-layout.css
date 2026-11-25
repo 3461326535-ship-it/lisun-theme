@@ -207,7 +207,8 @@
         margin: 0 0 20px !important;
         padding: 40px 20px 0 0 !important;
         box-sizing: border-box !important;
-        line-height: 2 !important;
+        line-height: 23px !important;
+        font-size: 13px !important;
     }
 
     .left_right_wrap > .content_wrap > .right_wrap > .archive_intro {
@@ -216,7 +217,8 @@
         margin: 0 0 20px !important;
         padding: 40px 20px 0 0 !important;
         box-sizing: border-box !important;
-        line-height: 2 !important;
+        line-height: 23px !important;
+        font-size: 13px !important;
     }
 }
 
@@ -262,7 +264,8 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         width: 100% !important;
         margin: 0 !important;
         padding: 24px 15px !important;
-        line-height: 1.8 !important;
+        line-height: 23px !important;
+        font-size: 13px !important;
         box-sizing: border-box !important;
     }
 
@@ -559,4 +562,12 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links {
         margin-top: 0 !important;
     }
+}
+
+/* 2026-11-25 20:30 CST：归档/分类页顶部简介块的正文对齐生产站 13px/23px。
+   原来桌面端是继承 14px + line-height:2（=28px）、手机端没有行高覆盖（normal），
+   而生产站中英文同一段文字在 .rich_text 里都是 13px/23px。此规则兜住未被媒体查询覆盖的断点。 */
+.archive_intro, .archive_intro p, .archive_intro li, .archive_intro span {
+    font-size: 13px;
+    line-height: 23px;
 }
