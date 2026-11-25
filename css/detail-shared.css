@@ -67,12 +67,20 @@
 .detail_tabs .rich_text p,
 .detail_tabs .rich_text p a,
 .detail_tabs .rich_text li,
-.detail_tabs .rich_text li a,
+.detail_tabs .rich_text li a {
+    font-size:var(--font-size-content) !important;
+}
+/* 2026-11-25 11:40 CST: --font-size-content 只在 base.css 里定义，而英语站的
+   en-base.css / en-standards-base.css 等 6 个 -base.css 全部 404，变量为空。
+   var() 配 !important 在计算阶段失效、属性按 unset 处理，表格 td 于是继承
+   *{font-size:14px} 的 reset，把本该生效的 13px 顶掉 —— 生产站是 13px。
+   这里直接写字面值，与生产站对齐（正文 p/li 仍走变量，当前已由
+   application-standard-detail.css 兜成 13px，表现不变）。 */
 .detail_tabs .rich_text table,
 .detail_tabs .rich_text table tr th,
 .detail_tabs .rich_text table tr td,
 .detail_tabs .rich_text table tr td p {
-    font-size:var(--font-size-content) !important;
+    font-size:13px !important;
 }
 .detail_tabs .rich_text h2:not(.toc-heading) {
     font-size:var(--font-size-detail-subtitle);
@@ -90,11 +98,11 @@
 #tab-content .rich_text .table-scroll-container::-webkit-scrollbar-track{background:#f0f0f0;border-radius:4px}
 #tab-content .rich_text .table-scroll-container::-webkit-scrollbar-thumb{background:#c0c0c0;border-radius:4px}
 #tab-content .rich_text .table-scroll-container::-webkit-scrollbar-thumb:hover{background:#a0a0a0}
-#tab-content .rich_text .table-scroll-container table{width:100%;min-width:100%;border-collapse:collapse;border-spacing:0;font-size:var(--font-size-content) !important;line-height:1.5;margin:0}
+#tab-content .rich_text .table-scroll-container table{width:100%;min-width:100%;border-collapse:collapse;border-spacing:0;font-size:13px !important;line-height:1.5;margin:0}
 #tab-content .rich_text .table-scroll-container table thead{background:#f5f7fa}
 #tab-content .rich_text .table-scroll-container table th,#tab-content .rich_text .table-scroll-container table td{padding:8px 10px;text-align:left;border-bottom:1px solid #e8e8e8;white-space:normal;word-break:break-word;vertical-align:middle;min-width:90px}
-#tab-content .rich_text .table-scroll-container table tr th,#tab-content .rich_text .table-scroll-container table tr td,#tab-content .rich_text .table-scroll-container table tr td p{font-size:var(--font-size-content) !important}
-.rich_text .table-scroll-container table tr th,.rich_text .table-scroll-container table tr td,.rich_text .table-scroll-container table tr td p{font-size:var(--font-size-content) !important}
+#tab-content .rich_text .table-scroll-container table tr th,#tab-content .rich_text .table-scroll-container table tr td,#tab-content .rich_text .table-scroll-container table tr td p{font-size:13px !important}
+.rich_text .table-scroll-container table tr th,.rich_text .table-scroll-container table tr td,.rich_text .table-scroll-container table tr td p{font-size:13px !important}
 #tab-content .rich_text .table-scroll-container table th{font-weight:600;color:#333;border-bottom:2px solid #0088cc;position:sticky;top:0;background:#f5f7fa;z-index:10}
 #tab-content .rich_text .table-scroll-container table tbody tr:hover{background:#f8fbfd}
 #tab-content .rich_text .table-scroll-container table tbody tr:last-child td{border-bottom:none}
