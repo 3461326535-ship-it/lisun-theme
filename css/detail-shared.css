@@ -82,6 +82,20 @@
 .detail_tabs .rich_text table tr td p {
     font-size:13px !important;
 }
+/* 2026-11-25 12:05 CST：行高也对齐生产站。www 上标准/应用详情的表格单元格是
+   line-height:normal（13px 字 ≈15.6px 行高），只有产品详情是 1.5；英语站三处
+   都被 .table-scroll-container table 的 1.5 抹平了。这里只把标准/应用两个详情页
+   放回 normal，产品详情保持 1.5（本来就与生产站一致），中文站暂不生效。 */
+html:lang(en) .standards_detail_tabs .rich_text .table-scroll-container table,
+html:lang(en) .standards_detail_tabs .rich_text .table-scroll-container table tr th,
+html:lang(en) .standards_detail_tabs .rich_text .table-scroll-container table tr td,
+html:lang(en) .standards_detail_tabs .rich_text .table-scroll-container table tr td p,
+html:lang(en) .application_detail_tabs .rich_text .table-scroll-container table,
+html:lang(en) .application_detail_tabs .rich_text .table-scroll-container table tr th,
+html:lang(en) .application_detail_tabs .rich_text .table-scroll-container table tr td,
+html:lang(en) .application_detail_tabs .rich_text .table-scroll-container table tr td p {
+    line-height:normal !important;
+}
 .detail_tabs .rich_text h2:not(.toc-heading) {
     font-size:var(--font-size-detail-subtitle);
 }
