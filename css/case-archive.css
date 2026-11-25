@@ -421,9 +421,11 @@
             max-width: 100% !important;
             box-sizing: border-box !important;
         }
+         /* 2026-11-25 15:20 CST: 侧栏报价表单 12px -> 13px，与站内联系/目录册表单
+            （.formwrap input 13px）统一；300px 侧栏在 13px 下仍不溢出，验证过 1280/768/390。 */
          .case-sticky-sidebar .wpforms-container .wpforms-field-label {
             margin-bottom: 1px !important;
-            font-size: 12px !important;
+            font-size: 13px !important;
         }
          .case-sticky-sidebar .wpforms-container input[type="text"],
          .case-sticky-sidebar .wpforms-container input[type="email"],
@@ -433,7 +435,7 @@
             max-width: 100% !important;
             box-sizing: border-box !important;
             padding: 3px 8px !important;
-            font-size: 12px !important;
+            font-size: 13px !important;
             min-height: 26px !important;
         }
          .case-sticky-sidebar .wpforms-container input[type="tel"] {
@@ -441,7 +443,7 @@
             max-width: 100% !important;
             box-sizing: border-box !important;
             padding: 3px 8px !important;
-            font-size: 12px !important;
+            font-size: 13px !important;
             min-height: 26px !important;
         }
 
@@ -579,7 +581,7 @@
             height: 24px !important;
             min-height: 24px !important;
             box-sizing: border-box !important;
-            font-size: 12px !important;
+            font-size: 13px !important;
             line-height: 24px !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -615,7 +617,7 @@
         .case-sticky-sidebar .wpforms-container button.wpforms-submit {
             width: 77px !important;
             max-width: 77px !important;
-            font-size: 12px !important;
+            font-size: 13px !important;
             letter-spacing: 0 !important;
         }
 

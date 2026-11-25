@@ -16,7 +16,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
     <title><?php echo esc_html( lisun_theme_text( 'Search Results' ) ); ?></title>
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'search.css', '20261029-search-pagination2' ) ); ?>" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'search.css', '20261125-form14' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head(); ?>
 </head>

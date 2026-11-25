@@ -76,8 +76,10 @@
 	padding: 0 !important;
 	color: #078bc9 !important;
 	/* 2026-11-11 14:18 CST: Match the corresponding production application/standard H1, not the product-detail 14px rule. */
+	/* 2026-11-25 15:20 CST: Weight 500 -> 400. www.lisungroup.com and www.lisungroup.cn both
+	   render this detail H1 at 400 (20px / 22px); the 500 came from this override, not the page CSS. */
 	font-size: 20px !important;
-	font-weight: 500 !important;
+	font-weight: 400 !important;
 	line-height: 22px !important;
 	text-align: center !important;
 }

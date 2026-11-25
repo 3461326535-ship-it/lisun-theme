@@ -47,12 +47,39 @@
 
 结论：只有结构相同的区块可以逐值对比。生产站的 cases 归档是按月分组的列表、sitemap 是纯文本列表、news 列表结构也与新站不同，这些页面的字号差异属于版式重设计，不能用对方数值当基准。
 
-## 5. 建议（需要你拍板，再动手）
+## 5. 按你拍板执行的四项（2026-11-25 15:20 CST 已上线）
 
-1. **标题字重**：h1 500 → 400、h3 600 → 500，与生产站一致；影响所有详情页标题观感，属视觉决策。
-2. **站内表单字号统一**：cases 侧栏 12px、search 16px → 14px（详情页与 wpforms 默认值），三处变一处。
-3. **sitemap 模板**：整页 16px 且无版式，建议按站点地图重新排版，而不是只改字号。
-4. **产品详情占位头像**：补一张真实头像或隐藏该 img。
+### 5.1 详情页 H1 字重 500 → 400
+
+- 改在 `css/application-standard-detail.css` 的 `.application_info .application_title_info h1,
+  .standards_info .standards_title_info h1`，把 `font-weight:500 !important` 改成 `400`。
+  这条 `!important` 一直在压页面自己的 `.right_wrap h1{font-weight:normal}`，所以之前测出来是 500。
+- 依据：www.lisungroup.com 与 www.lisungroup.cn 的同类详情页 H1 都是 **400 / 20px / 22px**（中英文生产站一致）。
+- **影响页面**：`/applications/{slug}.html`（应用详情，全部 30+ 条）、`/standards/{slug}.html`（标准详情，全部 300+ 条），中英文两站同步；产品详情、案例详情、新闻详情本来各自是 400，不受影响。
+
+### 5.2 h3 `600 → 500` 这一条撤回，属误报
+
+复查发现 500/600 的差值是探针取样对象不同：demo1 取到的是**顶部大菜单的列标题**（`.lisun-product-header h3` 等，600）和侧栏表单标题（800），www 取到的是**侧栏列表里的 h3 a**（500）。两站的大菜单其实是同一套组件、同为 600。正文富文本里没有 h3。**不改**，改了反而会把大菜单标题和表单标题压细。
+
+### 5.3 三处表单字号
+
+| 位置 | 改前 | 改后 | 依据 | 影响页面 |
+| --- | --- | --- | --- | --- |
+| cases 侧栏报价表单 | 12px | **13px** | 站内联系/目录册表单都是 13px（`.formwrap input`）；生产站 cases 页没有这张表单，无法对标，只能按站内标准统一 | `/cases/`（中英文） |
+| search 页表单 | 16px | **14px / 18.2px / 45px 高** | www 的 `.wpforms-field-medium` 是 14/18.2/45，www.lisungroup.cn 整张表单都是这套值 | `/search/{keyword}`（中英文） |
+| 详情页侧栏表单 | 未动 | 未动 | 本来就是 14/18.2，与生产站同值 | — |
+
+> 说明：`12px → 14px` 会撑破 300px 侧栏（提交按钮 77px + 验证码 67px 同行），实测 13px 在 1280/768/390 三个宽度都不溢出、提交按钮与验证码仍同行，所以 cases 定 13px 而不是 14px。
+> 说明：www 的 search 页自己并不统一（medium 字段 14/45，large 字段 16/38），这里统一成 medium 那套，不复刻它的前后不一。
+
+### 5.4 sitemap：与生产站不一致，已修
+
+原来整页 16px，www 是 14px。根因不是设计，是 `css/sidemap-page-new.css` 全文件用 `var(--size-md)` / `var(--font-size-*)`，而中英文站都没有加载定义这些变量的 `base.css`（`en-*-base.css` 全部 404），var() 失效后整页回落到浏览器默认 16px。已把该文件的 10 处变量换成 `base.css` 里声明的字面值（14/14/13/18 + 字体栈），现在 sitemap 与 www 完全同值：LI/A/H2/H1 全部 14px。**影响页面**：`/sitemap.html`（中英文）。
+
+### 5.5 产品详情占位头像
+
+`https://demo1.lisungroup.com/products/goniophotometer/lm-79-moving-detector-goniophotometer.html`
+页面底部 review 区 `.saswp-rv-img`（reviewer「Steve Gibbons」）的 `src` 是 `data:image/gif;base64,R0lGODlhAQABAAAAACw=`（1×1 透明占位），被渲染成 100×38。这是 Schema & Structured Data 插件（saswp）输出的结构化数据头像，不是主题资源；**要补图得在插件/评论数据里换真实头像，或加一条 CSS 隐藏**，等你定。
 
 ## 6. 过程记录
 
@@ -60,9 +87,24 @@
 2. 改为启动 headless Chrome（`--remote-debugging-port=9333`）+ Node 直连 CDP，同一标签页里连续导航，单页降到 3–4 秒，全量 10 分钟跑完。
 3. 第一版探针把隐藏表单 label、移出画布的移动端菜单都算作"重叠/裁切"，导致每页恒定 8 个重叠、1 个裁切；改为排除这两类后噪声清零。
 4. 第一版比对脚本把众数计数（`14px x3`）也当值比较，产生大量假差异；改为剥离计数、按 px 数值比较（容差 1px）。
-5. 因众数误导做的三处改动，已在核对区块级数值后全部回滚并重新上传线上原文件，线上当前仍是 `detail-shared.css?v=42`（表格行高与盒模型那两个提交）。
+5. 因众数误导做的三处改动，已在核对区块级数值后全部回滚并重新上传线上原文件。
+6. 本轮四项在改之前都先做了"同结构区块"实测：H1 用 `h3b.js` 分组统计（区分 nav / content）、表单用 `.wpforms-form` 控件级 computed style、sitemap 用变量探针，避免再次拿错基准。
+7. 上线方式：FTP/SSH 均按"下载线上副本 → 在副本上改 → 上传 → 回读 md5 校验"，避免本地 CRLF 覆盖线上文件；英文站走 FTP（`144.202.10.167`），中文站走 SSH（`43.142.143.210`），两站各自清 Cache Enabler，英文站额外做 Cloudflare 全量 purge。
 
-## 7. 待补
+## 7. 上线后实测（demo1 vs www，1280 宽）
 
-- 中文站（`demo.lisungroup.cn`）与英语站的三端对比：模板同源、CSS 分支不同（`en-` 前缀），需要单独跑一轮；本轮按要求先只看英语站。
-- 详情页富文本里 h2 13px vs www 14px、news 列表 li 16.8/700 等零散差异，需逐个确认是新设计还是沿用了旧值。
+| 检查项 | demo1 | www | 结论 |
+| --- | --- | --- | --- |
+| 标准详情 H1 | 400 / 20px / 22px | 400 / 20px / 22px | 一致 |
+| 应用详情 H1 | 400 / 20px / 22px | 400 / 20px / 22px | 一致 |
+| search 表单字段 | 14 / 18.2 / 45 | 14 / 18.2 / 45（medium 字段） | 一致 |
+| cases 侧栏字段 | 13 / 16.9 / 37 | 无对应表单 | 站内统一 |
+| sitemap LI / A / H2 / H1 | 14px | 14px | 一致 |
+
+三端无横向溢版（`scrollWidth == clientWidth`，1280 / 768 / 390 全通过）。手机端 search 表单：demo1 的 First/Family 两列并排、Submit 与验证码同行右对齐；www 是全部单列、Submit 单独一行。这是版式重设计，不是本轮改动导致，字号已一致（截图 `_tmp/audit/m_search_d1.png` vs `m_search_www.png`）。
+
+## 8. 待补
+
+- 中文站已同步上线并复核（h1 400、sitemap 14、search 表单 14、cases 表单 13）。中文站边缘缓存（阿里云 ESA）约 2 小时，HTML 里的 `?v=` 参数可能还指向旧版本，但 CSS 文件本身已更新，样式即时生效。
+- 详情页富文本 h2 13px vs www 14px、news 列表 li 16.8/700 等零散差异，需逐个确认是新设计还是沿用了旧值。
+- 生产站 sitemap 单条 13px 面包屑与新站 13px 面包屑同值，未发现差异。
