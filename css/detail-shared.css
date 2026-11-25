@@ -96,6 +96,17 @@ html:lang(en) .application_detail_tabs .rich_text .table-scroll-container table 
 html:lang(en) .application_detail_tabs .rich_text .table-scroll-container table tr td p {
     line-height:normal !important;
 }
+/* 2026-11-25 14:12 CST：单元格盒模型也对齐生产站。标准/应用详情页的表格被
+   #tab-content ... table td 的 8px 10px 内边距 + #e8e8e8 下边线接管（产品详情
+   走另一条 12px 0 10px / #eaeaea，本来就与生产站一致），于是每行 36px 对生产站
+   42px、表格整体偏矮。这里只给英语站的标准/应用详情补回 12px 0 10px 与 #eaeaea。 */
+html:lang(en) .standards_detail_tabs #tab-content .rich_text .table-scroll-container table th,
+html:lang(en) .standards_detail_tabs #tab-content .rich_text .table-scroll-container table td,
+html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-container table th,
+html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-container table td {
+    padding:12px 0 10px !important;
+    border-bottom:1px solid #eaeaea !important;
+}
 .detail_tabs .rich_text h2:not(.toc-heading) {
     font-size:var(--font-size-detail-subtitle);
 }
