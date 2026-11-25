@@ -10,7 +10,8 @@ const VPS = (process.argv[5] || 'pc:1280x900,tablet:768x1024,mobile:390x844').sp
   const [name, dim] = s.split(':'); const [w, h] = dim.split('x').map(Number); return { name, w, h };
 });
 
-const PAGES = fs.readFileSync('tools/page-audit/pages.tsv', 'utf8').trim().split('\n').map(l => {
+// 2026-11-25 16:55 CST：页面清单可用 PAGES 环境变量指定，便于中英文站点分别跑。
+const PAGES = fs.readFileSync(process.env.PAGES || 'tools/page-audit/pages.tsv', 'utf8').trim().split('\n').map(l => {
   const [name, p] = l.split('\t'); return { name, path: p };
 }).slice(0, Number(process.env.LIMIT || 999));
 
@@ -51,7 +52,7 @@ class CDP {
 }
 
 (async () => {
-  const ver = await getJSON('http://127.0.0.1:9333/json/version');
+  const ver = await getJSON((process.env.CDP || 'http://127.0.0.1:9333') + '/json/version');
   const cdp = await CDP.connect(ver.webSocketDebuggerUrl);
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
@@ -60,10 +61,18 @@ class CDP {
     raw: (m, p) => new Promise((res, rej) => {
       const id = ++cdp.id; cdp.pending.set(id, { res, rej });
       cdp.ws.send(JSON.stringify({ id, method: m, params: p || {}, sessionId }));
+      // 2026-11-25 17:10 CST：单条 CDP 请求最多 45s，卡住就抛错记一笔，不拖死整批。
+      setTimeout(() => {
+        if (cdp.pending.has(id)) { cdp.pending.delete(id); rej(new Error('timeout ' + m)); }
+      }, 45000);
     })
   };
   const S = (m, p) => sess.raw(m, p);
   await S('Page.enable'); await S('Runtime.enable');
+  // 2026-11-25 17:30 CST：中文站首页嵌了 bilibili 播放器 iframe，第三方一直不返回会把 CDP 会话拖死
+  // （Runtime.evaluate 直接超时 60s）。两站统一屏蔽播放器和统计脚本，保证取数一致。
+  await S('Network.enable');
+  await S('Network.setBlockedURLs', { urls: ['*bilibili.com*', '*bilibili*', '*googletagmanager*', '*google-analytics*', '*doubleclick*'] });
 
   const out = fs.createWriteStream(OUT, { flags: 'w' });
   let n = 0, fails = 0;
@@ -71,15 +80,24 @@ class CDP {
     await S('Emulation.setDeviceMetricsOverride', { width: vp.w, height: vp.h, deviceScaleFactor: 1, mobile: vp.name === 'mobile' });
     for (const site of SITES) {
       for (const page of PAGES) {
+        // 2026-11-25 17:35 CST：只有英文站 demo1 由本驱动负责取数，加时间戳绕过 Cache Enabler。
+        // 2026-11-25 19:40 CST 更正：中文站 demo.lisungroup.cn 走阿里云 ESA 边缘缓存（HTML 7200s），
+        // 本驱动（自建 headless Chrome + CDP）会被 ESA 反爬注入挑战脚本拖死，实测不可用；
+        // 中文站改由 tools/page-audit/run-cn.sh 调 agent-browser 串行取，并对每个 URL 追加 ?cb=<纳秒> 绕边缘缓存。
+        // 见 docs/page-audit-20261125.md 的「中文站采集」一节。
         const url = site + page.path + (site.includes('demo1') ? (page.path.includes('?') ? '&' : '?') + 'cb=' + Date.now() : '');
         const t0 = Date.now();
         try {
           await S('Page.navigate', { url });
           // 等文档 readyState 完成，最多 15s
-          for (let i = 0; i < 50; i++) {
+          // 2026-11-25 17:05 CST：中文站首页嵌了 bilibili 播放器 iframe，第三方一直不返回，
+          // readyState 永远到不了 complete。最多等 12s，3s 后 interactive 也放行，否则整批会挂死。
+          for (let i = 0; i < 40; i++) {
             await sleep(300);
             const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true });
-            if (r && r.result && r.result.value === 'complete') break;
+            const st = r && r.result && r.result.value;
+            if (st === 'complete') break;
+            if (i >= 10 && st === 'interactive') break;
           }
           await sleep(900); // 让懒加载 / 字体 / 脚本落位
           // 2026-11-25 16:20 CST：评论区等区块是 loading=lazy，未滚动时 src 还是 1x1 data: 占位，
@@ -103,7 +121,9 @@ class CDP {
       }
     }
   }
-  out.end();
-  console.log(`FINISHED ${n} records, fails ${fails}`);
-  process.exit(0);
+  // 2026-11-25 17:10 CST：等文件流真正写完再退出，否则小批量（1-2 页）的记录会滞留在缓冲里被 process.exit 丢掉。
+  out.end(() => {
+    console.log(`FINISHED ${n} records, fails ${fails}`);
+    process.exit(0);
+  });
 })();

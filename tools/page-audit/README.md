@@ -1,12 +1,15 @@
 # page-audit
 
-页面版式与字体审计工具，用于对比 `demo1.lisungroup.com`（主题分支）与 `www.lisungroup.com`（生产站）在 PC / 平板 / 手机三端的落位与字体属性。
+页面版式与字体审计工具，用于对比 `demo1.lisungroup.com`（英语站主题分支）与 `www.lisungroup.com`（生产站）在 PC / 平板 / 手机三端的落位与字体属性。
+
+中文站（`demo.lisungroup.cn` vs `www.lisungroup.cn`）**不能**用 `driver.js`，必须用 `run-cn.sh`，原因见下面「中文站」一节。
 
 ## 依赖
 
 - Chrome（任意新版本，脚本通过 CDP 驱动）
 - Node 18+（使用内置 `WebSocket`）
 - Python 3（只用于结果比对，无第三方库）
+- 中文站额外需要 `agent-browser`（自带浏览器，能过阿里云 ESA 反爬）
 
 ## 用法
 
@@ -29,6 +32,8 @@ python tools/page-audit/analyze.py tools/page-audit/results.jsonl
 python tools/page-audit/typo.py
 ```
 
+`driver.js` 支持用环境变量覆盖默认值：`PAGES=<清单路径>`、`CDP=<调试地址>`、`LIMIT=<前 N 页>`。
+
 `probe.js` 返回的是探针结果，`q.js` 用来做单点溯源（某个选择器命中了哪些规则、最终计算值是多少）：
 
 ```bash
@@ -37,6 +42,19 @@ cat > /tmp/spec.json <<'JSON'
 JSON
 node tools/page-audit/q.js /tmp/spec.json
 ```
+
+## 中文站
+
+```bash
+PAGES=tools/page-audit/pages-cn.tsv OUT=tools/page-audit/results-cn-raw.tsv \
+  bash tools/page-audit/run-cn.sh
+```
+
+三个必须知道的前提：
+
+1. **用 agent-browser，不要用 driver.js**。`demo.lisungroup.cn` 前面是阿里云 ESA，自建 headless Chrome 一旦建立 CDP 会话就被注入挑战脚本：`Runtime.evaluate` 60s 超时、`Page.navigate` 45s 超时，`Emulation.setDeviceMetricsOverride` / `setUserAgentOverride` 还会加剧，整批必挂。agent-browser 的浏览器单页约 4s，126 个采样点 7–8 分钟跑完。
+2. **每个 demo 站 URL 都要带 `?cb=<纳秒>`**。ESA 对 HTML 缓存 7200s（`Age` / `Ali-Swift-Global-Savetime` / `EagleId`），不带参数会量到两小时前的页面。`run-cn.sh` 已自动处理，生产站 www 不加。
+3. **两站是独立安装**。`demo1.lisungroup.com`（源站 144.202.10.167，只有 FTP）与 `demo.lisungroup.cn`（源站 43.142.143.210，SSH）不是同一份主题目录，改动必须分别部署；也正因此，不要把规则直接追加在服务器文件上，否则与仓库副本漂移（已发生过一次）。
 
 ## 指标含义
 
@@ -47,14 +65,15 @@ node tools/page-audit/q.js /tmp/spec.json
 - `ovl`：两个文字叶子元素两轴交叠都 >4px，即压字
 - `typo`：指定标签的 font-size / line-height / font-weight / color 众数
 - `marks`：header / h1 / 侧栏 / 主栏 / 表单 / 导航 / footer 的坐标与尺寸
-- `img0`：破图数量（`naturalWidth === 0` 且渲染宽度 >4px）。**判定前必须先触发懒加载**：评论区等区块是 `loading="lazy"`，不滚动时 `src` 还是 1×1 的 `data:` 占位，会被误判成破图。`driver.js` 导航后会把所有 `img[loading=lazy]` 改成 `eager` 并滚到底再回顶部，探针本身也排除了 `data:` 占位。
+- `img0`：破图数量（`naturalWidth === 0` 且渲染宽度 >4px）。**判定前必须先触发懒加载**：评论区等区块是 `loading="lazy"`，不滚动时 `src` 还是 1×1 的 `data:` 占位，会被误判成破图。`driver.js` 导航后会把所有 `img[loading=lazy]` 改成 `eager` 并滚到底再回顶部，探针本身也排除了 `data:` 占位。用 `run-cn.sh` 时没有预热步骤，单次报出破图要先复测三次再定性——批量采集偶尔会读到「浏览器中止请求、`complete=true` 但 `naturalWidth=0`」的瞬间状态。
 
 ## 判读注意
 
 1. **隐藏元素要排除**：`.wpforms-label-hide` 的必填星号、移出画布的移动端菜单都会制造假重叠/假裁切。
 2. **不要用全页众数当基准**：同一页里可以同时存在 13px 正文与 14px 简介，众数只代表分布最多的那个。对比必须落到同一区块（同结构）的选择器上。
 3. **结构不同的页面没有可比性**：生产站的 cases 归档按月分组、sitemap 是纯文本列表，字号差异属版式差异，不是缺陷。
-4. `?cb=` 缓存绕参：demo1 有 Cache Enabler + Cloudflare，改完样式后必须带随机参数重开页面，否则读到旧 HTML 里的旧版本号。
+4. **两边不存在的元素不要比**：新主题新增的侧栏询价表单、表格工具栏按钮、移动端标签栏，生产站都没有对应元素，探针比出来的 `input`/`button`/`li` 差异是「两组不同元素比大小」，不是错位。要先确认生产站同位置有没有这个东西。
+5. `?cb=` 缓存绕参：demo1 有 Cache Enabler + Cloudflare，中文站有 Cache Enabler + Redis + 阿里云 ESA，改完样式后必须带随机参数重开页面，否则读到旧 HTML 里的旧版本号。
 
 ## 输出
 
