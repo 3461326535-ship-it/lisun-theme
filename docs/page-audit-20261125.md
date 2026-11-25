@@ -18,14 +18,14 @@
 | `ovl` | 两个文字叶子元素两轴交叠都 >4px（压字） |
 | `typo` | h1–h4/p/li/td/a/button/input/label 的 font-size、line-height、font-weight、color 众数 |
 | `marks` | header / h1 / 侧栏 / 主栏 / 表单 / 导航 / footer 的坐标与尺寸 |
-| `img0` | 已加载但 `naturalWidth === 0` 且宽度 >4px 的图片（破图） |
+| `img0` | 已加载但 `naturalWidth === 0` 且宽度 >4px 的图片（破图）；取数前先触发懒加载，`data:` 占位不计 |
 
 ## 2. 版式健康度结论
 
 - **页面级横向溢版：138 个采样点全部为 0**。三端都没有被内容撑破的页面。
-- **文字裁切：仅 1 类，且是误报**。手机端每页都有 1 处 `416/390`，来源是 `#mobile-standards-list` 里那条移出画布的汉堡菜单项，不是正文。
+- **文字裁切：两类，都是误报**。① 手机端每页 1 处 `416/390`，来源是 `#mobile-standards-list` 里移出画布的汉堡菜单项；② 首页 PC/平板 1 处，是 `h1.screen-reader-text`（读屏器用的视觉隐藏标题，容器只有 1px 宽，`scrollWidth` 必然大于 `clientWidth`），生产站同样内容用了别的隐藏写法所以没命中。排除后正文区**零裁切**。
 - **重叠：全部来自两类非缺陷元素** —— `.wpforms-label-hide` 里的必填星号（视觉隐藏但仍有盒子）、以及移出画布的移动端菜单（`#mobile-products-list`）。排除这两类后正文区没有压字。
-- **破图：1 处**，产品详情页 testimonial 头像 `<img alt="Steve Gibbons">` 用的是 1×1 透明 gif 占位图、却被渲染成 100px 宽；生产站同页没有这张图（结构不同）。属于内容侧缺图，不是样式问题。
+- **破图：0 处**（此处原写「1 处」，是探针误报，已更正并重测）。误报对象是产品详情页 testimonial 头像 `<img alt="Steve Gibbons">`：它是 Google 用户头像（`lh3.googleusercontent.com/...=s128`，128×128），和 www 用的是同一个 saswp 插件、同一条 `loading="lazy"` + `data:` 占位结构。误判原因是不滚动就执行探针，评论区块在首屏下方 3100px 处、懒加载未触发，读到的是 1×1 的 `data:image/gif` 占位。实测滚动后 `naturalWidth` 变 128、渲染 100×100，两站都正常。探针已修（导航后把所有 `img[loading=lazy]` 改成 `eager` 并滚到底预热、回顶部再取数，且排除 `data:` 占位），重跑 138 个采样点（23 页 × PC/平板/手机 × 两站）后两站全部为 0。
 - **手机端详情页标签栏**：`ul.tab_nav` 内容 434px、容器 359px，容器 `overflow-x:auto`，可横向滑动看到最后的 Tech Articles，属于设计内的滚动标签栏，**不是截断**。表格同理，都在 `.table-scroll-container` 内横向滚动。
 
 ## 3. 字体属性对比
@@ -76,10 +76,10 @@
 
 原来整页 16px，www 是 14px。根因不是设计，是 `css/sidemap-page-new.css` 全文件用 `var(--size-md)` / `var(--font-size-*)`，而中英文站都没有加载定义这些变量的 `base.css`（`en-*-base.css` 全部 404），var() 失效后整页回落到浏览器默认 16px。已把该文件的 10 处变量换成 `base.css` 里声明的字面值（14/14/13/18 + 字体栈），现在 sitemap 与 www 完全同值：LI/A/H2/H1 全部 14px。**影响页面**：`/sitemap.html`（中英文）。
 
-### 5.5 产品详情占位头像
+### 5.5 产品详情头像：不是缺图，无需处理（原判断已撤回）
 
 `https://demo1.lisungroup.com/products/goniophotometer/lm-79-moving-detector-goniophotometer.html`
-页面底部 review 区 `.saswp-rv-img`（reviewer「Steve Gibbons」）的 `src` 是 `data:image/gif;base64,R0lGODlhAQABAAAAACw=`（1×1 透明占位），被渲染成 100×38。这是 Schema & Structured Data 插件（saswp）输出的结构化数据头像，不是主题资源；**要补图得在插件/评论数据里换真实头像，或加一条 CSS 隐藏**，等你定。
+页面底部 review 区头像（reviewer「Steve Gibbons」）**内容正常**，是 Google 账户头像 `lh3.googleusercontent.com/a/AATXAJ…=s128`，渲染 100×100。之前报告说它是「1×1 占位、渲染成 100×38」，是因为探针不滚动就取数，读到的是懒加载占位 `data:image/gif;base64,…`。www 同页是同一段 markup（`width="100%"` + `loading="lazy"` + `data-src` 指向同一张 Google 头像），所以「生产站同页没有这张图」也不成立。**不需要补图，也不需要隐藏**。
 
 ## 6. 过程记录
 
@@ -90,6 +90,7 @@
 5. 因众数误导做的三处改动，已在核对区块级数值后全部回滚并重新上传线上原文件。
 6. 本轮四项在改之前都先做了"同结构区块"实测：H1 用 `h3b.js` 分组统计（区分 nav / content）、表单用 `.wpforms-form` 控件级 computed style、sitemap 用变量探针，避免再次拿错基准。
 7. 上线方式：FTP/SSH 均按"下载线上副本 → 在副本上改 → 上传 → 回读 md5 校验"，避免本地 CRLF 覆盖线上文件；英文站走 FTP（`144.202.10.167`），中文站走 SSH（`43.142.143.210`），两站各自清 Cache Enabler，英文站额外做 Cloudflare 全量 purge。
+8. 第一版探针把懒加载占位图（`loading="lazy"` 未触发时 `src` 仍是 1×1 `data:`）判成破图，报出产品详情头像「缺图」并当成内容问题；补上滚动预热、排除 `data:` 占位后重跑全量，两站破图归零。**凡是依赖懒加载/异步渲染的元素，取数前必须先触发再读。**
 
 ## 7. 上线后实测（demo1 vs www，1280 宽）
 

@@ -82,6 +82,12 @@ class CDP {
             if (r && r.result && r.result.value === 'complete') break;
           }
           await sleep(900); // 让懒加载 / 字体 / 脚本落位
+          // 2026-11-25 16:20 CST：评论区等区块是 loading=lazy，未滚动时 src 还是 1x1 data: 占位，
+          // 会被当成破图。先全部改成 eager 并滚一遍到底，再回顶部执行探针，避免这种假阳性。
+          await S('Runtime.evaluate', { expression: 'document.querySelectorAll(\'img[loading="lazy"]\').forEach(function(i){i.loading="eager";});window.scrollTo(0,document.documentElement.scrollHeight);"ok"', returnByValue: true });
+          await sleep(1500);
+          await S('Runtime.evaluate', { expression: 'window.scrollTo(0,0);"ok"', returnByValue: true });
+          await sleep(300);
           const r = await S('Runtime.evaluate', { expression: PROBE, returnByValue: true, awaitPromise: false });
           const val = r && r.result && r.result.value;
           if (val) {

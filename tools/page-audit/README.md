@@ -47,7 +47,7 @@ node tools/page-audit/q.js /tmp/spec.json
 - `ovl`：两个文字叶子元素两轴交叠都 >4px，即压字
 - `typo`：指定标签的 font-size / line-height / font-weight / color 众数
 - `marks`：header / h1 / 侧栏 / 主栏 / 表单 / 导航 / footer 的坐标与尺寸
-- `img0`：破图数量（`naturalWidth === 0` 且渲染宽度 >4px）
+- `img0`：破图数量（`naturalWidth === 0` 且渲染宽度 >4px）。**判定前必须先触发懒加载**：评论区等区块是 `loading="lazy"`，不滚动时 `src` 还是 1×1 的 `data:` 占位，会被误判成破图。`driver.js` 导航后会把所有 `img[loading=lazy]` 改成 `eager` 并滚到底再回顶部，探针本身也排除了 `data:` 占位。
 
 ## 判读注意
 

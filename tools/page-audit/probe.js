@@ -107,7 +107,12 @@
   });
   out.marks = marks;
 
-  out.img0 = [].slice.call(document.images).filter(function (im) { return im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 4; }).length;
+  // 2026-11-25 16:20 CST：data: 开头的 1x1 占位是懒加载没触发，不是破图，排除掉。
+  out.img0 = [].slice.call(document.images).filter(function (im) {
+    var src = im.currentSrc || im.src || '';
+    if (src.indexOf('data:') === 0 && im.naturalWidth <= 1) return false;
+    return im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 4;
+  }).length;
   out.ff = bodyCS.fontFamily.split(',')[0];
   return JSON.stringify(out);
 })()
