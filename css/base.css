@@ -25,6 +25,11 @@
     --font-size-detail-section-title: 18px;
     --font-size-emphasis: 18px;
     --font-size-form-title: 15px;
+    /* 2026-11-26 13:05 CST: 详情页控件字号（tab 标签栏、表格工具栏按钮）。
+       这个变量被 detail-shared.css / products-detail.css 引用了 5 处，却一直没有定义，
+       var() 失效时 font-size 退回继承值，于是同一个 tab 在产品详情是 13px、
+       在案例/新闻是 14px。补上定义，控件字号才由这一个值决定。 */
+    --font-size-detail-control: 14px;
 
     /* 行高 */
     --line-height: normal;

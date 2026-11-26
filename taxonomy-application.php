@@ -15,7 +15,7 @@ lisun_render_archive_page(
 		'heading'                 => isset( $term->name ) ? $term->name : single_cat_title( '', false ),
 		'document_title'          => 'LISUN Applications',
 		'description'             => $description,
-		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261125-parity2',
+		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-forms1',
 		// 2026-11-11 11:56 CST: Load English-scoped taxonomy alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
 		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261125-intro1323', // 2026-11-13 10:47 CST: Refresh the tighter five-column tablet SNS layout.

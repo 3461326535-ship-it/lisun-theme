@@ -75,6 +75,65 @@ PAGES=tools/page-audit/pages-cn.tsv OUT=tools/page-audit/results-cn-raw.tsv \
 4. **两边不存在的元素不要比**：新主题新增的侧栏询价表单、表格工具栏按钮、移动端标签栏，生产站都没有对应元素，探针比出来的 `input`/`button`/`li` 差异是「两组不同元素比大小」，不是错位。要先确认生产站同位置有没有这个东西。
 5. `?cb=` 缓存绕参：demo1 有 Cache Enabler + Cloudflare，中文站有 Cache Enabler + Redis + 阿里云 ESA，改完样式后必须带随机参数重开页面，否则读到旧 HTML 里的旧版本号。
 
+## Tab 标签栏审计
+
+详情页的 tab 与表单是同一类问题：五套模板共用一套标记，尺寸却各写一套。`tab-probe.js` 逐项量容器与标签：
+
+```bash
+# 线上现状
+node tools/page-audit/tab-probe.js "<url>" 440 956
+# 部署前预演：注入本地 forms-unify.css
+node tools/page-audit/tab-probe.js "<url>" 1280 900 css/forms-unify.css
+# 顺手截图（可选，截 .right_header_sticky 区域）
+node tools/page-audit/tab-probe.js "<url>" 440 956 none out.png
+```
+
+中文站要过 ESA，用页面内版本配合 agent-browser：
+
+```bash
+agent-browser --session tab set viewport 440 956
+agent-browser --session tab open "https://demo.lisungroup.cn/cases/12432.html?cb=$(date +%s%N)"
+agent-browser --session tab eval --stdin < tools/page-audit/tab-probe-page.js
+```
+
+三条经验：
+
+1. **`var()` 失效不报错，只默默退回继承值**。`--font-size-detail-control` 被引用 5 次没定义，产品详情继承到 13px、其他页 14px，量出来"每页都不一样"却找不到任何一条写 13px 的规则。先查变量有没有定义，再看规则。
+2. **同一组尺寸写在 `li` 和写在 `li > a` 上是两种盒模型**。要统一就把 padding 收在一个元素上，另一个用 `::after` 绝对定位补点击区；负外边距会把两侧 padding 叠加回去，越算越乱。
+3. **绝对定位的包含块可能是 `<a>` 而不是 `li`**。页面里给 `.tab_nav a` 加了定位后，`a::after{inset:0}` 只盖住文字盒，内边距区域点不到链接。要用等量负偏移撑回去，并用 `elementFromPoint` 在标签左右边缘各点一次验证。
+
+## 表单组件审计
+
+同一张询盘表单在各页面被不同的页面级 CSS 覆盖，会出现「同一端、不同页、按钮大小不一样」。这组工具专门查这类问题：
+
+```bash
+# 逐个控件量几何/字体/边框，输出每条字段一行
+node tools/page-audit/form-probe.js            # 探针本体（由 driver.js 或 agent-browser 执行）
+
+# 批量采集：两站 × 指定视口 × forms-pages.tsv / pages-cn.tsv
+SITES=https://demo1.lisungroup.com OUT=_tmp/forms.tsv VIEWPORTS=mobile:440x956 \
+  bash tools/page-audit/form-audit.sh
+
+# 部署前预演：把本地 CSS 注入线上页面，量完顺手截图；css 传 none 则只量现状
+node tools/page-audit/inject-test.js "https://demo1.lisungroup.com/e-catalog.html?cb=1" \
+  css/forms-unify.css 440 956 _tmp/shot.png
+```
+
+排查用的四个小工具：
+
+| 工具 | 什么时候用 |
+| --- | --- |
+| `why.js <url> <sel> <prop> [vw] [none]` | 某个属性最终值是谁写的。打印所有命中规则（文件、媒体查询、`!important`），按层叠顺序排列 |
+| `dump-chain.js <url> <sel> [vw]` | 元素一路向上 8 层的宽度 / padding / overflow / box-sizing，查"右边框为什么被裁" |
+| `sheet-check.js <url>` | 某个样式表在页面上有没有被完整解析（规则数、媒体查询、最后一条），查"规则写了却不生效" |
+| `dump-inline.js <url> [vw]` | 导出页面内联 `<style>` 里与表单相关的片段，定位 wp-custom-css / 页面内容里的内联样式 |
+
+三条经验：
+
+1. **`overflow:hidden` + 宽度刚好 100% 会把 1px 边框裁掉**。`max-width:103%` 那类补偿性 hack 在 `box-sizing:border-box` 下必然溢出，先查有没有人写过 103%。
+2. **ID 选择器赢过任何 class 选择器**。`#wpforms-9600 input` 压得住 `html body .wpforms-container-full .wpforms-form .wpforms-field input`，想统一必须让源文件本身的 ID 规则也改，或把统一层也写成 ID 级。
+3. **改了 CSS 必须升 `?v=`**。内容变了 URL 不变，浏览器 / Cache Enabler / Cloudflare 都会给旧文件，量出来像是"没生效"。
+
 ## 输出
 
 - `results.jsonl`：每行一个采样点（含原始探针 JSON）

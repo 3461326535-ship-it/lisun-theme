@@ -277,15 +277,15 @@
             display: flex !important;
             align-items: center !important;
             gap: 5px !important;
-            padding: 8px 14px !important;
-            font-size: var(--font-size-detail-control) !important;
+            /* 2026-11-26 13:20 CST: 尺寸/字号/字重交给 css/forms-unify.css 第 6 节。
+               原来这里写 padding 8px 14px + font-weight 500，与案例/新闻页的
+               padding 0（在 <a> 上）+ 700 不一致，tab 高度差 4px。 */
             cursor: pointer !important;
             color: #64748b !important;
             background: transparent !important;
             border-radius: 7px !important;
             transition: all 0.2s ease !important;
             white-space: nowrap !important;
-            font-weight: 500 !important;
             border: none !important;
             user-select: none !important;
             flex-shrink: 0 !important;
@@ -297,7 +297,7 @@
         .right_header_sticky .tab_nav li.active {
             background: #ffffff !important;
             color: #0088cc !important;
-            font-weight: 600 !important;
+            /* 2026-11-26 13:20 CST: 去掉 600，选中态字重与未选中态、与其他详情页一致。 */
             box-shadow: 0 1px 6px rgba(0,136,204,0.12) !important;
         }
         /* Tab 图标 SVG */
@@ -350,8 +350,8 @@
                 gap: 3px !important;
             }
             .right_header_sticky .tab_nav li {
-                padding: 8px 12px !important;
-                font-size: var(--font-size-detail-control) !important;
+                /* 2026-11-26 13:20 CST: 平板端 padding 交给统一层（7px 14px），
+                   此处只保留不允许收缩。 */
                 flex-shrink: 0 !important;
             }
         }
@@ -951,9 +951,9 @@
             }
             #wpforms-9600 .wpforms-field-captcha input[type="text"],
             #wpforms-9600 .wpforms-field-captcha input[type="number"] {
-                flex: 0 0 54px !important;
-                width: 54px !important;
-                max-width: 54px !important;
+                flex: 0 0 90px !important;
+                width: 90px !important;
+                max-width: 90px !important;
                 min-width: 0 !important;
             }
             #wpforms-9600 .wpforms-submit-container {
@@ -961,10 +961,11 @@
                 width: auto !important;
                 margin: 0 !important;           /* Fix: 去掉 margin-top:8px，防止submit被顶到下一�?*/
             }
+            /* 2026-11-26 11:10 CST：平板端不再把按钮压到 68px，与全站 98x34 一致 */
             #wpforms-9600 .wpforms-submit-container button {
-                width: 68px !important;
-                max-width: 68px !important;
-                font-size: var(--size-xs) !important;
+                width: 98px !important;
+                max-width: 98px !important;
+                font-size: 14px !important;
             }
         }
 
@@ -1260,7 +1261,10 @@
             pointer-events: auto !important;
         }
 
-        /* First Name / Family Name 同一行并�?*/
+        /* First Name / Family Name 同一行并排。
+           2026-11-26 12:25 CST：整组只在 ≥768px 生效 —— 手机端必须单列堆叠，
+           否则 First/Family Name 各占 178px，和 /e-catalog.html 的单列外观不一致。 */
+        @media (min-width: 768px) {
         #wpforms-9600 .wpforms-field-layout-columns,
         #wpforms-9600 .wpforms-field-layout-columns.wpforms-field-layout-preset-50-50 {
             display: flex !important;
@@ -1297,6 +1301,7 @@
             margin-left: 0 !important;
             margin-right: 0 !important;
         }
+        }
 
         /* 姓名两行并排布局（与侧栏表单 detail-shared.css 保持一致） */
         #wpforms-9600 .wpforms-field-name .wpforms-field-row {
@@ -1309,13 +1314,17 @@
             justify-content: flex-start !important;
         }
 
-        /* Production parity: these values are scoped to the product-detail form. */
+        /* Production parity: these values are scoped to the product-detail form.
+           2026-11-26 10:55 CST：控件尺寸改回全站统一值（14px 字 / 38px 高 /
+           120px 文本域）。原来这里是 12px / 37px / 105px，且被 en-mobile 的
+           13px 再覆盖一次，同一张 wpforms-form-9600 在产品页、案例页、
+           /e-catalog.html 上呈现三种大小，手机端尤其明显。 */
         :root {
             --product-detail-form-title-size: 15px;
-            --product-detail-form-input-size: 12px;
+            --product-detail-form-input-size: 14px;
             --product-detail-form-field-gap: 6px;
-            --product-detail-form-input-height: 37px;
-            --product-detail-form-textarea-height: 105px;
+            --product-detail-form-input-height: 38px;
+            --product-detail-form-textarea-height: 120px;
         }
 
         .product_info .left_col_sticky .message_form {
@@ -1335,16 +1344,12 @@
         .product_info .right_col_scroll .right_header_sticky {
             width: 102% !important;
         }
+        /* 2026-11-26 13:30 CST: 这一段原本把 tab 写死成 13px / 图标 15px / 选中态 600，
+           是产品详情与案例、新闻、应用、标准四页 tab 不一致的直接原因（别人 14px / 700 /
+           14px 图标，同一句 Overview 宽 98px vs 110px）。尺寸与字号统一交给
+           css/forms-unify.css 第 6 节，这里只保留「不收缩」这类布局约束。 */
         .product_info .right_col_scroll .right_header_sticky .tab_nav li {
-            font-weight: 700 !important;
-            font-size: 13px !important;
-        }
-        .product_info .right_col_scroll .right_header_sticky .tab_nav li.active {
-            font-weight: 600 !important;
-        }
-        .product_info .right_col_scroll .right_header_sticky .tab_nav .tab-icon {
-            width: 15px !important;
-            height: 15px !important;
+            flex-shrink: 0 !important;
         }
 
         .product_info .left_col_sticky .message_form .wpforms-form,
@@ -1417,6 +1422,27 @@
         .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-textarea {
             margin-bottom: 10px !important;
         }
+        /* 2026-11-26 12:55 CST：≥768px 时侧栏只有 216–254px，98px 按钮和 90px
+           验证码放不进同一行（会压住输入框），让按钮落到下一行并右对齐；
+           手机端侧栏是全宽，仍然同一行。控件尺寸三端一致，仅换行位置不同。
+           必须带 #wpforms-9600，否则压不过下面的 `#wpforms-9600 .wpforms-submit-container`。 */
+        @media (min-width: 768px) {
+            #wpforms-9600 .captcha-submit-row {
+                flex-wrap: wrap !important;
+            }
+            #wpforms-9600 .captcha-submit-row .wpforms-submit-container {
+                flex: 0 0 100% !important;
+                display: flex !important;
+                justify-content: flex-end !important;
+                margin: 6px 0 0 !important;
+            }
+        }
+
+        /* 2026-11-26 11:00 CST：验证码 + 提交按钮单行 —— 尺寸与 forms-unify.css 对齐
+           （验证码 90x38、按钮 98x34、14px、胶囊圆角）。原来这里写死 70x26 输入框、
+           77x34 按钮、容器 min-height:31.765625px，与 /e-catalog.html 的 90x38 / 98x34
+           差一整档，同一张 wpforms-form-9600 在两张页面上外观不一致。
+           容器高度改为由控件撑开，不再写死像素。 */
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row {
             display: flex !important;
             flex-direction: row !important;
@@ -1429,7 +1455,6 @@
             min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
-            min-height: 31.765625px !important;
             box-sizing: border-box !important;
         }
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-field-captcha {
@@ -1438,12 +1463,12 @@
             width: auto !important;
             max-width: none !important;
             margin: 0 !important;
-            padding: 2px 0 !important;
+            padding: 0 !important;
             display: flex !important;
             align-items: center !important;
             gap: 4px !important;
-            height: 31.765625px !important;
-            min-height: 31.765625px !important;
+            height: auto !important;
+            min-height: 38px !important;
             box-sizing: border-box !important;
         }
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-field-captcha > .wpforms-field-label,
@@ -1453,57 +1478,62 @@
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-math {
             display: flex !important;
             align-items: center !important;
-            gap: 2px !important;
+            gap: 4px !important;
             position: static !important;
             width: auto !important;
             min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
-            overflow: hidden !important;
-            top: 28px !important;
+            overflow: visible !important;
+            top: auto !important;
         }
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-equation,
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-math > span {
             margin: 0 !important;
-            padding: 0 1px !important;
+            padding: 0 2px !important;
             font-size: var(--product-detail-form-input-size) !important;
-            font-weight: 500 !important;
-            line-height: 26px !important;
-            position: relative !important;
-            top: -4px !important;
+            font-weight: 400 !important;
+            line-height: 1 !important;
+            position: static !important;
+            top: auto !important;
             vertical-align: middle !important;
         }
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-captcha-math input {
-            width: 70px !important;
-            height: 26px !important;
-            min-height: 26px !important;
-            padding: 0 6px !important;
-            margin-left: 13px !important;
+            width: 90px !important;
+            max-width: 90px !important;
+            flex: 0 0 90px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            padding: 6px 10px !important;
+            margin: 0 !important;
             font-size: var(--product-detail-form-input-size) !important;
-            line-height: 26px !important;
+            line-height: 1.3 !important;
             vertical-align: middle !important;
             box-sizing: border-box !important;
         }
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row .wpforms-submit-container {
             flex: 0 0 auto !important;
             width: auto !important;
-            height: 24px !important;
+            height: auto !important;
             margin: 0 !important;
             padding: 0 !important;
             display: inline-flex !important;
             align-items: center !important;
+            box-sizing: border-box !important;
         }
         .product_info .left_col_sticky .message_form .wpforms-form .captcha-submit-row button.wpforms-submit {
-            width: 77px !important;
-            max-width: 77px !important;
-            display: flex !important;
+            width: 98px !important;
+            max-width: 98px !important;
             height: 34px !important;
-            min-height: 24px !important;
+            min-height: 34px !important;
             padding: 0 !important;
             margin: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
             font-size: var(--product-detail-form-input-size) !important;
             line-height: 34px !important;
-            align-items: center !important;
+            border-radius: 34px !important;
             box-sizing: border-box !important;
         }
         #wpforms-9600 .wpforms-field-name .wpforms-field-row:before,
@@ -1541,23 +1571,23 @@
             width: 100% !important;
             max-width: 100% !important;
             box-sizing: border-box !important;
-            padding: 5px 10px !important;
+            padding: 6px 10px !important;
             font-size: var(--font-size-content) !important;
-            min-height: 30px !important;
+            min-height: 38px !important;
         }
         #wpforms-9600 input[type="text"],
         #wpforms-9600 input[type="email"] {
-            height: 37px !important;
-            min-height: 37px !important;
+            height: 38px !important;
+            min-height: 38px !important;
         }
         #wpforms-9600 input[type="tel"] {
             width: 100% !important;
             max-width: 100% !important;
             box-sizing: border-box !important;
-            padding: 5px 10px 5px 44px !important;
+            padding: 6px 10px 6px 44px !important;
             font-size: var(--font-size-content) !important;
-            height: 37px !important;
-            min-height: 37px !important;
+            height: 38px !important;
+            min-height: 38px !important;
         }
         #wpforms-9600 input.wpforms-field-large[type="text"],
         #wpforms-9600 input.wpforms-field-large[type="email"],
@@ -1574,7 +1604,7 @@
         }
         #wpforms-9600 textarea {
             min-height: 40px !important;
-            height: 105px !important;
+            height: 120px !important;
             resize: vertical !important;
             margin-bottom: 0 !important;
         }
@@ -1651,21 +1681,24 @@
             transform: none !important;
         }
 
-        /* 验证码输入框：flex 收缩，宽度随容器自适应
-           Fix #6: �?#wpforms-9600-field_29 硬编�?ID 已替换为类选择器，防止表单重建后失�?*/
+        /* 验证码输入框：与全站统一（90x38），不再单独压到 80x30
+           2026-11-26 11:05 CST */
         #wpforms-9600 .wpforms-field-captcha input[type="text"],
         #wpforms-9600 .wpforms-field-captcha input[type="number"] {
-            flex: 0 0 80px !important;          /* 桌面默认 90px */
-            width: 80px !important;
+            /* 2026-11-26 12:45 CST：PC 三栏时侧栏仅 254px，98px 按钮与 90px
+               验证码放不进一行。这里保持 90px 不缩，由 .captcha-submit-row
+               的 flex-wrap 把按钮换到下一行右对齐，避免输入框被压到 73px。 */
+            flex: 0 0 90px !important;
+            width: 90px !important;
             min-width: 0 !important;
             max-width: 90px !important;
             margin: 0 0 0 4px !important;
-            padding: 0 6px !important;
+            padding: 6px 10px !important;
             font-size: var(--font-size-content) !important;
-            height: 30px !important;
-            min-height: 30px !important;
+            height: 38px !important;
+            min-height: 38px !important;
             box-sizing: border-box !important;
-            line-height: 30px !important;
+            line-height: 1.3 !important;
             transform: none !important;
         }
 
@@ -1683,20 +1716,21 @@
             height: auto !important;
         }
 
-        /* 鎻愪氦鎸夐挳 */
+        /* 提交按钮：与全站统一 98x34 / 14px
+           2026-11-26 11:08 CST 由 80x30 调整 */
         #wpforms-9600 button#wpforms-submit-9600 {
             flex: 0 0 auto !important;
-            width: 80px !important;
+            width: 98px !important;
             min-width: 0 !important;
-            max-width: 80px !important;
+            max-width: 98px !important;
             padding: 0 !important;
             margin: 0 !important;
             position: static !important;
-            height: 30px !important;
-            min-height: 30px !important;
+            height: 34px !important;
+            min-height: 34px !important;
             box-sizing: border-box !important;
             font-size: var(--font-size-content) !important;
-            line-height: 30px !important;
+            line-height: 34px !important;
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -1855,10 +1889,8 @@
             .right_col_scroll .title_info h1 {
                 font-size: 14px !important;
             }
-            .right_header_sticky .tab_nav li {
-                font-size: var(--size-xs) !important;
-                padding: 6px 8px !important;
-            }
+            /* 2026-11-26 13:20 CST: 超小屏 tab 字号/padding 交给统一层，
+               原此处写 --size-xs + 6px 8px，与其他页面 mobile 值不同步。 */
             .relate_info .switch_wrap .switch_item {
                 width: 100% !important;
             }

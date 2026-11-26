@@ -57,6 +57,10 @@ const RULE_JS = `
   await S('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
   for (const item of SPEC) {
+    // 2026-11-26 09:35 CST：允许每条 spec 自带 vp（如 "440x956"），默认仍是 PC 1280。
+    // 表单差异主要由媒体查询决定，必须在目标视口下取规则才准。
+    const vpDim = (item.vp || '1280x900').split('x').map(Number);
+    await S('Emulation.setDeviceMetricsOverride', { width: vpDim[0], height: vpDim[1], deviceScaleFactor: 1, mobile: vpDim[0] < 700 });
     await S('Page.navigate', { url: item.url });
     for (let i = 0; i < 40; i++) { await sleep(300); const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true }); if (r.result && r.result.value === 'complete') break; }
     await sleep(700);

@@ -89,7 +89,7 @@ div.wpforms-container-full .wpforms-form .wpforms-submit-container {
 @media only screen and (max-width: 768px) {
  
     div.wpforms-container-full .wpforms-form .wpforms-field>* {
-       max-width: 103% !important;
+       max-width: 100% !important;
     }
 
 	
