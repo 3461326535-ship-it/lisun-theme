@@ -129,6 +129,54 @@ html body #wpforms-8855 .wpforms-field-captcha input[type="number"] {
 }
 
 /* ---------------------------------------------------------------------------
+   3b. 验证码算式文字（"5 + 1 =" 那一段）
+
+   2026-11-26 11:12 CST 实测（英文站，节点 #wpforms-9600-field_12-question）：
+     /e-catalog/ /contact-us/ /?s=      16px  行高 normal  盒高 21px
+     产品 / 案例 / 新闻详情              14px  行高 30px    盒高 31px
+     /cases/ 归档页 手机                 11px  行高 28px    盒高 29px
+
+   三套来源：WPForms 内置样式给 16px，详情页写 14px，归档页窄侧栏为省空间
+   写 11px。同一句话在三个页面三种大小，且行高跟着乱，和 38px 输入框对不齐。
+
+   统一到 14px / 行高 38px / 400：与输入框文字同档，行盒与输入框等高，
+   算式与框在同一条基线上。选择器带表单 ID，压得住各页 class 级规则。
+   ------------------------------------------------------------------------- */
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-math {
+    font-size: 14px !important;
+    line-height: 38px !important;
+    font-weight: 400 !important;
+    /* 算式容器在三个页面分别是 block / flex+2px / flex+3px，间距也因此不同。
+       统一 gap 为 0，间距只由下面 span 的 2px 内边距决定，各页一致。 */
+    gap: 0 !important;
+    column-gap: 0 !important;
+}
+
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-question,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-question,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-eq,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-eq,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-question,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-eq,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field > span,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field > span {
+    font-size: 14px !important;
+    line-height: 38px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+}
+
+/* ---------------------------------------------------------------------------
    4. 提交按钮：统一 98x34 / 14px / 34px 圆角
    ------------------------------------------------------------------------- */
 html body div.wpforms-container-full .wpforms-form button[type="submit"].wpforms-submit,
@@ -161,6 +209,38 @@ html body div.wpforms-container-full .wpforms-form .wpforms-submit-container,
 html body #wpforms-9600 .wpforms-submit-container,
 html body #wpforms-8855 .wpforms-submit-container {
     box-sizing: border-box !important;
+}
+
+/* ---------------------------------------------------------------------------
+   4b. 窄侧栏：按钮换到下一行（≥768px）
+
+   详情页 / 归档页的右侧栏在桌面只有 254–278px，一行里塞「算式 + 90px 输入框
+   + 98px 按钮」放不下。算式统一到 14px 之后，输入框整体右移，压到了按钮上：
+
+     /cases/ 归档 1280    输入框 166..256，按钮 243..341   重叠 13px
+     案例详情 1280        输入框 133..223，按钮 219..317   重叠 4px
+     新闻详情 1280        输入框 137..227，按钮 219..317   重叠 8px
+     中文站产品详情 1280   输入框 150..240，按钮 219..317   重叠 21px
+
+   控件尺寸不动（98×34 / 90×38 三端一致），只让按钮落到下一行右对齐。
+   手机端侧栏是全宽，仍然同一行。
+
+   分工：产品详情由 products-detail.css 的 .captcha-submit-row 处理，
+   案例 / 新闻 / 应用 / 标准详情由 detail-shared.css 的同名媒体查询处理
+   （那里有 ID 级 flex-wrap:nowrap，必须用同等 ID 权重才压得住），
+   这里只负责归档页侧栏。三处规则内容一致。
+   ------------------------------------------------------------------------- */
+@media screen and (min-width: 768px) {
+    html body .case-sticky-sidebar .wpforms-field-captcha.wpforms-field {
+        flex-wrap: wrap !important;
+    }
+
+    html body .case-sticky-sidebar .wpforms-field-captcha .wpforms-submit-container {
+        flex: 0 0 100% !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        margin: 6px 0 0 !important;
+    }
 }
 
 /* ---------------------------------------------------------------------------

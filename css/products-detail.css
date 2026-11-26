@@ -1425,12 +1425,16 @@
         /* 2026-11-26 12:55 CST：≥768px 时侧栏只有 216–254px，98px 按钮和 90px
            验证码放不进同一行（会压住输入框），让按钮落到下一行并右对齐；
            手机端侧栏是全宽，仍然同一行。控件尺寸三端一致，仅换行位置不同。
-           必须带 #wpforms-9600，否则压不过下面的 `#wpforms-9600 .wpforms-submit-container`。 */
+           必须带 #wpforms-9600，否则压不过下面的 `#wpforms-9600 .wpforms-submit-container`。
+           2026-11-26 11:30 CST：中文站产品详情表单是 #wpforms-8855，同一处问题
+           同样存在（算式统一到 14px 后，输入框右移压住按钮 21px），一并加上。 */
         @media (min-width: 768px) {
-            #wpforms-9600 .captcha-submit-row {
+            #wpforms-9600 .captcha-submit-row,
+            #wpforms-8855 .captcha-submit-row {
                 flex-wrap: wrap !important;
             }
-            #wpforms-9600 .captcha-submit-row .wpforms-submit-container {
+            #wpforms-9600 .captcha-submit-row .wpforms-submit-container,
+            #wpforms-8855 .captcha-submit-row .wpforms-submit-container {
                 flex: 0 0 100% !important;
                 display: flex !important;
                 justify-content: flex-end !important;

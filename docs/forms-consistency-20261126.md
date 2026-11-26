@@ -158,3 +158,63 @@
 ### 顺带修掉的一处
 
 中文站表格工具栏按钮用的也是 `--font-size-detail-control`，变量补上定义后从继承值变为 14px，与详情正文控件同档。
+
+## 八、验证码算式：组件里最后一块没统一的地方
+
+表单的框和按钮统一之后，算式（"5 + 1 ="）还是各页一套 —— 用户截图里同一张询盘表单，一页 16px、一页 11px。
+
+### 修复前实测（英文站，节点 `#…-field_12-question`）
+
+| 页面 | 440 | 1280 | 行高 | 字重 |
+| --- | --- | --- | --- | --- |
+| `/e-catalog.html` | 16px | 16px | normal（盒高 21） | 400 |
+| `/contact-us.html` | 16px | 16px | normal（盒高 21） | 400 |
+| `/?s=` 搜索页 | 16px | 16px | normal（盒高 21） | 400 |
+| 产品详情 | 14px | 14px | 30px（盒高 31） | 500 |
+| 案例 / 新闻详情 | 14px | 14px | 30px（盒高 30） | 500 |
+| `/cases/` 归档 | **11px** | 14px | 28px / 14px | 400 |
+| 中文站产品详情 | **12px** | 12px | 26px | 500 |
+
+三套来源：WPForms 内置样式给 16px；详情页写 14px/30px/500（`detail-shared.css`）；归档页窄侧栏为省空间写 11px，中文站产品详情写 12px。同一句话在三个页面三种大小，行高和字重也跟着乱，和 38px 输入框对不齐。
+
+### 做法
+
+`forms-unify.css` 新增 3b 节，统一到 **14px / 行高 38px / 字重 400**（与输入框文字同档，行盒与输入框等高）：
+
+- 选择器写成 `html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field …`（特异性 1,4,x），因为 `detail-shared.css` 有 `.left_wrap.sidebar .message_form #wpforms-9600 …`（1,4,1）—— 只写 class 会被它压住。中文站表单是 `#wpforms-8855`，同样写一条。
+- `.wpforms-captcha-math` 的 `gap` 统一为 0，间距只由 span 的 `padding: 0 2px` 决定。之前三个页面分别是 block（靠空格）、flex+2px、flex+3px+padding 2px，看到的字间距差三倍。
+- 同时把 `detail-shared.css` 里 500/30px 的源头改掉，不只靠统一层覆盖。
+
+### 修完才发现的一个回归
+
+算式从 11px 变 14px 后宽度从 46px 涨到 76px，窄侧栏里把验证码输入框挤到了提交按钮下面：
+
+| 页面 | 输入框 | 按钮 | 重叠 |
+| --- | --- | --- | --- |
+| `/cases/` 归档 1280 | 166..256 | 243..341 | 13px |
+| 案例详情 1280 | 133..223 | 219..317 | 4px |
+| 新闻详情 1280 | 137..227 | 219..317 | 8px |
+| 中文站产品详情 1280 | 150..240 | 219..317 | 21px |
+| 案例详情 440（侧栏只有 256px） | 129..219 | 130..228 | **89px** |
+
+控件尺寸不动，让按钮落到下一行右对齐 —— 与产品详情已有的处理方式一致：
+
+- 产品详情：`products-detail.css` 的 `.captcha-submit-row`，`#wpforms-9600` 和 `#wpforms-8855` 各一条
+- 案例 / 新闻 / 应用 / 标准详情：`detail-shared.css` 的媒体查询（那里有 ID 级 `flex-wrap:nowrap`，必须用同等 ID 权重才压得住）
+- `/cases/` 归档：`forms-unify.css` 的 4b 节（`.case-sticky-sidebar`）
+- 手机端详情页侧栏只有 256px，同样换行，不做例外
+
+### 修复后实测（线上，无注入）
+
+英文站 7 个页面 × 440/1280/390 共 21 点、中文站 5 个页面 × 三端共 15 点：
+
+- 算式一律 `14px / 38px / 400`
+- 输入框与按钮相交面积 0（`captcha-probe.js` 直接量交集，有重叠会打印 `** OVERLAP npx2 **`）
+
+截图：`_tmp/audit/f-cap-cases-440.png`、`f-cap-catalog-440.png`、`f-cap-casedetail-440.png`、`zh-product-1280b.png`。
+
+### 这一轮踩到的三个坑（已写进工具）
+
+1. `#wpforms-9600` 本身就是 `.wpforms-container`，写成 `#wpforms-9600 .wpforms-container` 是后代选择器，永远不匹配；要提高特异性得写 `#wpforms-9600.wpforms-container`。
+2. 同一份文件里后出现的同特异性规则会赢。`detail-shared.css` 的 `flex-wrap:nowrap` 在 363 行，把新规则插在 331 行等于白写 —— 必须放在它后面。
+3. 算式变大不只是字号问题，它会挤压同行控件。所以字号和"是否换行"要一起验，只看字号会漏掉重叠。

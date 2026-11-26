@@ -134,6 +134,43 @@ node tools/page-audit/inject-test.js "https://demo1.lisungroup.com/e-catalog.htm
 2. **ID 选择器赢过任何 class 选择器**。`#wpforms-9600 input` 压得住 `html body .wpforms-container-full .wpforms-form .wpforms-field input`，想统一必须让源文件本身的 ID 规则也改，或把统一层也写成 ID 级。
 3. **改了 CSS 必须升 `?v=`**。内容变了 URL 不变，浏览器 / Cache Enabler / Cloudflare 都会给旧文件，量出来像是"没生效"。
 
+## 验证码算式审计
+
+同一张表单的算术题（"5 + 1 ="）字号能被写成 11 / 12 / 14 / 16px 四种，行高、字重也跟着乱，而输入框是统一的 38px，于是这一行怎么看都不齐。`captcha-probe.js` 把 `.wpforms-field-captcha` 内所有可见节点逐个列出，并直接量输入框与提交按钮的相交面积：
+
+```bash
+# 线上现状
+node tools/page-audit/captcha-probe.js "<url>" 440 956
+# 部署前预演（注入本地 forms-unify.css）
+node tools/page-audit/captcha-probe.js "<url>" 1280 900 css/forms-unify.css
+# 顺手截验证码这一小块，3 倍缩放
+node tools/page-audit/captcha-probe.js "<url>" 440 956 none out.png
+```
+
+输出里出现 `** OVERLAP npx2 **` 就表示输入框被按钮压住了。中文站过 ESA，用页面内版本：
+
+```bash
+agent-browser --session cap set viewport 440 956
+agent-browser --session cap open "https://demo.lisungroup.cn/products/1790.html?cb=$(date +%s%N)"
+agent-browser --session cap eval --stdin < tools/page-audit/captcha-probe-page.js
+```
+
+三条经验：
+
+1. **算式节点有三套类名**：老版 `.wpforms-captcha-equation` / `.wpforms-captcha-math > span`，新版 `.wpforms-captcha-eq`，还有包装 `.wpforms-captcha-question`。只写一种会在某些页面漏掉，探针不预设类名就是为了看清到底哪一层在生效。
+2. **改算式字号必须同时验重叠**。字号从 11px 到 14px，算式宽度涨 30px，窄侧栏里足够把验证码输入框推到提交按钮下面（案例详情 440 曾叠了 89px）。只看字号会以为改好了。
+3. **`.wpforms-container` 就是 `#wpforms-9600` 本身**，要提特异性写 `#wpforms-9600.wpforms-container`（同元素），写成后代选择器永不匹配。
+
+## 单条规则溯源
+
+`rule-check.js` 回答"这条属性到底是谁写的、为什么是它赢"：
+
+```bash
+node tools/page-audit/rule-check.js "<url>" ".wpforms-field-captcha" flex-wrap 1280 [css]
+```
+
+输出每个命中规则的特异性 `[id,class,element]`、是否 `!important`、所在文件、媒体查询，按层叠顺序排列。比 `why.js` 多两件事：可以带注入样式表，以及能看出同文件里"后面的同特异性规则把前面那条盖掉"的情况 —— 这是最容易白改的一种。
+
 ## 输出
 
 - `results.jsonl`：每行一个采样点（含原始探针 JSON）

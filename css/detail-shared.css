@@ -372,6 +372,26 @@ html:lang(zh) .case_detail_tabs .rich_text .table-scroll-container table td {
     height:auto!important;
     min-height:30px!important;
 }
+
+/* 2026-11-26 11:52 CST：算式统一到 14px / 38px 之后，侧栏放不下
+   「算式 + 90px 输入框 + 98px 按钮」：桌面 258px 时输入框压住按钮 4–8px；
+   手机端侧栏只有 256px，输入框和按钮直接叠了 89px。控件尺寸不动，
+   按钮一律落到下一行右对齐。必须带 #wpforms-9600 / #wpforms-8855，
+   否则压不过本文件上面 (1,4,0) 的 flex-wrap:nowrap；不带 ID 的那条
+   用来兜住将来更换表单 ID 的模板。 */
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-field-captcha,
+.left_wrap.sidebar .message_form #wpforms-8855 .wpforms-field-captcha,
+.left_wrap.sidebar .message_form .wpforms-field-captcha{
+    flex-wrap:wrap!important;
+}
+.left_wrap.sidebar .message_form #wpforms-9600 .wpforms-field-captcha .wpforms-submit-container,
+.left_wrap.sidebar .message_form #wpforms-8855 .wpforms-field-captcha .wpforms-submit-container,
+.left_wrap.sidebar .message_form .wpforms-field-captcha .wpforms-submit-container{
+    flex:0 0 100%!important;
+    display:flex!important;
+    justify-content:flex-end!important;
+    margin:6px 0 0!important;
+}
 .left_wrap.sidebar .message_form #wpforms-9600 .wpforms-captcha-math{
     display:flex!important;
     flex-direction:row!important;
@@ -391,9 +411,9 @@ html:lang(zh) .case_detail_tabs .rich_text .table-scroll-container table td {
     flex-shrink:0!important;
     margin:0!important;
     padding:0 2px!important;
-    font-size:var(--font-size-content)!important;
-    font-weight:500!important;
-    line-height:30px!important;
+    font-size:14px!important;
+    font-weight:400!important;
+    line-height:38px!important;
     white-space:nowrap!important;
 }
 .left_wrap.sidebar .message_form #wpforms-9600 .wpforms-captcha-math input{
