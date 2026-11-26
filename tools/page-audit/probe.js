@@ -39,6 +39,15 @@
     }
     return rs.length ? rs : [].slice.call(el.getClientRects());
   }
+  function insideHorizontalScroller(el) {
+    var p = el.parentElement;
+    while (p && p !== document.body) {
+      var cs = getComputedStyle(p);
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && p.scrollWidth > p.clientWidth + 2) return true;
+      p = p.parentElement;
+    }
+    return false;
+  }
   function path(el) {
     var p = [], e = el, i = 0;
     while (e && e.nodeType === 1 && i < 4) {
@@ -100,7 +109,7 @@
   leaves.forEach(function (el) {
     var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     rects.push({ el: el, r: r, rs: glyphRects(el) });
-    if (r.right > vw + 2 || r.left < -2) off.push({ s: path(el), l: Math.round(r.left), r: Math.round(r.right), t: txt(el).slice(0, 24) });
+    if ((r.right > vw + 2 || r.left < -2) && !insideHorizontalScroller(el)) off.push({ s: path(el), l: Math.round(r.left), r: Math.round(r.right), t: txt(el).slice(0, 24) });
     if (el.scrollWidth > el.clientWidth + 2 && (cs.overflowX === 'hidden' || cs.overflow === 'hidden'))
       clip.push({ s: path(el), sw: el.scrollWidth, cw: el.clientWidth, t: txt(el).slice(0, 24) });
     var p = el.parentElement;

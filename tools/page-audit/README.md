@@ -45,7 +45,7 @@ node tools/page-audit/q.js /tmp/spec.json
 ## 指标含义
 
 - `ovf`：页面级横向溢版（`scrollWidth - innerWidth`），>0 表示整页被撑破
-- `offN`：文字元素超出视口左右边界（包含滚动容器内的正常越界）
+- `offN`：文字元素超出视口左右边界（排除 `overflow-x:auto/scroll` 容器内的正常横向滚动）
 - `clipN`：`scrollWidth > clientWidth` 且容器 `overflow:hidden`，文字被裁
 - `escN`：子元素右边界超出父容器 6px 以上而父容器不裁剪
 - `ovl`：两个文字叶子元素两轴交叠都 >4px，即压字
