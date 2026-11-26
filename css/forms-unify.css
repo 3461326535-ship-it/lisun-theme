@@ -238,7 +238,10 @@ html body .right_header_sticky .tab_nav {
 html body .detail_tabs .tab_nav > li,
 html body .right_header_sticky .tab_nav > li {
     --tab-pad-y: 7px;
-    --tab-pad-x: 14px;
+    /* 横向 10px 而不是 14px：产品详情有 7 个标签，内容列在 1280 只有 877px，
+       14px 时整条 916px、最后一个标签被切在词中间（"Tech Article|s"）。
+       10px 时 860px，正好放下且不换行；五页仍用同一个值。 */
+    --tab-pad-x: 10px;
     position: relative !important;
     display: flex !important;
     align-items: center !important;
