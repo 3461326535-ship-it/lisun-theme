@@ -8,6 +8,7 @@ css/case-archive.css
 css/case-detail-tabs.css
 css/detail-shared.css
 css/editorial-detail.css
+css/en-contact.css
 css/forms-unify.css
 css/news-detail-tabs.css
 css/products-detail.css
@@ -17,6 +18,7 @@ includes/detail-helpers.php
 includes/single-case-zh-detail.php
 includes/single-editorial-detail.php
 includes/single-news-zh-detail.php
+page-contact.php
 single-applications.php
 single-products.php
 single-standards.php
