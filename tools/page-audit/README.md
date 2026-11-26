@@ -31,7 +31,7 @@ python tools/page-audit/compare.py \
        tools/page-audit/out
 ```
 
-驱动会校验实际导航 URL；任何页面失败都会写入 `error` 记录并以非零状态退出，避免批量审计“假成功”。可通过 `CDP` 和 `CDP_TIMEOUT_MS` 环境变量覆盖调试端点与命令超时。
+驱动会校验实际导航 URL；任何页面失败都会写入 `error` 记录并以非零状态退出，避免批量审计“假成功”。可通过 `CDP`、`CDP_TIMEOUT_MS` 和 `PAGES` 环境变量覆盖调试端点、命令超时和页面清单。中文站应使用 `PAGES=tools/page-audit/pages-zh.tsv`，其中产品与应用详情采用站点规范化数字路径。
 
 `probe.js` 返回的是探针结果，`q.js` 用来做单点溯源（某个选择器命中了哪些规则、最终计算值是多少）：
 
