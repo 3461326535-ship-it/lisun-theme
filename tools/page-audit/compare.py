@@ -51,11 +51,16 @@ for vp in vps:
             md.append(f"|{page}|采集失败：{err}|-|-|")
             continue
         health = []
-        for key, label in (("ovf", "横向溢出"), ("offN", "越界"), ("clipN", "裁切"), ("escN", "溢出父级"), ("img0", "破图")):
-            if test.get(key, 0):
-                health.append(f"{label}{test.get(key)}")
-        if test.get("ovl"):
-            health.append(f"重叠{len(test['ovl'])}")
+        metrics = (("ovf", "横向溢出"), ("offN", "越界"), ("clipN", "裁切"), ("escN", "溢出父级"), ("img0", "破图"))
+        for key, label in metrics:
+            tv, rv = test.get(key, 0), ref.get(key, 0)
+            if tv:
+                state = "共同基线" if tv == rv else "测试站新增" if tv > rv else "测试站较少"
+                health.append(f"{label}{tv}({state},参考{rv})")
+        tv, rv = len(test.get("ovl", [])), len(ref.get("ovl", []))
+        if tv:
+            state = "共同基线" if tv == rv else "测试站新增" if tv > rv else "测试站较少"
+            health.append(f"重叠{tv}({state},参考{rv})")
         health_rows.append({"page": page, "vp": vp, "site": test_site, "ovf": test.get("ovf", 0), "off": test.get("offN", 0), "clip": test.get("clipN", 0), "escape": test.get("escN", 0), "overlap": len(test.get("ovl", [])), "broken_images": test.get("img0", 0)})
 
         comp_diffs = []
