@@ -7,7 +7,7 @@
 
   function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
   function vis(el) {
-    if (el.closest('[aria-hidden="true"], .screen-reader-text, .wpforms-label-hide, .wpforms-hidden')) return false;
+    if (el.closest('[aria-hidden="true"], .screen-reader-text, .wpforms-label-hide, .wpforms-hidden, .lisun-cookie-settings, .embed-icon, .embed-hot-issue')) return false;
     var cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
     var r = el.getBoundingClientRect();
@@ -25,6 +25,19 @@
       p = p.parentElement;
     }
     return true;
+  }
+  function glyphRects(el) {
+    var rs = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || !node.nodeValue.trim()) continue;
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      [].slice.call(range.getClientRects()).forEach(function (r) {
+        if (r.width > 0 && r.height > 0) rs.push(r);
+      });
+    }
+    return rs.length ? rs : [].slice.call(el.getClientRects());
   }
   function path(el) {
     var p = [], e = el, i = 0;
@@ -86,7 +99,7 @@
   var off = [], clip = [], esc = [], rects = [];
   leaves.forEach(function (el) {
     var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    rects.push({ el: el, r: r, rs: [].slice.call(el.getClientRects()) });
+    rects.push({ el: el, r: r, rs: glyphRects(el) });
     if (r.right > vw + 2 || r.left < -2) off.push({ s: path(el), l: Math.round(r.left), r: Math.round(r.right), t: txt(el).slice(0, 24) });
     if (el.scrollWidth > el.clientWidth + 2 && (cs.overflowX === 'hidden' || cs.overflow === 'hidden'))
       clip.push({ s: path(el), sw: el.scrollWidth, cw: el.clientWidth, t: txt(el).slice(0, 24) });
