@@ -73,7 +73,7 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 	<meta name="description" content="<?php echo esc_attr( get_field( 'description' ) ); ?>">
 	<meta name="keywords" content="<?php echo esc_attr( get_field( 'keywords' ) ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( $lisun_editorial_detail['legacy_css'], '20261111-en-editorial-detail1' ) ); ?>" media="all">
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/editorial-detail.css' ) ); ?>?20261111-en-editorial-tab-hit1" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/editorial-detail.css' ) ); ?>?20261126-detail-h1-unify1" media="all">
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>

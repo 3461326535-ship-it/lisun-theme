@@ -28,8 +28,11 @@ html:lang(en) .editorial_detail_tabs .tab_nav li > a {
 /* 2026-11-11 11:59 CST: Lock editorial titles/body to the approved 20px/13px typography. */
 html:lang(en) .editorial_detail_tabs .news_title_info h1,
 html:lang(en) .editorial_detail_tabs .case_title_info h1 {
+    color: #0088cc !important;
     font-size: 20px !important;
+    font-weight: 400 !important;
     line-height: 22px !important;
+    text-align: center !important;
 }
 
 html:lang(en) .editorial_detail_tabs .rich_text,
