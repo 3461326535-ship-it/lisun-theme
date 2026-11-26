@@ -82,9 +82,12 @@
         margin-bottom: 0 !important;
     }
 
+    /* 2026-11-26 13:10 CST：min-height 从 38px 改 34px。算式 / 验证码框 / 按钮
+       统一 34px 高之后，字段还留 38px 会把 34px 的输入框居中，上下各空 2px，
+       和按钮错开；改成 34px 三者上沿下沿齐平。 */
     html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 .captcha-submit-row > .wpforms-field.wpforms-field-captcha {
-        height: auto !important;
-        min-height: 38px !important;
+        height: 34px !important;
+        min-height: 34px !important;
         margin-bottom: 0 !important;
     }
 

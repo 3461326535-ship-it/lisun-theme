@@ -18,7 +18,7 @@ lisun_render_archive_page(
 		'heading'                 => isset( $term->name ) ? $term->name : single_cat_title( '', false ),
 		'document_title'          => 'LISUN Successful Cases',
 		'description'             => $description,
-		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-cap3',
+		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-cap5',
 		'post_stylesheet'         => get_theme_file_uri( 'css/archive-layout.css' ) . '?20261125-intro1323',
 		'stylesheet'              => 'case.css?20261023-taxonomy-cases1',
 		'wrapper_class'           => 'case_info',

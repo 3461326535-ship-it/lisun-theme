@@ -161,6 +161,34 @@ agent-browser --session cap eval --stdin < tools/page-audit/captcha-probe-page.j
 2. **改算式字号必须同时验重叠**。字号从 11px 到 14px，算式宽度涨 30px，窄侧栏里足够把验证码输入框推到提交按钮下面（案例详情 440 曾叠了 89px）。只看字号会以为改好了。
 3. **`.wpforms-container` 就是 `#wpforms-9600` 本身**，要提特异性写 `#wpforms-9600.wpforms-container`（同元素），写成后代选择器永不匹配。
 
+## 几何对照与整行截图
+
+`captcha-probe.js` 只看验证码字段内部，量不到「按钮其实放在字段外面的行容器里」这种结构（产品详情、中文站案例页都是这样）。这两个工具补上：
+
+```bash
+# 任意选择器逐个输出 [宽x高 @ 左..右 y 上..下] + display/flex/wrap/align/gap
+node tools/page-audit/geo.js "<url>" 768 900 ".left_wrap.sidebar,.wpforms-field-captcha,.captcha-submit-row,.wpforms-submit"
+
+# 注入本地 CSS 预演，再量（第 6 个参数是 css 路径，none 表示不注入）
+node tools/page-audit/geo.js "<url>" 971 900 ".wpforms-captcha-math,.wpforms-submit-container" css/detail-shared.css
+
+# 只截这一行，2 倍缩放、四周留 14px
+node tools/page-audit/row-shot.js "<url>" 768 900 ".captcha-submit-row" out.png
+```
+
+`geo.js` 的判读口径就三句话：**三个元素的 `y` 上沿和 `y+h` 下沿一致 → 同一行且上下齐**；**`左..右` 区间互不相交 → 不重叠**；**`.wpforms-field-captcha` 的 `wrap=nowrap` → 没换行**。三样缺一条就是没做完。
+
+`row-shot.js` 存在的理由：数字全绿但看起来还是歪的时候（差 1~2px 的视觉位移、占位文字被裁），几何量不出来，只能看图。截图坐标要加 `scrollX/scrollY`，否则长页面上截到的是错位置。
+
+## 单行验证码这一行的几条硬结论
+
+- 三项的物理下限是 **196px**（算式 82 + gap 2 + 输入框 56 + gap 2 + 按钮 54）。容器窄于 196px 就必然重叠或换行，只能改布局，不能靠调字号救。
+- 768–970px 这段视口刚进入双栏，侧栏被 `min-width:256px` 卡住、内容宽只有 178–197px，是唯一真正放不下的区间 —— 处理方式是这一档改单栏堆叠（生产站同页 768 端本来就是单栏满宽 677px）。
+- 算式容器的 `gap` 从 4px 收到 2px，正是 971px 档位从「重叠 3px」变成「刚好 196px」的那 2px。
+- `clamp(60px,30%,98px)` 这类百分比写法在嵌套容器里会循环求值（百分比相对父容器，而父容器宽度又由这个元素决定），实测永远落在下限，不要用。
+- webfont 加载前算式会宽 8px 左右，1024px 档位只剩 11px 余量时表现为偶发重叠（3 次里 1 次）。回归要同一档跑 3 次以上，或者直接把余量做到 15px 以上。
+
+
 ## 单条规则溯源
 
 `rule-check.js` 回答"这条属性到底是谁写的、为什么是它赢"：
