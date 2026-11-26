@@ -218,6 +218,14 @@ html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-con
 .left_right_wrap .right_wrap .pagination,.left_right_wrap .right_wrap .nav-links,.left_right_wrap .right_wrap .navigation{flex:0 0 100%!important;width:100%!important;float:none!important;padding-left:0!important}
 @media(max-width:1024px){.left_right_wrap .right_wrap .list{flex:0 0 calc(50% - 15px)!important}}
 @media(max-width:400px){.left_right_wrap .right_wrap .list{flex:0 0 100%!important}}
+/* At 768–970px the legacy two-column sidebar is narrower than the captcha row.
+ * Use the production-aligned stacked detail layout; 971px restores two columns. */
+@media(min-width:768px) and (max-width:970px){
+ .left_right_wrap > .content_wrap{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}
+ .left_right_wrap > .content_wrap>.left_wrap.sidebar{order:2!important;position:static!important;top:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important;align-self:stretch!important;padding:20px!important}
+ .left_right_wrap > .content_wrap>.left_wrap.sidebar .img_info{max-width:320px!important}
+ .left_right_wrap > .content_wrap>.right_wrap{order:1!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important;min-width:0!important}
+}
 @media(min-width:768px) and (max-width:1024px){.detail_tabs .related_grid{grid-template-columns:1fr!important}.detail_tabs .related_item a{display:grid!important;grid-template-columns:120px minmax(0,1fr)!important;gap:16px!important;align-items:center!important}.detail_tabs .related_item img{width:120px!important;max-width:120px!important}.detail_tabs .related_item h2{margin:0!important;font-size:15px!important;line-height:1.45!important;min-width:0!important}}
 .left_wrap.sidebar .img_info{width:100%!important;margin:0 0 14px!important;line-height:0!important;box-sizing:border-box!important}
 .left_wrap.sidebar .img_info img{width:100%!important;height:auto!important;display:block!important;border:2px solid #08c!important;box-sizing:border-box!important}

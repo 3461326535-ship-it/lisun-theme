@@ -14,7 +14,7 @@ lisun_render_archive_page(
 		'heading'         => 'Standard',
 		'document_title'  => "LISUN's instruments fully meet IEC, EN, ANSI, GB, BIS and SASO.",
 		'description'     => 'LISUN goniophotometer and integrating sphere based on lm-79, lm-80,saso2902 and IS16106, surge generator is according to IEC61000-4-5 and temperature chamber fully meet IEC60529.',
-		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261125-detail-table13',
+		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-convergence1',
 		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
 		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261124-en-card-rhythm2' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
