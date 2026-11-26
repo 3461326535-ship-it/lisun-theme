@@ -25,8 +25,10 @@ node tools/page-audit/driver.js \
 # 3. 版式健康度 + 缺陷明细
 python tools/page-audit/analyze.py tools/page-audit/results.jsonl
 
-# 4. 字体属性矩阵与差异清单
-python tools/page-audit/typo.py
+# 4. 组件级字体、关键位置、健康度和跨页一致性报告
+python tools/page-audit/compare.py \
+       tools/page-audit/results.jsonl \
+       tools/page-audit/out
 ```
 
 驱动会校验实际导航 URL；任何页面失败都会写入 `error` 记录并以非零状态退出，避免批量审计“假成功”。可通过 `CDP` 和 `CDP_TIMEOUT_MS` 环境变量覆盖调试端点与命令超时。
