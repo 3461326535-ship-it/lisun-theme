@@ -122,6 +122,34 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 } );
 
+// Chinese templates use shared typography variables declared in base.css.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( 'zh' !== lisun_theme_language() ) {
+		return;
+	}
+	$path = get_theme_file_path( 'css/base.css' );
+	wp_enqueue_style(
+		'lisun-base-typography',
+		get_theme_file_uri( 'css/base.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 5 );
+
+// Shared form, captcha and detail-tab component contract. Load last so legacy
+// page styles cannot create different controls for the same WPForms markup.
+add_action( 'wp_enqueue_scripts', function () {
+	$path = get_theme_file_path( 'css/forms-unify.css' );
+	wp_enqueue_style(
+		'lisun-components-unified',
+		get_theme_file_uri( 'css/forms-unify.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 999 );
+
 // 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
 // plugin styles there while keeping them available on the pages that use them.
 add_action( 'wp_enqueue_scripts', function () {
