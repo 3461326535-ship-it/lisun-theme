@@ -48,7 +48,8 @@ node tools/page-audit/q.js /tmp/spec.json
 - `escN`：子元素右边界超出父容器 6px 以上而父容器不裁剪
 - `ovl`：两个文字叶子元素两轴交叠都 >4px，即压字
 - `typo`：指定标签的 font-family / font-size / font-weight / line-height / letter-spacing / color / text-align / text-transform 众数
-- `marks`：header / h1 / 侧栏 / 主栏 / 表单 / 导航 / footer 的坐标与尺寸
+- `marks`：header / nav / breadcrumb / h1 / 侧栏 / 主栏 / Tab / 表格 / 表单 / 验证码 / 按钮 / 关联内容 / footer 的坐标与尺寸
+- `samples`：正文、表格单元格、Tab、卡片标题、表单等首个可见组件的精确字体属性与坐标
 - `img0`：破图数量（`naturalWidth === 0` 且渲染宽度 >4px）
 
 ## 判读注意

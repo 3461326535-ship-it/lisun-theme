@@ -106,15 +106,54 @@
 
   // 4) 关键区块坐标（用于跨站版式比对）
   var marks = {};
-  [['header', 'header, .top_info, .head_wrap'], ['h1', 'h1'], ['side', '.left_wrap, .sidebar'],
-   ['main', '.right_wrap, .main_wrap, main'], ['form', '.message_form, .leave_form, form'],
-   ['nav', '.nav_wrap, .menu, nav'], ['footer', 'footer, .foot_wrap, .footer']].forEach(function (m) {
+  [
+    ['header', '.top_info, header, .head_wrap'],
+    ['nav', '.nav_wrap, .lisun-nav-menu, nav'],
+    ['breadcrumb', '.breadcrumb_info, .breadcrumb'],
+    ['h1', 'h1'],
+    ['side', '.left_col_sticky, .left_wrap.sidebar, .case-sticky-sidebar, .left_wrap, .sidebar'],
+    ['main', '.right_col_scroll, .right_wrap.detail_tabs, .right_wrap, .main_wrap, main'],
+    ['tabs', '.tab_nav'],
+    ['table', '.table-scroll-container table, .rich_text table'],
+    ['archiveIntro', '.archive_intro'],
+    ['form', '.message_form, .leave_form, form'],
+    ['captcha', '.wpforms-field-captcha'],
+    ['submit', '.wpforms-submit'],
+    ['related', '#related-products, .related-products, .related_products'],
+    ['footer', '.footer_info, footer, .foot_wrap, .footer']
+  ].forEach(function (m) {
     var el = document.querySelector(m[1]);
     if (!el) { marks[m[0]] = null; return; }
     var r = el.getBoundingClientRect();
     marks[m[0]] = [Math.round(r.left), Math.round(r.top + window.scrollY), Math.round(r.width), Math.round(r.height)];
   });
   out.marks = marks;
+
+  // 5) 组件级样本：避免用全页标签众数掩盖正文/表格/Tab等局部差异。
+  var samples = {};
+  [
+    ['pageH1', 'h1'],
+    ['bodyCopy', '.rich_text p, .archive_intro p, .archive_intro'],
+    ['tableCell', '.rich_text table td, .table-scroll-container table td'],
+    ['tabItem', '.tab_nav > li'],
+    ['cardTitle', '.list h3, .list .title, .item h3'],
+    ['formInput', '.wpforms-form input:not([type="hidden"])'],
+    ['captchaText', '.wpforms-captcha-math'],
+    ['submitButton', '.wpforms-submit'],
+    ['breadcrumbText', '.breadcrumb_info a, .breadcrumb_info span, .breadcrumb a']
+  ].forEach(function (item) {
+    var el = document.querySelector(item[1]);
+    if (!el || !vis(el)) { samples[item[0]] = null; return; }
+    var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+    samples[item[0]] = {
+      s: path(el), text: txt(el).slice(0, 48),
+      x: Math.round(r.left), y: Math.round(r.top + window.scrollY),
+      w: Math.round(r.width), h: Math.round(r.height),
+      ff: cs.fontFamily, fs: cs.fontSize, fw: cs.fontWeight, lh: cs.lineHeight,
+      ls: cs.letterSpacing, c: cs.color, ta: cs.textAlign, tt: cs.textTransform
+    };
+  });
+  out.samples = samples;
 
   out.img0 = [].slice.call(document.images).filter(function (im) {
     return !/^data:/i.test(im.currentSrc || im.src || '') && im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 4;
