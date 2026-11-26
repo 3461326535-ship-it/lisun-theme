@@ -3,6 +3,12 @@
 const fs = require('fs');
 const http = require('http');
 
+if (typeof WebSocket === 'undefined') {
+  throw new Error('This audit driver requires Node 22+ with a global WebSocket implementation.');
+}
+
+const CDP_HTTP = process.env.CDP || 'http://127.0.0.1:9333';
+const COMMAND_TIMEOUT_MS = Number(process.env.CDP_TIMEOUT_MS || 45000);
 const PROBE = fs.readFileSync(process.argv[2] || '_tmp/audit/probe.js', 'utf8');
 const OUT = process.argv[3] || 'tools/page-audit/results.jsonl';
 const SITES = (process.argv[4] || 'https://demo1.lisungroup.com,https://www.lisungroup.com').split(',');
@@ -45,21 +51,28 @@ class CDP {
     return new Promise((res, rej) => {
       this.pending.set(id, { res, rej });
       this.ws.send(JSON.stringify({ id, method, params }));
-      setTimeout(() => { if (this.pending.has(id)) { this.pending.delete(id); rej(new Error('timeout ' + method)); } }, 45000);
+      setTimeout(() => { if (this.pending.has(id)) { this.pending.delete(id); rej(new Error('timeout ' + method)); } }, COMMAND_TIMEOUT_MS);
     });
   }
 }
 
 (async () => {
-  const ver = await getJSON('http://127.0.0.1:9333/json/version');
+  const ver = await getJSON(CDP_HTTP + '/json/version');
   const cdp = await CDP.connect(ver.webSocketDebuggerUrl);
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
   const sess = {
     send: (m, p) => cdp.send(m, Object.assign({}, p)).catch(() => {}),
     raw: (m, p) => new Promise((res, rej) => {
-      const id = ++cdp.id; cdp.pending.set(id, { res, rej });
+      const id = ++cdp.id;
+      cdp.pending.set(id, { res, rej });
       cdp.ws.send(JSON.stringify({ id, method: m, params: p || {}, sessionId }));
+      setTimeout(() => {
+        if (cdp.pending.has(id)) {
+          cdp.pending.delete(id);
+          rej(new Error('timeout ' + m));
+        }
+      }, COMMAND_TIMEOUT_MS);
     })
   };
   const S = (m, p) => sess.raw(m, p);
@@ -82,6 +95,13 @@ class CDP {
             if (r && r.result && r.result.value === 'complete') break;
           }
           await sleep(900); // 让懒加载 / 字体 / 脚本落位
+          const actual = await S('Runtime.evaluate', { expression: 'location.href', returnByValue: true });
+          const actualUrl = actual && actual.result && actual.result.value;
+          const expectedUrl = new URL(url);
+          const loadedUrl = new URL(actualUrl || 'about:blank');
+          if (loadedUrl.origin !== expectedUrl.origin || loadedUrl.pathname !== expectedUrl.pathname) {
+            throw new Error(`navigation mismatch expected=${expectedUrl.origin}${expectedUrl.pathname} actual=${actualUrl}`);
+          }
           const r = await S('Runtime.evaluate', { expression: PROBE, returnByValue: true, awaitPromise: false });
           const val = r && r.result && r.result.value;
           if (val) {
@@ -97,7 +117,10 @@ class CDP {
       }
     }
   }
-  out.end();
+  await new Promise(resolve => out.end(resolve));
   console.log(`FINISHED ${n} records, fails ${fails}`);
-  process.exit(0);
-})();
+  process.exitCode = fails ? 1 : 0;
+})().catch(err => {
+  console.error(err && err.stack ? err.stack : err);
+  process.exitCode = 1;
+});

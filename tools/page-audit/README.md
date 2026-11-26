@@ -5,7 +5,7 @@
 ## 依赖
 
 - Chrome（任意新版本，脚本通过 CDP 驱动）
-- Node 18+（使用内置 `WebSocket`）
+- Node 22+（使用全局 `WebSocket`；Node 18 不满足要求）
 - Python 3（只用于结果比对，无第三方库）
 
 ## 用法
@@ -28,6 +28,8 @@ python tools/page-audit/analyze.py tools/page-audit/results.jsonl
 # 4. 字体属性矩阵与差异清单
 python tools/page-audit/typo.py
 ```
+
+驱动会校验实际导航 URL；任何页面失败都会写入 `error` 记录并以非零状态退出，避免批量审计“假成功”。可通过 `CDP` 和 `CDP_TIMEOUT_MS` 环境变量覆盖调试端点与命令超时。
 
 `probe.js` 返回的是探针结果，`q.js` 用来做单点溯源（某个选择器命中了哪些规则、最终计算值是多少）：
 
