@@ -26,6 +26,22 @@
     }
     return true;
   }
+  function visibleGlyphRect(rect, el) {
+    var left = rect.left, right = rect.right, top = rect.top, bottom = rect.bottom;
+    var p = el;
+    while (p && p !== document.body) {
+      var cs = getComputedStyle(p);
+      var clipX = cs.overflow === 'hidden' || cs.overflow === 'clip' || cs.overflowX === 'hidden' || cs.overflowX === 'clip' || cs.overflowX === 'auto' || cs.overflowX === 'scroll';
+      var clipY = cs.overflow === 'hidden' || cs.overflow === 'clip' || cs.overflowY === 'hidden' || cs.overflowY === 'clip' || cs.overflowY === 'auto' || cs.overflowY === 'scroll';
+      if (clipX || clipY) {
+        var pr = p.getBoundingClientRect();
+        if (clipX) { left = Math.max(left, pr.left); right = Math.min(right, pr.right); }
+        if (clipY) { top = Math.max(top, pr.top); bottom = Math.min(bottom, pr.bottom); }
+      }
+      p = p.parentElement;
+    }
+    return right - left > 0.5 && bottom - top > 0.5 ? { left: left, right: right, top: top, bottom: bottom, width: right - left, height: bottom - top } : null;
+  }
   function glyphRects(el) {
     var rs = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     var node;
@@ -34,7 +50,8 @@
       var range = document.createRange();
       range.selectNodeContents(node);
       [].slice.call(range.getClientRects()).forEach(function (r) {
-        if (r.width > 0 && r.height > 0) rs.push(r);
+        var visible = visibleGlyphRect(r, el);
+        if (visible) rs.push(visible);
       });
     }
     return rs.length ? rs : [].slice.call(el.getClientRects());
