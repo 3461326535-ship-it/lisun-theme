@@ -1,4 +1,4 @@
-﻿# css/en-search.css PR_BLOB=fb61ab502ca82a87270e2bb10f05cc9c739a4b34 EXTRACTED_BLOB=fb61ab502ca82a87270e2bb10f05cc9c739a4b34
+# css/en-search.css PR_BLOB=fb61ab502ca82a87270e2bb10f05cc9c739a4b34 EXTRACTED_BLOB=fb61ab502ca82a87270e2bb10f05cc9c739a4b34
 diff --git "a/D:\\20261126-lisuntheme-snapshots\\20261126-1705\\pr2-exact\\css__en-search.css" "b/D:\\20261126-lisuntheme-snapshots\\20261126-1705\\chinese-current\\css\\en-search.css"
 index fb61ab5..edafcdf 100644
 --- "a/D:\\20261126-lisuntheme-snapshots\\20261126-1705\\pr2-exact\\css__en-search.css"
@@ -34,7 +34,7 @@ index 2ae2f38..4bdf8cc 100644
 @@ -82,12 +82,9 @@
          margin-bottom: 0 !important;
      }
- 
+
 -    /* 2026-11-26 13:10 CST：min-height 从 38px 改 34px。算式 / 验证码框 / 按钮
 -       统一 34px 高之后，字段还留 38px 会把 34px 的输入框居中，上下各空 2px，
 -       和按钮错开；改成 34px 三者上沿下沿齐平。 */
@@ -45,4 +45,3 @@ index 2ae2f38..4bdf8cc 100644
 +        min-height: 38px !important;
          margin-bottom: 0 !important;
      }
- 
