@@ -16,7 +16,8 @@ const VPS = (process.argv[5] || 'pc:1280x900,tablet:768x1024,mobile:390x844').sp
   const [name, dim] = s.split(':'); const [w, h] = dim.split('x').map(Number); return { name, w, h };
 });
 
-const PAGES = fs.readFileSync('tools/page-audit/pages.tsv', 'utf8').trim().split('\n').map(l => {
+const PAGES_FILE = process.env.PAGES || 'tools/page-audit/pages.tsv';
+const PAGES = fs.readFileSync(PAGES_FILE, 'utf8').trim().split('\n').map(l => {
   const [name, p] = l.split('\t'); return { name, path: p };
 }).slice(0, Number(process.env.LIMIT || 999));
 

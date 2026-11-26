@@ -11,7 +11,20 @@
     var cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
     var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0;
+    if (r.width <= 0 || r.height <= 0) return false;
+    var p = el.parentElement;
+    while (p && p !== document.body) {
+      var pcs = getComputedStyle(p);
+      if (pcs.display === 'none' || pcs.visibility === 'hidden' || parseFloat(pcs.opacity) === 0) return false;
+      if (pcs.overflow === 'hidden' || pcs.overflowX === 'hidden' || pcs.overflowY === 'hidden' || pcs.overflow === 'clip') {
+        var pr = p.getBoundingClientRect();
+        var iw = Math.min(r.right, pr.right) - Math.max(r.left, pr.left);
+        var ih = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top);
+        if (iw <= 1 || ih <= 1) return false;
+      }
+      p = p.parentElement;
+    }
+    return true;
   }
   function path(el) {
     var p = [], e = el, i = 0;
@@ -73,7 +86,7 @@
   var off = [], clip = [], esc = [], rects = [];
   leaves.forEach(function (el) {
     var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    rects.push({ el: el, r: r });
+    rects.push({ el: el, r: r, rs: [].slice.call(el.getClientRects()) });
     if (r.right > vw + 2 || r.left < -2) off.push({ s: path(el), l: Math.round(r.left), r: Math.round(r.right), t: txt(el).slice(0, 24) });
     if (el.scrollWidth > el.clientWidth + 2 && (cs.overflowX === 'hidden' || cs.overflow === 'hidden'))
       clip.push({ s: path(el), sw: el.scrollWidth, cw: el.clientWidth, t: txt(el).slice(0, 24) });
@@ -92,12 +105,18 @@
   var ovl = [];
   for (var i = 0; i < rects.length && ovl.length < 8; i++) {
     for (var j = i + 1; j < rects.length; j++) {
-      var a = rects[i].r, b = rects[j].r;
       if (rects[i].el.contains(rects[j].el) || rects[j].el.contains(rects[i].el)) continue;
-      var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-      var oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (ox > 4 && oy > 4) {
-        ovl.push({ a: path(rects[i].el), b: path(rects[j].el), ox: Math.round(ox), oy: Math.round(oy), at: txt(rects[i].el).slice(0, 18) });
+      var hit = null;
+      for (var ai = 0; ai < rects[i].rs.length && !hit; ai++) {
+        for (var bi = 0; bi < rects[j].rs.length; bi++) {
+          var a = rects[i].rs[ai], b = rects[j].rs[bi];
+          var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          var oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (ox > 4 && oy > 4) { hit = { ox: ox, oy: oy }; break; }
+        }
+      }
+      if (hit) {
+        ovl.push({ a: path(rects[i].el), b: path(rects[j].el), ox: Math.round(hit.ox), oy: Math.round(hit.oy), at: txt(rects[i].el).slice(0, 18), bt: txt(rects[j].el).slice(0, 18) });
         break;
       }
     }
