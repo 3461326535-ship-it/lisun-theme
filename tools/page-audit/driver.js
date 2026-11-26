@@ -94,6 +94,14 @@ class CDP {
             const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true });
             if (r && r.result && r.result.value === 'complete') break;
           }
+          await S('Runtime.evaluate', {
+            expression: `(() => {
+              document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+              window.scrollTo(0, document.documentElement.scrollHeight);
+              return true;
+            })()`,
+            returnByValue: true
+          });
           await sleep(900); // 让懒加载 / 字体 / 脚本落位
           const actual = await S('Runtime.evaluate', { expression: 'location.href', returnByValue: true });
           const actualUrl = actual && actual.result && actual.result.value;
@@ -118,6 +126,8 @@ class CDP {
     }
   }
   await new Promise(resolve => out.end(resolve));
+  await cdp.send('Target.closeTarget', { targetId }).catch(() => {});
+  cdp.ws.close();
   console.log(`FINISHED ${n} records, fails ${fails}`);
   process.exitCode = fails ? 1 : 0;
 })().catch(err => {

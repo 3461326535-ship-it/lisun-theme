@@ -2,11 +2,12 @@
    返回紧凑 JSON：横向溢版、文字裁切、越界元素、重叠对、按标签聚合的字体属性、关键区块坐标。 */
 (function () {
   var vw = window.innerWidth, doc = document.documentElement;
-  var out = { u: location.pathname + location.search, vw: vw, sh: doc.scrollWidth, H: doc.scrollHeight, ovf: doc.scrollWidth - vw };
+  var out = { u: location.pathname + location.search, vw: vw, sh: doc.scrollWidth, H: doc.scrollHeight, ovf: Math.max(0, doc.scrollWidth - vw) };
   var bodyCS = getComputedStyle(document.body);
 
   function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
   function vis(el) {
+    if (el.closest('[aria-hidden="true"], .screen-reader-text, .wpforms-label-hide, .wpforms-hidden')) return false;
     var cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
     var r = el.getBoundingClientRect();
@@ -36,7 +37,8 @@
   var tags = ['h1', 'h2', 'h3', 'h4', 'p', 'li', 'td', 'a', 'button', 'input', 'label'];
   var typo = {};
   tags.forEach(function (t) {
-    var els = [].slice.call(document.querySelectorAll(t)), m = {}, lh = {}, fw = {}, col = {}, count = 0;
+    var els = [].slice.call(document.querySelectorAll(t));
+    var m = {}, lh = {}, fw = {}, col = {}, ff = {}, ls = {}, ta = {}, tt = {}, count = 0;
     els.forEach(function (el) {
       if (!vis(el)) return;
       if (t !== 'input' && txt(el).length === 0) return;
@@ -46,8 +48,15 @@
       lh[cs.lineHeight] = (lh[cs.lineHeight] || 0) + 1;
       fw[cs.fontWeight] = (fw[cs.fontWeight] || 0) + 1;
       col[cs.color] = (col[cs.color] || 0) + 1;
+      ff[cs.fontFamily] = (ff[cs.fontFamily] || 0) + 1;
+      ls[cs.letterSpacing] = (ls[cs.letterSpacing] || 0) + 1;
+      ta[cs.textAlign] = (ta[cs.textAlign] || 0) + 1;
+      tt[cs.textTransform] = (tt[cs.textTransform] || 0) + 1;
     });
-    if (count) typo[t] = { n: count, fs: mode(m), lh: mode(lh), fw: mode(fw), c: mode(col) };
+    if (count) typo[t] = {
+      n: count, fs: mode(m), lh: mode(lh), fw: mode(fw), c: mode(col),
+      ff: mode(ff), ls: mode(ls), ta: mode(ta), tt: mode(tt)
+    };
   });
   out.typo = typo;
 
@@ -107,7 +116,9 @@
   });
   out.marks = marks;
 
-  out.img0 = [].slice.call(document.images).filter(function (im) { return im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 4; }).length;
+  out.img0 = [].slice.call(document.images).filter(function (im) {
+    return !/^data:/i.test(im.currentSrc || im.src || '') && im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 4;
+  }).length;
   out.ff = bodyCS.fontFamily.split(',')[0];
   return JSON.stringify(out);
 })()

@@ -47,7 +47,7 @@ node tools/page-audit/q.js /tmp/spec.json
 - `clipN`：`scrollWidth > clientWidth` 且容器 `overflow:hidden`，文字被裁
 - `escN`：子元素右边界超出父容器 6px 以上而父容器不裁剪
 - `ovl`：两个文字叶子元素两轴交叠都 >4px，即压字
-- `typo`：指定标签的 font-size / line-height / font-weight / color 众数
+- `typo`：指定标签的 font-family / font-size / font-weight / line-height / letter-spacing / color / text-align / text-transform 众数
 - `marks`：header / h1 / 侧栏 / 主栏 / 表单 / 导航 / footer 的坐标与尺寸
 - `img0`：破图数量（`naturalWidth === 0` 且渲染宽度 >4px）
 
