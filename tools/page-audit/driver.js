@@ -103,6 +103,8 @@ class CDP {
             returnByValue: true
           });
           await sleep(900); // 让懒加载 / 字体 / 脚本落位
+          await S('Runtime.evaluate', { expression: 'window.scrollTo(0, 0); true', returnByValue: true });
+          await sleep(200);
           const actual = await S('Runtime.evaluate', { expression: 'location.href', returnByValue: true });
           const actualUrl = actual && actual.result && actual.result.value;
           const expectedUrl = new URL(url);
