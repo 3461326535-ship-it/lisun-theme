@@ -1,3 +1,10 @@
 *.bak-*
 _codex_backups/
 *.tar.gz
+__pycache__/
+*.pyc
+tools/page-audit/results*.jsonl
+tools/page-audit/out/
+tools/page-audit/report_raw.md
+tools/page-audit/typo_matrix.csv
+tools/page-audit/typo_diff.md
