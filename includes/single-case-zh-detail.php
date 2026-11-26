@@ -60,11 +60,11 @@ if ( ! isset( $_COOKIE[ 'views' . $case_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 	<title><?php if ( get_field( 'title' ) ) { the_field( 'title' ); } else { wp_title( '' ); } ?> - <?php echo esc_html( get_bloginfo( 'name' ) ); ?></title>
 	<meta name="description" content="<?php echo esc_attr( get_field( 'description' ) ); ?>">
 	<meta name="keywords" content="<?php echo esc_attr( get_field( 'keywords' ) ); ?>">
-	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'cases-s.css', '20261117-zh-case-detail1' ) ); ?>" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'cases-s.css', '20261125-zh-case-h1-22px' ) ); ?>" media="all">
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/case-detail-tabs.css' ) ); ?>?20261117-zh-case-detail1" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/case-detail-tabs.css' ) ); ?>?20261125-zh-case-h1-22px" media="all">
 </head>
 <body>
 	<?php require get_template_directory() . '/nav.php'; ?>

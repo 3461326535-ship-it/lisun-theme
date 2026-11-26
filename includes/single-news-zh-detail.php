@@ -64,7 +64,7 @@ if ( ! isset( $_COOKIE[ 'views' . $news_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/news-detail-tabs.css' ) ); ?>?20261116-zh-news-related-tabs2" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/news-detail-tabs.css' ) ); ?>?20261125-zh-news-h1-22px" media="all">
 	<script src="<?php echo esc_url( get_theme_file_uri( 'js/news-detail-tabs.js' ) ); ?>?20261116-zh-news-detail-restore1" defer></script>
 </head>
 <body>

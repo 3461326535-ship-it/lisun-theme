@@ -1,0 +1,118 @@
+/* 2026-11-25 14:30 CST：页面版式审计探针。
+   返回紧凑 JSON：横向溢版、文字裁切、越界元素、重叠对、按标签聚合的字体属性、关键区块坐标。 */
+(function () {
+  var vw = window.innerWidth, doc = document.documentElement;
+  var out = { u: location.pathname + location.search, vw: vw, sh: doc.scrollWidth, H: doc.scrollHeight, ovf: doc.scrollWidth - vw };
+  var bodyCS = getComputedStyle(document.body);
+
+  function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function vis(el) {
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function path(el) {
+    var p = [], e = el, i = 0;
+    while (e && e.nodeType === 1 && i < 4) {
+      var s = e.tagName.toLowerCase();
+      if (e.id) s += '#' + e.id;
+      else if (e.className && typeof e.className === 'string') {
+        var c = e.className.trim().split(/\s+/).slice(0, 2).join('.');
+        if (c) s += '.' + c;
+      }
+      p.unshift(s); e = e.parentElement; i++;
+    }
+    return p.join('>');
+  }
+
+  function mode(map) {
+    var best = null, n = 0;
+    for (var k in map) { if (map[k] > n) { n = map[k]; best = k; } }
+    return best ? best + ' x' + n : null;
+  }
+
+  // 1) 字体属性聚合：同一标签只取可见且有文字的元素的众数
+  var tags = ['h1', 'h2', 'h3', 'h4', 'p', 'li', 'td', 'a', 'button', 'input', 'label'];
+  var typo = {};
+  tags.forEach(function (t) {
+    var els = [].slice.call(document.querySelectorAll(t)), m = {}, lh = {}, fw = {}, col = {}, count = 0;
+    els.forEach(function (el) {
+      if (!vis(el)) return;
+      if (t !== 'input' && txt(el).length === 0) return;
+      var cs = getComputedStyle(el);
+      count++;
+      m[cs.fontSize] = (m[cs.fontSize] || 0) + 1;
+      lh[cs.lineHeight] = (lh[cs.lineHeight] || 0) + 1;
+      fw[cs.fontWeight] = (fw[cs.fontWeight] || 0) + 1;
+      col[cs.color] = (col[cs.color] || 0) + 1;
+    });
+    if (count) typo[t] = { n: count, fs: mode(m), lh: mode(lh), fw: mode(fw), c: mode(col) };
+  });
+  out.typo = typo;
+
+  // 2) 越界 / 裁切 / 溢出父级：只看有文字的叶子元素
+  var leaves = [].slice.call(document.querySelectorAll('body *')).filter(function (el) {
+    if (!vis(el)) return false;
+    if (el.children.length) {
+      for (var i = 0; i < el.children.length; i++) {
+        if (txt(el.children[i]).length) return false;
+      }
+    }
+    return txt(el).length > 0;
+  });
+  var off = [], clip = [], esc = [], rects = [];
+  leaves.forEach(function (el) {
+    var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    rects.push({ el: el, r: r });
+    if (r.right > vw + 2 || r.left < -2) off.push({ s: path(el), l: Math.round(r.left), r: Math.round(r.right), t: txt(el).slice(0, 24) });
+    if (el.scrollWidth > el.clientWidth + 2 && (cs.overflowX === 'hidden' || cs.overflow === 'hidden'))
+      clip.push({ s: path(el), sw: el.scrollWidth, cw: el.clientWidth, t: txt(el).slice(0, 24) });
+    var p = el.parentElement;
+    if (p) {
+      var pr = p.getBoundingClientRect(), pcs = getComputedStyle(p);
+      if (pcs.overflowX === 'visible' && r.right > pr.right + 6 && pr.width > 40)
+        esc.push({ s: path(el), over: Math.round(r.right - pr.right), t: txt(el).slice(0, 24) });
+    }
+  });
+  out.off = off.slice(0, 8); out.offN = off.length;
+  out.clip = clip.slice(0, 8); out.clipN = clip.length;
+  out.esc = esc.slice(0, 8); out.escN = esc.length;
+
+  // 3) 重叠：文字叶子之间互相压字（两轴都交叠 >4px 才算）
+  var ovl = [];
+  for (var i = 0; i < rects.length && ovl.length < 8; i++) {
+    for (var j = i + 1; j < rects.length; j++) {
+      var a = rects[i].r, b = rects[j].r;
+      if (rects[i].el.contains(rects[j].el) || rects[j].el.contains(rects[i].el)) continue;
+      var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      var oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 4 && oy > 4) {
+        ovl.push({ a: path(rects[i].el), b: path(rects[j].el), ox: Math.round(ox), oy: Math.round(oy), at: txt(rects[i].el).slice(0, 18) });
+        break;
+      }
+    }
+  }
+  out.ovl = ovl;
+
+  // 4) 关键区块坐标（用于跨站版式比对）
+  var marks = {};
+  [['header', 'header, .top_info, .head_wrap'], ['h1', 'h1'], ['side', '.left_wrap, .sidebar'],
+   ['main', '.right_wrap, .main_wrap, main'], ['form', '.message_form, .leave_form, form'],
+   ['nav', '.nav_wrap, .menu, nav'], ['footer', 'footer, .foot_wrap, .footer']].forEach(function (m) {
+    var el = document.querySelector(m[1]);
+    if (!el) { marks[m[0]] = null; return; }
+    var r = el.getBoundingClientRect();
+    marks[m[0]] = [Math.round(r.left), Math.round(r.top + window.scrollY), Math.round(r.width), Math.round(r.height)];
+  });
+  out.marks = marks;
+
+  // 2026-11-25 16:20 CST：data: 开头的 1x1 占位是懒加载没触发，不是破图，排除掉。
+  out.img0 = [].slice.call(document.images).filter(function (im) {
+    var src = im.currentSrc || im.src || '';
+    if (src.indexOf('data:') === 0 && im.naturalWidth <= 1) return false;
+    return im.complete && im.naturalWidth === 0 && im.getBoundingClientRect().width > 4;
+  }).length;
+  out.ff = bodyCS.fontFamily.split(',')[0];
+  return JSON.stringify(out);
+})()

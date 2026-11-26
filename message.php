@@ -175,6 +175,35 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
 }
   
   }
+
+/* 2026-11-24 17:52 CST: 目录册 / 隐私页这类「.right_wrap 直接包住 .leave_form」的页面，
+   移动端上面那段 ≤768 规则把验证码和提交容器都撑成 100%，Submit 被挤到自己一行、贴左边，
+   和联系页（验证码左 + Submit 同行靠右）不一致。这里只动提交容器本身：宽度自适应、右浮动，
+   再用负 margin 提回验证码那一行（桌面端本来就是同行靠右，靠 top:-22px 提行）。字段排列、
+   输入框宽度、验证码尺寸一个都不改；cases 侧栏的 .message_form、详情页的 .formwrap 有各自
+   的样式和层级，不会被这条命中。 */
+@media only screen and (max-width: 768px) {
+	.right_wrap > .leave_form div.wpforms-container-full .wpforms-form .wpforms-submit-container {
+		width: auto;
+		float: right;
+		clear: none;
+		padding: 0;
+		margin-top: -45px;
+	}
+	.right_wrap > .leave_form .wpforms-submit-container button {
+		top: 0;
+		position: relative;
+	}
+}
+
+/* 2026-11-24 17:32 CST: 目录册（page-catalog.php 的 .catalog_info 右栏）移动端按钮下面
+   的空白 = right_wrap 的 padding-bottom 60px + 表单 14px，收到 24px。仅此一处，其他页面
+   的栏间距保持原样，不在共用组件里做全局覆盖。 */
+@media only screen and (max-width: 768px) {
+	.catalog_info .right_wrap {
+		padding-bottom: 24px;
+	}
+}
 	.wpforms-field-medium {height:<?php echo $message_is_quote ? '37px' : '45px'; ?> !important; font-size: 14px !important;}
     
     div.wpforms-container-full .wpforms-form textarea.wpforms-field-medium {

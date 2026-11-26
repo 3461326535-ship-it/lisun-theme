@@ -122,6 +122,41 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 } );
 
+// 2026-11-25 18:40 CST：中文站的字号全线偏大，根因是 base.css 从未被加载。
+// 中文站用的 *-base.css、privacy.css、detail-shared.css 里大量写成
+// font-size: var(--font-size-content) / var(--size-*)，而定义这些变量的 base.css
+// 没有被任何模板引用；var() 在 computed-value time 失效、属性被丢弃并退回继承值，
+// 于是隐私页正文整页 16px（生产站 13px）、详情页表格 14px/21px（生产站 13px/normal）。
+// 只在中文站补上 base.css；英文站走 en-*.css 的字面值版本，不需要它。
+add_action( 'wp_enqueue_scripts', function () {
+	if ( 'zh' !== lisun_theme_language() ) {
+		return;
+	}
+	wp_enqueue_style(
+		'lisun-base-typography',
+		get_theme_file_uri( 'css/base.css' ),
+		array(),
+		'20261126-cn-base2',
+		'all'
+	);
+}, 5 );
+
+// 2026-11-26 11:30 CST：WPForms 组件统一层（全站、中英双语）。
+// 同一张 wpforms-form-9600 在详情页 / 案例归档侧栏 / e-catalog / 联系页被各自的
+// 页面 CSS 改成了四种外观：输入框 37px / 38px / 45px 高，按钮 80x30 / 52x24(11px) /
+// 98x34 / 98x38，手机端并排看差一整档。这里最后加载一份统一规范把控件尺寸锁死，
+// 页面级 CSS 只负责布局。规则说明见 css/forms-unify.css 头部。
+add_action( 'wp_enqueue_scripts', function () {
+	$lisun_forms_css_path = get_theme_file_path( 'css/forms-unify.css' );
+	wp_enqueue_style(
+		'lisun-forms-unify',
+		get_theme_file_uri( 'css/forms-unify.css' ),
+		array(),
+		file_exists( $lisun_forms_css_path ) ? filemtime( $lisun_forms_css_path ) : '20261126-forms1',
+		'all'
+	);
+}, 999 );
+
 // 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
 // plugin styles there while keeping them available on the pages that use them.
 add_action( 'wp_enqueue_scripts', function () {

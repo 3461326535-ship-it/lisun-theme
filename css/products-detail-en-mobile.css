@@ -48,10 +48,12 @@
         box-sizing: border-box !important;
     }
 
+    /* 2026-11-26 11:15 CST：控件字号统一到 14px（原来 13px 是逐像素对齐生产站的
+       局部值，同一张表单在 /e-catalog.html 是 14px，手机端并排看差一档）。 */
     html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form input,
     html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form textarea,
     html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form button {
-        font-size: 13px !important;
+        font-size: 14px !important;
     }
 
     html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form textarea {
@@ -64,23 +66,28 @@
     html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 textarea,
     html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 input::placeholder,
     html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 textarea::placeholder {
-        font-size: 13px !important;
+        font-size: 14px !important;
     }
 
     html:lang(en) .product_info .left_col_sticky .message_form .wpforms-form .wpforms-field-layout {
         display: block !important;
     }
 
+    /* 2026-11-26 11:15 CST：原来把这一行写死 49.484375px、字段写死 31.484375px，
+       控件升到 38px 高后按钮会被裁。改为由内容撑开，行高交给 flex。 */
     html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 .captcha-submit-row {
-        height: 49.484375px !important;
-        min-height: 49.484375px !important;
-        max-height: 49.484375px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
         margin-bottom: 0 !important;
     }
 
+    /* 2026-11-26 13:10 CST：min-height 从 38px 改 34px。算式 / 验证码框 / 按钮
+       统一 34px 高之后，字段还留 38px 会把 34px 的输入框居中，上下各空 2px，
+       和按钮错开；改成 34px 三者上沿下沿齐平。 */
     html:lang(en) .product_info .left_col_sticky .message_form #wpforms-9600 .captcha-submit-row > .wpforms-field.wpforms-field-captcha {
-        height: 31.484375px !important;
-        min-height: 31.484375px !important;
+        height: 34px !important;
+        min-height: 34px !important;
         margin-bottom: 0 !important;
     }
 
@@ -116,19 +123,9 @@
         padding: 12px 0 8px !important;
     }
 
-    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav {
-        padding: 3px !important;
-    }
-
-    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav li {
-        padding: 6px 8px !important;
-        font-size: 11px !important;
-    }
-
-    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav .tab-icon {
-        width: 13px !important;
-        height: 13px !important;
-    }
+    /* 2026-11-26 13:40 CST: tab 容器的 3px 内边距与 li 的 6px 8px / 11px 字号已由
+       css/forms-unify.css 第 6 节统一（4px / 6px 8px / 11px），这里不再各写一套，
+       否则产品详情的 tab 容器比另外四个详情页窄 1px、外框高度少 2px。 */
 
     html:lang(en) .product_info .right_col_scroll .tab_content > li.active {
         padding: 16px 20px 20px !important;

@@ -21,10 +21,10 @@ lisun_render_archive_page(
 		// The shared sidebar helper renders the enquiry form on this archive;
 		// load its parity rules explicitly so the form and flex card grid do not
 		// fall back to unstyled browser defaults.
-		'base_stylesheet'  => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
+		'base_stylesheet'  => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-cap5',
 		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
-		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261113-en-tablet-sns8' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
+		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261125-intro1323' : '?20261124-en-card-rhythm2' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
 		'script'           => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'    => 'product_info',
 		'post_type'       => 'products',

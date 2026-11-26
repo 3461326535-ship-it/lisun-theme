@@ -10,20 +10,11 @@ html:lang(en) .editorial_detail_tabs .editorial_meta {
 
 /* 2026-11-11 11:59 CST: detail-shared styles the visual padding on <li>, while its click handler is
    bound to the nested <a>. Put the padding on the link so the complete visible
-   tab is a reliable hit target, including its edges. */
-html:lang(en) .editorial_detail_tabs .tab_nav li {
-    padding: 0 !important;
-}
-
-html:lang(en) .editorial_detail_tabs .tab_nav li > a {
-    display: inline-flex !important;
-    align-items: center !important;
-    min-height: 100% !important;
-    padding: 7px 14px !important;
-    border-radius: 7px !important;
-    box-sizing: border-box !important;
-    cursor: pointer !important;
-}
+   tab is a reliable hit target, including its edges.
+   2026-11-26 13:15 CST: 这两条规则已迁到 css/forms-unify.css 第 6 节统一维护。
+   原来案例/新闻把 padding 放在 <a> 上、产品详情放在 <li> 上，同一套 tab 在两个
+   页面高度差 4px、宽度差 12px。统一层现在把 padding 写在 <li>，再用等量负外边距
+   让 <a> 撑满整个标签，点击区域不变、几何与产品详情一致，因此这里不再单独覆盖。 */
 
 /* 2026-11-11 11:59 CST: Lock editorial titles/body to the approved 20px/13px typography. */
 html:lang(en) .editorial_detail_tabs .news_title_info h1,

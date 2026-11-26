@@ -207,7 +207,8 @@
         margin: 0 0 20px !important;
         padding: 40px 20px 0 0 !important;
         box-sizing: border-box !important;
-        line-height: 2 !important;
+        line-height: 23px !important;
+        font-size: 13px !important;
     }
 
     .left_right_wrap > .content_wrap > .right_wrap > .archive_intro {
@@ -216,7 +217,8 @@
         margin: 0 0 20px !important;
         padding: 40px 20px 0 0 !important;
         box-sizing: border-box !important;
-        line-height: 2 !important;
+        line-height: 23px !important;
+        font-size: 13px !important;
     }
 }
 
@@ -262,7 +264,8 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         width: 100% !important;
         margin: 0 !important;
         padding: 24px 15px !important;
-        line-height: 1.8 !important;
+        line-height: 23px !important;
+        font-size: 13px !important;
         box-sizing: border-box !important;
     }
 
@@ -508,4 +511,63 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
         padding-right: 0 !important;
         box-sizing: border-box !important;
     }
+}
+
+/* 2026-11-24 18:20 CST: 英语归档（products / applications / standards）卡片节奏统一。
+   问题一：.list 自带 margin-bottom:34px，栅格容器又有 row-gap:34px，两者叠加成 68px 行距，
+   手机上单列时尤其明显；问题二：standards 卡片沿用桌面的 padding:55px，440 宽时图片被挤到
+   261px、上下各留 55px 空白，768 宽三列时图片只剩 10px —— 与 products/applications 的满宽
+   图片版式完全不同。这里只在 ≤1000px、且 html:lang(en) 下：standards 卡片内边距清零，
+   行距只保留 30px 的 row-gap。桌面（>1000px）与中文站一律不动。 */
+@media (max-width: 1000px) {
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap .list > a,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap .list > a {
+        padding: 0 !important;
+        height: auto !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .list {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap {
+        row-gap: 30px !important;
+    }
+}
+
+/* 2026-11-24 18:42 CST: 分页上方原来叠了两层 30px —— .nav-links 自带 margin-top:30px
+   （en-products/en-application/en-case 等），加上上面新设的 row-gap:30px，视觉上变成 60px，
+   跟卡片之间 30px 的节奏不一致。这里在 <=1000px、html:lang(en) 下把分页那层的 margin-top
+   归零，只留 row-gap 的 30px。products 的分页本身就是 .nav-links（无 .pagination 包裹），
+   applications/standards 是 .pagination > .nav-links，两种结构都覆盖。桌面与中文站不动。 */
+@media (max-width: 1000px) {
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .nav-links,
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination,
+    html:lang(en) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.application_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.standards_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links,
+    html:lang(en) .left_right_wrap.standards_archive_info > .content_wrap > .right_wrap:not(.archive_form_wrap) > .pagination > .nav-links {
+        margin-top: 0 !important;
+    }
+}
+
+/* 2026-11-25 20:30 CST：归档/分类页顶部简介块的正文对齐生产站 13px/23px。
+   原来桌面端是继承 14px + line-height:2（=28px）、手机端没有行高覆盖（normal），
+   而生产站中英文同一段文字在 .rich_text 里都是 13px/23px。此规则兜住未被媒体查询覆盖的断点。 */
+.archive_intro, .archive_intro p, .archive_intro li, .archive_intro span {
+    font-size: 13px;
+    line-height: 23px;
 }

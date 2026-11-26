@@ -22,7 +22,7 @@
 
 .case_info .right_wrap.detail_tabs { min-width: 0 !important; box-sizing: border-box !important; }
 .case_info .case_title_info { width: 100% !important; margin: 0 0 18px !important; padding: 0 !important; text-align: center !important; }
-.case_info .case_title_info h1 { float: none !important; margin: 0 !important; padding: 0 !important; color: #078bc9 !important; font-size: 20px !important; font-weight: 500 !important; line-height: 1.35 !important; text-align: center !important; }
+.case_info .case_title_info h1 { float: none !important; margin: 0 !important; padding: 0 !important; color: #078bc9 !important; font-size: 20px !important; font-weight: 400 !important; line-height: 22px !important; text-align: center !important; }
 .case_info .case_meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin: 0 0 8px; color: #999; }
 .case_info .case_meta span { float: none !important; margin: 0 !important; color: #999 !important; font-size: 13px !important; }
 .case_info .case_meta .time:before { content: "\f073"; margin-right: 5px; }

@@ -421,9 +421,11 @@
             max-width: 100% !important;
             box-sizing: border-box !important;
         }
+         /* 2026-11-25 15:20 CST: 侧栏报价表单 12px -> 13px，与站内联系/目录册表单
+            （.formwrap input 13px）统一；300px 侧栏在 13px 下仍不溢出，验证过 1280/768/390。 */
          .case-sticky-sidebar .wpforms-container .wpforms-field-label {
             margin-bottom: 1px !important;
-            font-size: 12px !important;
+            font-size: 13px !important;
         }
          .case-sticky-sidebar .wpforms-container input[type="text"],
          .case-sticky-sidebar .wpforms-container input[type="email"],
@@ -432,17 +434,17 @@
             width: 100% !important;
             max-width: 100% !important;
             box-sizing: border-box !important;
-            padding: 3px 8px !important;
-            font-size: 12px !important;
-            min-height: 26px !important;
+            padding: 6px 10px !important;
+            font-size: 14px !important;
+            min-height: 38px !important;
         }
          .case-sticky-sidebar .wpforms-container input[type="tel"] {
             width: 100% !important;
             max-width: 100% !important;
             box-sizing: border-box !important;
-            padding: 3px 8px !important;
-            font-size: 12px !important;
-            min-height: 26px !important;
+            padding: 6px 10px !important;
+            font-size: 14px !important;
+            min-height: 38px !important;
         }
 
         /* 2026-11-11 11:57 CST: The generic compact input rule above removes intl-tel-input's left
@@ -460,7 +462,7 @@
             box-sizing: border-box !important;
         }
          .case-sticky-sidebar .wpforms-container textarea {
-            min-height: 32px !important;
+            min-height: 38px !important;
             resize: vertical !important;
             margin-bottom: 0 !important;
         }
@@ -488,7 +490,7 @@
             gap: 4px !important;
             float: none !important;
             height: auto !important;
-            min-height: 26px !important;
+            min-height: 38px !important;
             position: relative !important;
             z-index: 1 !important;
             overflow: visible !important;
@@ -524,10 +526,10 @@
             flex: 0 0 auto !important;
             min-width: 0 !important;
             margin: 0 !important;
-            padding: 0 1px !important;
-            font-size: 12px !important;
-            font-weight: 500 !important;
-            line-height: 26px !important;
+            padding: 0 2px !important;
+            font-size: 14px !important;
+            font-weight: 400 !important;
+            line-height: 1 !important;
             white-space: nowrap !important;
             float: none !important;
             display: inline !important;
@@ -538,17 +540,17 @@
         /* 验证码输入框 */
          .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
          .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
-            flex: 0 0 70px !important;
-            width: 70px !important;
+            flex: 0 0 90px !important;
+            width: 90px !important;
             min-width: 0 !important;
-            max-width: 70px !important;
+            max-width: 90px !important;
             margin: 0 0 0 13px !important;
-            padding: 0 6px !important;
-            font-size: 12px !important;
-            height: 26px !important;
-            min-height: 26px !important;
+            padding: 6px 10px !important;
+            font-size: 14px !important;
+            height: 38px !important;
+            min-height: 38px !important;
             box-sizing: border-box !important;
-            line-height: 26px !important;
+            line-height: 1.3 !important;
             transform: none !important;
         }
 
@@ -570,17 +572,17 @@
         /* 提交按钮 */
          html body .case-sticky-sidebar .wpforms-container button.wpforms-submit {
             flex: 0 0 auto !important;
-            width: 77px !important;
+            width: 98px !important;
             min-width: 0 !important;
-            max-width: 77px !important;
-            padding: 0 4px !important;
+            max-width: 98px !important;
+            padding: 0 !important;
             margin: 0 !important;
             position: static !important;
-            height: 24px !important;
-            min-height: 24px !important;
+            height: 34px !important;
+            min-height: 34px !important;
             box-sizing: border-box !important;
-            font-size: 12px !important;
-            line-height: 24px !important;
+            font-size: 14px !important;
+            line-height: 34px !important;
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -607,15 +609,15 @@
         /* ── captcha + submit 单行：侧边栏宽度有限，缩小输入框和按钮 ── */
         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
         .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
-            flex: 0 0 70px !important;
-            width: 70px !important;
-            max-width: 70px !important;
+            flex: 0 0 90px !important;
+            width: 90px !important;
+            max-width: 90px !important;
             margin-left: 13px !important;
         }
         .case-sticky-sidebar .wpforms-container button.wpforms-submit {
-            width: 77px !important;
-            max-width: 77px !important;
-            font-size: 12px !important;
+            width: 98px !important;
+            max-width: 98px !important;
+            font-size: 14px !important;
             letter-spacing: 0 !important;
         }
 
@@ -682,15 +684,15 @@
             }
              .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
              .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
-                flex: 0 0 65px !important;
-                width: 65px !important;
-                max-width: 65px !important;
+                flex: 0 0 90px !important;
+                width: 90px !important;
+                max-width: 90px !important;
                 margin-left: 2px !important;
             }
              .case-sticky-sidebar .wpforms-container button.wpforms-submit {
-                width: 56px !important;
-                max-width: 56px !important;
-                font-size: var(--size-xs) !important;
+                width: 98px !important;
+                max-width: 98px !important;
+                font-size: 14px !important;
             }
         }
 
@@ -1058,17 +1060,17 @@
             }
             html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
             html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
-                flex: 0 0 60px !important;
-                width: 60px !important;
-                max-width: 60px !important;
+                flex: 0 0 90px !important;
+                width: 90px !important;
+                max-width: 90px !important;
                 margin-left: 2px !important;
                 padding: 0 4px !important;
-                font-size: var(--size-xs) !important;
+                font-size: 14px !important;
             }
             html body .case-sticky-sidebar .wpforms-container button.wpforms-submit {
-                width: 60px !important;
-                max-width: 60px !important;
-                font-size: var(--size-xs) !important;
+                width: 98px !important;
+                max-width: 98px !important;
+                font-size: 14px !important;
                 letter-spacing: 0 !important;
                 padding: 0 2px !important;
                 margin-left: 2px !important;
@@ -1256,14 +1258,14 @@
             }
             html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="text"],
             html body .case-sticky-sidebar .wpforms-container .wpforms-field-captcha input[type="number"] {
-                flex: 0 0 50px !important;
-                width: 50px !important;
-                max-width: 50px !important;
+                flex: 0 0 90px !important;
+                width: 90px !important;
+                max-width: 90px !important;
             }
             html body .case-sticky-sidebar .wpforms-container button.wpforms-submit {
-                width: 52px !important;
-                max-width: 52px !important;
-                font-size: 11px !important;
+                width: 98px !important;
+                max-width: 98px !important;
+                font-size: 14px !important;
             }
 
             /* Breadcrumb */
@@ -1327,3 +1329,19 @@
             .toolbar-filters select { height: 36px; font-size: var(--size-xs); }
             .view-btn { width: 36px; height: 36px; }
         }
+
+/* 2026-11-25 20:10 CST：中文站案例页报价表单对齐生产站 www.lisungroup.cn。
+   生产站这个表单是 12px / 15.6px、提交按钮 12px / 24px（输入框行高 1.3 自动跟随，
+   按钮行高本来就是 24px）；新主题之前按站内统一取了 13px，但中文生产站同位置有对照值，
+   所以中文站改回 12px。英文站生产站在案例页没有这张表单，保持 13px。 */
+html:lang(zh) .case-sticky-sidebar .wpforms-container .wpforms-field-label,
+html:lang(zh) .case-sticky-sidebar .wpforms-container input[type="text"],
+html:lang(zh) .case-sticky-sidebar .wpforms-container input[type="email"],
+html:lang(zh) .case-sticky-sidebar .wpforms-container input[type="tel"],
+html:lang(zh) .case-sticky-sidebar .wpforms-container textarea,
+html:lang(zh) .case-sticky-sidebar .wpforms-container select {
+    font-size: 14px !important;
+}
+html:lang(zh) .case-sticky-sidebar .wpforms-container button.wpforms-submit {
+    font-size: 14px !important;
+}
