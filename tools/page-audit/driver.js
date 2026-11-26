@@ -113,6 +113,15 @@ class CDP {
           if (loadedUrl.origin !== expectedUrl.origin || loadedUrl.pathname !== expectedUrl.pathname) {
             throw new Error(`navigation mismatch expected=${expectedUrl.origin}${expectedUrl.pathname} actual=${actualUrl}`);
           }
+          if (page.name !== '404') {
+            const notFound = await S('Runtime.evaluate', {
+              expression: `document.body.classList.contains('error404') || /^404(?:\\s|$)/i.test(document.title)`,
+              returnByValue: true
+            });
+            if (notFound && notFound.result && notFound.result.value) {
+              throw new Error(`unexpected 404 template at ${actualUrl}`);
+            }
+          }
           const r = await S('Runtime.evaluate', { expression: PROBE, returnByValue: true, awaitPromise: false });
           const val = r && r.result && r.result.value;
           if (val) {

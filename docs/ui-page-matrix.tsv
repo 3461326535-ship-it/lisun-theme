@@ -2,10 +2,10 @@ group	template	en_url	zh_url	priority	components
 Global	index.php	https://demo1.lisungroup.com/	https://demo.lisungroup.cn/	P0	nav,hero,home-sections,footer
 Global	nav.php	https://demo1.lisungroup.com/	https://demo.lisungroup.cn/	P0	logo,desktop-nav,mobile-nav,search,language
 Detail	single-products.php	https://demo1.lisungroup.com/products/goniophotometer/lm-79-moving-detector-goniophotometer.html	https://demo.lisungroup.cn/products/695.html	P0	breadcrumb,h1,gallery,sidebar-form,tabs,tables,related
-Detail	single-cases.php	https://demo1.lisungroup.com/cases/egypt-successfully-installed-lisun-lsg-6000-lm-79-moving-detector-goniophotometer-mirror-type-c.html	https://demo.lisungroup.cn/cases/egypt-successfully-installed-lisun-lsg-6000-lm-79-moving-detector-goniophotometer-mirror-type-c.html	P0	breadcrumb,h1,content,sidebar-form,tabs,related
-Detail	single-news.php	https://demo1.lisungroup.com/news/technology-news/testing-technology-of-uv-aging-test-chamber-based-on-simulated-environment-accelerated-aging-principle.html	https://demo.lisungroup.cn/news/technology-news/testing-technology-of-uv-aging-test-chamber-based-on-simulated-environment-accelerated-aging-principle.html	P0	breadcrumb,h1,content,sidebar-form,tabs,related
+Detail	single-cases.php	https://demo1.lisungroup.com/cases/egypt-successfully-installed-lisun-lsg-6000-lm-79-moving-detector-goniophotometer-mirror-type-c.html	https://demo.lisungroup.cn/cases/13197.html	P0	breadcrumb,h1,content,sidebar-form,tabs,related
+Detail	single-news.php	https://demo1.lisungroup.com/news/technology-news/testing-technology-of-uv-aging-test-chamber-based-on-simulated-environment-accelerated-aging-principle.html	https://demo.lisungroup.cn/news/39066.html	P0	breadcrumb,h1,content,sidebar-form,tabs,related
 Detail	single-applications.php	https://demo1.lisungroup.com/applications/leds-and-luminaire-test-solutions.html	https://demo.lisungroup.cn/applications/2382.html	P0	breadcrumb,h1,content,sidebar-form,tabs,tables
-Detail	single-standards.php	https://demo1.lisungroup.com/standards/iec-60335-1-household-and-similar-electrical-appliances-safety-part-1-general-requirements.html	https://demo.lisungroup.cn/standards/iec-60335-1-household-and-similar-electrical-appliances-safety-part-1-general-requirements.html	P0	breadcrumb,h1,content,sidebar-form,tabs,tables
+Detail	single-standards.php	https://demo1.lisungroup.com/standards/iec-60335-1-household-and-similar-electrical-appliances-safety-part-1-general-requirements.html	https://demo.lisungroup.cn/standards/38953.html	P0	breadcrumb,h1,content,sidebar-form,tabs,tables
 Taxonomy	taxonomy-application.php	TBD	TBD	P1	intro,cards,pagination
 Taxonomy	taxonomy-product.php	https://demo1.lisungroup.com/products/goniophotometer/	https://demo.lisungroup.cn/products/goniophotometer/	P0	intro,cards,pagination
 Taxonomy	taxonomy-standard.php	https://demo1.lisungroup.com/standards/iec-international-electrotechnical-commission/	https://demo.lisungroup.cn/standards/iec-international-electrotechnical-commission/	P0	intro,cards,pagination
@@ -19,7 +19,7 @@ Page	page-about.php	https://demo1.lisungroup.com/about-us.html	https://demo.lisu
 Page	page-catalog.php	https://demo1.lisungroup.com/e-catalog.html	https://demo.lisungroup.cn/e-catalog.html	P0	content,form,address
 Page	page-contact.php	https://demo1.lisungroup.com/contact-us.html	https://demo.lisungroup.cn/contact-us.html	P0	content,form,address
 Page	page-privacy.php	https://demo1.lisungroup.com/privacy-policy.html	https://demo.lisungroup.cn/privacy-policy.html	P1	content,form
-Page	page-thank-you.php	https://demo1.lisungroup.com/thank-you.html	https://demo.lisungroup.cn/thank-you.html	P1	message,search
+Page	page-thank-you.php	https://demo1.lisungroup.com/thank-you.html	N/A (中文站未发布该页面)	P1	message,search
 Query	search.php	https://demo1.lisungroup.com/search/LPCE-2%28LMS-9000%29	https://demo.lisungroup.cn/search/LPCE-2%28LMS-9000%29	P0	search-form,results,pagination
 Utility	404.php	https://demo1.lisungroup.com/404	https://demo.lisungroup.cn/404	P1	message,search
 Query	tag.php	https://demo1.lisungroup.com/tag/lsg-6000/	https://demo.lisungroup.cn/tag/lsg-6000/	P0	results,pagination
