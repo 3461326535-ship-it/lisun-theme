@@ -66,14 +66,16 @@ Post-deployment regression:
 - Focused English/Chinese archive overlap recheck: 24 records. All visible-glyph overlaps are zero; earlier archive-card/news findings came from text glyphs hidden by CSS line-clamp.
 - Product/contact residual recheck: product detail has no visible overlap at any primary viewport. English contact email containment was corrected and then passed all three primary viewports with zero page overflow, off-viewport text, clipping, escaping children, visible overlap or broken images.
 - Across final checks there is no page-level horizontal overflow, off-viewport text outside intentional horizontal scrollers, broken image, or confirmed visible text overlap on the audited routes.
-- Reviewer captcha follow-up (2026-11-27): application, case and product forms were rechecked at 1032×1376, 973×929 and 440×956. The final visual balance uses 68×34px Submit buttons, captcha inputs capped at a comfortable 180px, and complete rows capped at 380px so wide stacked layouts do not become sparse. Product detail keeps 12px above and 18px below the row. The final English application/case/product 440px and 973px health regression has zero overflow, clipping, escaping children, visible overlap or broken images; both language test sites received the same stylesheet.
+- Reviewer follow-up (2026-11-27): unchanged product detail forms now match production at PC and 440px: nested captcha structure, 80×30px captcha/Submit controls, 105px message field, 18px before the captcha and about 19px after it. Archive/detail variants remain context-specific rather than being forced into one geometry.
+- Application and standard details now restore the product module immediately below the sidebar image, use the production-like 285px/remaining-width desktop grid, and show article content before the sidebar at 768px and mobile. Bilingual structure checks covered both page types at 1280×900, 768×1024 and 440×956.
+- The final post-polish full regression repeated all primary routes: English 69/69 and Chinese 66/66 with zero navigation/probe failures.
 
 The registered `application` taxonomy currently has no terms on the test WordPress database, so `taxonomy-application.php` has no publishable representative URL; the matrix records this as N/A rather than silently auditing a 404 page.
 
 ## Deployment verification
 
 - Initial convergence package contained 27 changed production files, SHA-256 `8E78D3CFBDC1FB841765AA11451273EEE87B61CE68BB1C739FE8D142EFF7B0A8`.
-- A final English contact containment change added `css/en-contact.css` and `page-contact.php`; the final deployment manifest therefore contains 29 files.
+- A final English contact containment change added `css/en-contact.css` and `page-contact.php`; the subsequent shared captcha component brings the final deployment manifest to 30 files.
 - Chinese test: initial 27 files matched local SHA-256 values; the two final contact files were installed from a SHA-256-verified package.
 - English test: all initial 27 files were staged, retrieved and hash-verified; both final contact files were also staged, installed and retrieved for verification.
 - No production environment was written.

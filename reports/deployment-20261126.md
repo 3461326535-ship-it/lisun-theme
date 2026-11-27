@@ -8,7 +8,8 @@
 - Initial 27-file package: `D:\20261126-lisuntheme-snapshots\20261126-1705\ui-convergence-deploy.tar`
 - Initial package SHA-256: `8E78D3CFBDC1FB841765AA11451273EEE87B61CE68BB1C739FE8D142EFF7B0A8`
 - Final contact containment follow-up: `css/en-contact.css` and `page-contact.php`, packaged separately with SHA-256 `7885910D5BCAB92596AC6DCBB2234B346A0D90DB70BBDEC9B9C2BF71D5C81AC2`.
-- Reviewer follow-up added `css/captcha-row-convergence.css`: narrow-form Submit buttons are consistently 68×34px, inputs grow to at most 180px, rows cap at 380px, and product detail retains 12px/18px vertical breathing room. Both test sites received and verified the file.
+- Reviewer follow-up added `css/captcha-row-convergence.css`: archive/detail variants are consistent within their page family, while unchanged product detail is explicitly restored to production geometry (80×30px captcha/Submit, 105px message, 18px/19px surrounding rhythm). Both test sites received and verified the file.
+- Final application/standard follow-up restored sidebar product modules, the production-like desktop grid, and content-first tablet/mobile order. English deployment was retrieved/hash-verified; the Chinese SHA-256-verified package was installed successfully.
 
 ## Chinese test site
 
