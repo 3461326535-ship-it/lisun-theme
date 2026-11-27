@@ -2082,9 +2082,24 @@ html body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpfo
 
 /* Frozen product-detail typography: retain the production values rather than
    inheriting the redesigned editorial-detail component scale. */
+.product_info .saswp-g-review-panel .saswp-glg-review-body {
+    padding: 24px !important;
+    margin: 24px 0 !important;
+    gap: 20px !important;
+}
 .product_info .saswp-g-review-panel .saswp-glg-review-body p {
     font-size: 16px !important;
     line-height: 25.6px !important;
+}
+.product_info .saswp-g-review-panel .saswp-rv-img > img {
+    display: block !important;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    object-fit: cover !important;
 }
 html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form input:not([type="hidden"]),
 html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form button.wpforms-submit {
@@ -2094,13 +2109,27 @@ html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-
     line-height: 34px !important;
 }
 @media (min-width: 414px) and (max-width: 1023px) {
-    .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+        padding: 6px 10px !important;
         font-size: 12px !important;
     }
 }
 @media (max-width: 413px) {
+    .product_info .right_col_scroll .right_header_sticky .tab_nav {
+        padding: 3px !important;
+    }
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav { gap: 3px !important; }
+    html:lang(zh) .product_info .right_col_scroll .right_header_sticky .tab_nav { gap: 2px !important; }
     .product_info .right_col_scroll .right_header_sticky .tab_nav li {
         font-size: 11px !important;
+    }
+    .product_info .saswp-g-review-panel .saswp-rv-img > img {
+        width: 50px !important;
+        min-width: 50px !important;
+        max-width: 50px !important;
+        height: 50px !important;
+        min-height: 50px !important;
+        max-height: 50px !important;
     }
     .product_info .right_col_scroll .rich_text :is(td, th) {
         font-size: 12px !important;
