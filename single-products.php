@@ -10,7 +10,7 @@
     <meta name="description" content="<?php echo esc_attr(get_field('description')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'products-s.css', '20261022-2' ) ); ?>" type="text/css" media="all" />
     <?php // 2026-11-11 14:57 CST: Bust the product-detail stylesheet cache for captcha/submit top alignment. ?>
-    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261127-production-form4" type="text/css" media="all" /> <?php // 2026-11-13 11:24 CST: Refresh English product-detail tablet SNS wrapping. ?>
+    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261127-production-form5" type="text/css" media="all" /> <?php // 2026-11-13 11:24 CST: Refresh English product-detail tablet SNS wrapping. ?>
     <?php if ( $single_product_is_zh ) : // 2026-11-12 10:47 CST: Keep the Chinese mobile stylesheet exclusive to Chinese output. ?>
         <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-cn-mobile.css' ) ); ?>?20261112-zh-only" type="text/css" media="all" />
     <?php else : // 2026-11-12 10:47 CST: Load the isolated English mobile parity layer only on English product details. ?>
@@ -642,6 +642,6 @@
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/products-s.js?20220213"></script>
 
-<script src="/wp-content/themes/lisun/js/products-detail.js?20261127-production-form4"></script>
+<script src="/wp-content/themes/lisun/js/products-detail.js?20261127-production-form5"></script>
 
     <?php get_footer(); ?>
