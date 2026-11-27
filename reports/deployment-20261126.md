@@ -9,7 +9,7 @@
 - Initial package SHA-256: `8E78D3CFBDC1FB841765AA11451273EEE87B61CE68BB1C739FE8D142EFF7B0A8`
 - Final contact containment follow-up: `css/en-contact.css` and `page-contact.php`, packaged separately with SHA-256 `7885910D5BCAB92596AC6DCBB2234B346A0D90DB70BBDEC9B9C2BF71D5C81AC2`.
 - Reviewer follow-up added `css/captcha-row-convergence.css`: archive/detail variants are consistent within their page family, while unchanged product detail is explicitly restored to production geometry (80×30px captcha/Submit, 105px message, 18px/19px surrounding rhythm). Both test sites received and verified the file.
-- Final application/standard follow-up restored sidebar product modules, the production-like desktop grid, and content-first tablet/mobile order. English deployment was retrieved/hash-verified; the Chinese SHA-256-verified package was installed successfully.
+- Final application/standard follow-up restored the legacy per-content-module product cards: each main/additional article module renders its own selected products immediately after its copy; the Products tab remains available and no product cards are injected into the sidebar. English deployment was retrieved/hash-verified; the Chinese SHA-256-verified package was installed successfully.
 
 ## Chinese test site
 
