@@ -65,10 +65,10 @@
                             <?php echo esc_html( lisun_theme_text( 'Specifications' ) ); ?>
                         </li>
                         <?php endif; ?>
-                        <?php if (get_field('product-video')) : // 2026-11-17 15:35 CST: Canonical English tab label is singular "Video". ?>
+                        <?php if (get_field('product-video')) : ?>
                         <li data-tab="video" data-anim="zoom">
                             <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                            <?php echo esc_html( lisun_theme_text( 'Video' ) ); ?>
+                            <?php echo esc_html( lisun_theme_text( 'Videos' ) ); ?>
                         </li>
                         <?php endif; ?>
                         <?php if (get_field('product-download')) : ?>

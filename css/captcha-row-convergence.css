@@ -42,7 +42,7 @@ html body :is(.left_wrap.sidebar, .case-sticky-sidebar) :is(#wpforms-9600, #wpfo
     padding: 0 !important;
     font-size: 12px !important;
     font-weight: 400 !important;
-    line-height: 34px !important;
+    line-height: normal !important;
     white-space: nowrap !important;
 }
 
