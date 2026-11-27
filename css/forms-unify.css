@@ -654,11 +654,12 @@ html body .right_header_sticky .tab_nav .tab-icon {
 @media screen and (max-width: 766px) {
     html body .detail_tabs .tab_nav > li,
     html body .right_header_sticky .tab_nav > li {
-        /* 8px 上下的目的：11px 字号 + 13.2px 行高只能给出 25px 的标签高度，
-           比原来的 27~31px 更薄，触摸目标也偏小；补到 29px 与原多数页面一致。 */
-        --tab-pad-y: 8px;
+        /* Preserve the legacy 14px label typography while keeping the
+           redesigned mobile hit target compact and usable. */
+        --tab-pad-y: 6px;
         --tab-pad-x: 8px;
-        font-size: 11px !important;
+        font-size: 14px !important;
+        line-height: normal !important;
     }
 
     html body .detail_tabs .tab_nav .tab-icon,
