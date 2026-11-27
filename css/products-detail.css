@@ -1735,6 +1735,7 @@
         /* 鈹€鈹€ 骞虫澘绔紙left_col 锟?216px锟?鈹€鈹€ */
         @media (max-width: 1023px) and (min-width: 768px) {
             #wpforms-9600 .wpforms-field-captcha {
+                font-size: 12px !important;
                 gap: 3px !important;
             }
             #wpforms-9600 .wpforms-captcha-math {
