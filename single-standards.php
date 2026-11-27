@@ -44,6 +44,15 @@ $standard_related_tabs = lisun_normalize_detail_related_tabs(
 	$standard_related_tabs,
 	array( 'products', 'applications', 'cases', 'news' )
 );
+// Products belong directly below the article, not in the sidebar or a separate tab.
+$standard_related_tabs = array_values(
+	array_filter(
+		$standard_related_tabs,
+		function ( $tab ) {
+			return 'products' !== lisun_infer_related_post_type( $tab['name'] . ' ' . $tab['label'] );
+		}
+	)
+);
 ?>
 <!doctype html>
 <html lang="<?php echo esc_attr( $single_standard_is_zh ? 'zh-CN' : 'en' ); ?>">
@@ -61,7 +70,7 @@ $standard_related_tabs = lisun_normalize_detail_related_tabs(
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
 	<?php // 2026-11-11 14:18 CST: Bust standard detail typography/card-flow fixes; product detail assets are independent. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261127-detail-layout-final2" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261127-inline-products1" media="all">
 </head>
 <body>
 	<?php require_once 'nav.php'; ?>
@@ -84,7 +93,6 @@ $standard_related_tabs = lisun_normalize_detail_related_tabs(
 					'fallback_image' => '/wp-content/themes/lisun/img/default-450x300.png',
 					'form_style'     => 'sidebar',
 					'form_title'     => lisun_theme_text( 'Leave a Message' ),
-					'related_product_ids' => $standard_product_ids,
 				)
 			);
 			?>
@@ -130,6 +138,7 @@ $standard_related_tabs = lisun_normalize_detail_related_tabs(
 							<?php endif; ?>
 							<div class="detail_tags"><?php the_tags( $single_standard_is_zh ? '标签：' : 'Tags：', ' , ', '' ); ?></div>
 						</div>
+						<?php lisun_render_inline_related_products( $standard_product_ids ); ?>
 					</div>
 
 					<?php foreach ( $standard_related_tabs as $standard_related_tab ) : ?>

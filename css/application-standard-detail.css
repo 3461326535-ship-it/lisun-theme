@@ -212,50 +212,57 @@
 	box-shadow: none !important;
 }
 
-.application_info .detail-sidebar-products,
-.standards_info .detail-sidebar-products {
-	margin: 18px 0;
-	padding: 14px;
-	border: 1px solid #e3e8ec;
-	border-radius: 6px;
-	background: #fff;
-	box-sizing: border-box;
+.application_info .inline-related-products,
+.standards_info .inline-related-products {
+	margin: 28px 0 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
 }
-.application_info .detail-sidebar-products h2,
-.standards_info .detail-sidebar-products h2 {
-	margin: 0 0 12px;
+.application_info .inline-related-products h2,
+.standards_info .inline-related-products h2 {
+	margin: 0 0 16px;
 	color: #222;
-	font-size: 16px;
+	font-size: 18px;
 	font-weight: 600;
 	line-height: 1.4;
 }
-.application_info .detail-sidebar-product-list,
-.standards_info .detail-sidebar-product-list { display: grid; gap: 10px; }
-.application_info .detail-sidebar-product,
-.standards_info .detail-sidebar-product {
+.application_info .inline-related-products-grid,
+.standards_info .inline-related-products-grid {
 	display: grid;
-	grid-template-columns: 72px minmax(0, 1fr);
-	gap: 10px;
-	align-items: center;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+}
+.application_info .inline-related-product,
+.standards_info .inline-related-product {
+	display: block;
+	min-width: 0;
 	color: #333;
 	font-size: 13px;
-	line-height: 1.45;
+	line-height: 1.5;
+	text-align: center;
 	text-decoration: none;
 }
-.application_info .detail-sidebar-product span,
-.standards_info .detail-sidebar-product span {
-	min-width: 0;
-	overflow-wrap: anywhere;
-	word-break: normal;
-}
-.application_info .detail-sidebar-product img,
-.standards_info .detail-sidebar-product img {
+.application_info .inline-related-product img,
+.standards_info .inline-related-product img {
 	display: block;
-	width: 72px;
-	height: 72px;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1 / 1;
 	object-fit: contain;
-	border: 1px solid #e3e8ec;
+	margin: 0 0 10px;
+	border: 1px solid #08c;
 	box-sizing: border-box;
+}
+.application_info .inline-related-product span,
+.standards_info .inline-related-product span {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+	.application_info .inline-related-products-grid,
+	.standards_info .inline-related-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
