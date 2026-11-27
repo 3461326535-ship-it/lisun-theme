@@ -217,8 +217,8 @@
 	display: block !important;
 	clear: both;
 	width: 100%;
-	margin: 28px 0 0;
-	padding: 0;
+	margin: 0;
+	padding: 20px 0 18px;
 	border: 0;
 	background: transparent;
 	box-sizing: border-box;
