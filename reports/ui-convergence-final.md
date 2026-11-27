@@ -66,6 +66,7 @@ Post-deployment regression:
 - Focused English/Chinese archive overlap recheck: 24 records. All visible-glyph overlaps are zero; earlier archive-card/news findings came from text glyphs hidden by CSS line-clamp.
 - Product/contact residual recheck: product detail has no visible overlap at any primary viewport. English contact email containment was corrected and then passed all three primary viewports with zero page overflow, off-viewport text, clipping, escaping children, visible overlap or broken images.
 - Across final checks there is no page-level horizontal overflow, off-viewport text outside intentional horizontal scrollers, broken image, or confirmed visible text overlap on the audited routes.
+- Reviewer captcha follow-up (2026-11-27): application, case and product archive forms were rechecked at 1032×1376, 973×929 and 440×956 on both languages. All Submit buttons now compute to 60×34px. Captcha inputs use the remaining width (84–116px in the constrained two-column samples and 243–254px on 440px mobile). The final 18-point health regression has zero overflow, clipping, escaping children, visible overlap or broken images.
 
 The registered `application` taxonomy currently has no terms on the test WordPress database, so `taxonomy-application.php` has no publishable representative URL; the matrix records this as N/A rather than silently auditing a 404 page.
 

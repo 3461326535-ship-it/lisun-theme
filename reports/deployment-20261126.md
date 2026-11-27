@@ -4,10 +4,11 @@
 
 - Source branch: `ui-convergence`
 - Baseline: `master` `565e93a004260c51d68491046c39dd4072af03cc`
-- Final production file manifest: `reports/deployment-files.txt` (29 files)
+- Final production file manifest: `reports/deployment-files.txt` (30 files)
 - Initial 27-file package: `D:\20261126-lisuntheme-snapshots\20261126-1705\ui-convergence-deploy.tar`
 - Initial package SHA-256: `8E78D3CFBDC1FB841765AA11451273EEE87B61CE68BB1C739FE8D142EFF7B0A8`
 - Final contact containment follow-up: `css/en-contact.css` and `page-contact.php`, packaged separately with SHA-256 `7885910D5BCAB92596AC6DCBB2234B346A0D90DB70BBDEC9B9C2BF71D5C81AC2`.
+- Reviewer follow-up added `css/captcha-row-convergence.css`: the equation/input group consumes remaining row width while every narrow-form Submit button is exactly 60×34px. Both test sites received and verified the file.
 
 ## Chinese test site
 
