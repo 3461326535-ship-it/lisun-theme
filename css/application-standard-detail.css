@@ -262,11 +262,12 @@
 }
 
 @media (max-width: 767px) {
-	/* Production mobile order: article first, sidebar modules and form after it. */
-	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .right_wrap.detail_tabs,
-	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .right_wrap.detail_tabs { order: 1 !important; }
+	/* All detail pages follow the unchanged product-detail mobile composition:
+	 * image/form sidebar first, then the article content. */
 	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
-	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar { order: 2 !important; }
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar { order: 1 !important; }
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .right_wrap.detail_tabs,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .right_wrap.detail_tabs { order: 2 !important; }
 
 	.application_info .application_title_info h1,
 	.standards_info .standards_title_info h1 {
