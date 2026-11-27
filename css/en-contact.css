@@ -805,7 +805,6 @@ textarea {
 }
 .address_info .content_wrap .list:first-child p.address,
 .address_info .content_wrap .list:first-child p.email { width:100%; }
-.address_info .content_wrap .list p.email a { overflow-wrap:anywhere; }
 .address_info .content_wrap .list:first-child p.wechat, .address_info .content_wrap .list:first-child p.qq {
     display: block;
 }

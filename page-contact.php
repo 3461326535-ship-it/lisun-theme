@@ -35,7 +35,7 @@ if ( $is_zh_contact ) {
     <meta name="description" content="<?php echo get_field('description');?>">
     <meta name="keywords" content="<?php echo get_field('keywords');?>">
 	<?php // 2026-11-16 12:01 CST: Refresh only the Chinese contact CSS URL; retain the established English cache key and output. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261127-production-contact1' ) ); ?>" type="text/css" media="all" />
+	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261127-production-contact2' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php echo wp_head();?>
 	<style>
