@@ -167,11 +167,11 @@ add_action( 'wp_enqueue_scripts', function () {
 // the legacy bridge above so future component work does not require adding more
 // specificity to forms-unify.css.
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! lisun_is_adjusted_ui_page() && ! is_singular( 'products' ) ) {
+	if ( ! lisun_is_adjusted_ui_page() ) {
 		return;
 	}
 	$path = get_theme_file_path( 'css/captcha-row-convergence.css' );
-	$dependencies = lisun_is_adjusted_ui_page() ? array( 'lisun-components-unified' ) : array();
+	$dependencies = array( 'lisun-components-unified' );
 	wp_enqueue_style(
 		'lisun-captcha-row-convergence',
 		get_theme_file_uri( 'css/captcha-row-convergence.css' ),
