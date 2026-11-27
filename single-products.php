@@ -16,6 +16,13 @@
     <?php else : // 2026-11-12 10:47 CST: Load the isolated English mobile parity layer only on English product details. ?>
         <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-en-mobile.css' ) ); ?>?20261112-1111" type="text/css" media="all" /> <?php // 2026-11-12 11:11 CST: Refresh mobile product-table scrolling. ?>
     <?php endif; ?>
+    <style>
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) input:not([type="hidden"]),
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) button.wpforms-submit { font-size:13px !important; }
+    @media (min-width:768px) and (max-width:970px) {
+        html body .product_info :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha :is(.wpforms-captcha-equation, button.wpforms-submit) { font-size:12px !important; }
+    }
+    </style>
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head();?>
 </head>
