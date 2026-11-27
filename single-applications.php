@@ -61,7 +61,7 @@ $application_related_tabs = lisun_normalize_detail_related_tabs(
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
 	<?php // 2026-11-11 14:18 CST: Bust application detail typography/card-flow fixes; product detail assets are independent. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261126-detail-h1-unify1" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261127-detail-layout-final1" media="all">
 </head>
 <body>
 	<?php require_once 'nav.php'; ?>
@@ -84,6 +84,7 @@ $application_related_tabs = lisun_normalize_detail_related_tabs(
 					'fallback_image' => '/wp-content/themes/lisun/img/default-450x300.png',
 					'form_style'     => 'product',
 					'form_title'     => lisun_theme_text( 'Leave a Message' ),
+					'related_product_ids' => $application_product_ids,
 				)
 			);
 			?>

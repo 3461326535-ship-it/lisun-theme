@@ -41,6 +41,18 @@
 	}
 }
 
+@media (min-width: 971px) {
+	/* Match the unchanged production detail grid: 285px sidebar, remaining
+	 * width for the article instead of the convergence layer's 336px sidebar. */
+	html body .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
+	html body .left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar {
+		width: 285px !important;
+		min-width: 285px !important;
+		max-width: 285px !important;
+		flex: 0 0 285px !important;
+	}
+}
+
 @media (min-width: 1251px) and (max-width: 1400px) {
 	.left_right_wrap.application_info > .content_wrap,
 	.left_right_wrap.standards_info > .content_wrap {
@@ -200,7 +212,53 @@
 	box-shadow: none !important;
 }
 
+.application_info .detail-sidebar-products,
+.standards_info .detail-sidebar-products {
+	margin: 18px 0;
+	padding: 14px;
+	border: 1px solid #e3e8ec;
+	border-radius: 6px;
+	background: #fff;
+	box-sizing: border-box;
+}
+.application_info .detail-sidebar-products h2,
+.standards_info .detail-sidebar-products h2 {
+	margin: 0 0 12px;
+	color: #222;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.application_info .detail-sidebar-product-list,
+.standards_info .detail-sidebar-product-list { display: grid; gap: 10px; }
+.application_info .detail-sidebar-product,
+.standards_info .detail-sidebar-product {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr);
+	gap: 10px;
+	align-items: center;
+	color: #333;
+	font-size: 13px;
+	line-height: 1.45;
+	text-decoration: none;
+}
+.application_info .detail-sidebar-product img,
+.standards_info .detail-sidebar-product img {
+	display: block;
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	border: 1px solid #e3e8ec;
+	box-sizing: border-box;
+}
+
 @media (max-width: 767px) {
+	/* Production mobile order: article first, sidebar modules and form after it. */
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .right_wrap.detail_tabs,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .right_wrap.detail_tabs { order: 1 !important; }
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar { order: 2 !important; }
+
 	.application_info .application_title_info h1,
 	.standards_info .standards_title_info h1 {
 		font-size: 20px !important;
