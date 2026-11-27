@@ -2133,7 +2133,7 @@ html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-
         min-height: 50px !important;
         max-height: 50px !important;
     }
-    html body .product_info .right_col_scroll .switch_item .rich_text table tbody tr :is(td, th) {
+    html body .product_info .right_col_scroll #tab-specifications.rich_text table tbody tr :is(td, th) {
         font-size: 12px !important;
         line-height: 16.8px !important;
     }
