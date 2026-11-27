@@ -33,7 +33,7 @@ if ( $is_zh_contact && '' === $contact_qq ) {
     <meta name="description" content="<?php echo get_field('description');?>">
     <meta name="keywords" content="<?php echo get_field('keywords');?>">
 	<?php // 2026-11-16 12:01 CST: Refresh only the Chinese contact CSS URL; retain the established English cache key and output. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261127-production-parity7' ) ); ?>" type="text/css" media="all" />
+	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261127-mobile-submit-row1' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php echo wp_head();?>
 	<style>
@@ -184,6 +184,26 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
 			padding-right: 0 !important;
 		}
 		html body .formwrap div.wpforms-container-full .wpforms-form .wpforms-layout-column-50 input { width: 100% !important; max-width: 100% !important; }
+		/* WPForms renders Submit after the field container. Anchor it beside the
+		   final captcha row instead of letting it drop onto a second line. */
+		html body .formwrap div.wpforms-container-full .wpforms-form { position: relative !important; }
+		html body .formwrap div.wpforms-container-full .wpforms-form .wpforms-field-captcha { padding-right: 110px !important; }
+		html body .formwrap div.wpforms-container-full .wpforms-form > .wpforms-submit-container {
+			position: absolute !important;
+			right: 0 !important;
+			bottom: 4px !important;
+			width: 98px !important;
+			height: 38px !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			text-align: right !important;
+		}
+		html body .formwrap div.wpforms-container-full .wpforms-form > .wpforms-submit-container button.wpforms-submit {
+			position: static !important;
+			width: 98px !important;
+			height: 34px !important;
+			margin: 0 !important;
+		}
 	}
 	</style>
 	<?php endif; ?>
