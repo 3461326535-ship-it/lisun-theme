@@ -88,7 +88,7 @@ html body :is(.left_wrap.sidebar, .case-sticky-sidebar) :is(#wpforms-9600, #wpfo
     min-height: 34px !important;
     margin: 0 !important;
     padding: 0 6px !important;
-    font-size: 13px !important;
+    font-size: 14px !important;
     line-height: 34px !important;
     white-space: nowrap !important;
     border-radius: 34px !important;
@@ -109,7 +109,7 @@ html body :is(.left_wrap.sidebar .message_form, .case-sticky-sidebar) :is(#wpfor
     min-height: 34px !important;
     margin: 0 !important;
     padding: 0 6px !important;
-    font-size: 13px !important;
+    font-size: 14px !important;
     line-height: 34px !important;
     white-space: nowrap !important;
     border-radius: 34px !important;
