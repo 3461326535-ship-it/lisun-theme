@@ -19,8 +19,24 @@
     <style>
     html body .product_info :is(#wpforms-9600, #wpforms-8855) input:not([type="hidden"]),
     html body .product_info :is(#wpforms-9600, #wpforms-8855) button.wpforms-submit { font-size:13px !important; }
+    <?php if ( $single_product_is_zh ) : ?>
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) input:not([type="hidden"]) {
+        font-size:12px !important;
+        line-height:15.6px !important;
+    }
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) button.wpforms-submit { font-size:12px !important; }
+    <?php endif; ?>
     @media (min-width:768px) and (max-width:970px) {
         html body .product_info :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha :is(.wpforms-captcha-equation, button.wpforms-submit) { font-size:12px !important; }
+        <?php if ( $single_product_is_zh ) : ?>
+        html body .product_info :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha button.wpforms-submit { font-size:10px !important; }
+        <?php endif; ?>
+    }
+    @media (max-width:413px) {
+        html body .product_info #tab-specifications.switch_item .rich_text table tbody tr :is(td, th) {
+            font-size:12px !important;
+            line-height:16.8px !important;
+        }
     }
     </style>
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
