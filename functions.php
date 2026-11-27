@@ -137,9 +137,22 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 }, 5 );
 
-// Shared form, captcha and detail-tab component contract. Load last so legacy
-// page styles cannot create different controls for the same WPForms markup.
+if ( ! function_exists( 'lisun_is_adjusted_ui_page' ) ) {
+	/** Return whether the current template is one of the explicitly redesigned page families. */
+	function lisun_is_adjusted_ui_page() {
+		return is_singular( array( 'cases', 'news', 'applications', 'standards' ) )
+			|| is_post_type_archive( array( 'cases', 'news', 'applications', 'products', 'standards' ) )
+			|| is_tax( array( 'application', 'product', 'standard', 'new' ) );
+	}
+}
+
+// Shared form, captcha and detail-tab component contract. It must never load on
+// unchanged templates (product detail, contact, catalog, search, etc.), whose
+// frontend contract remains identical to production.
 add_action( 'wp_enqueue_scripts', function () {
+	if ( ! lisun_is_adjusted_ui_page() ) {
+		return;
+	}
 	$path = get_theme_file_path( 'css/forms-unify.css' );
 	wp_enqueue_style(
 		'lisun-components-unified',
@@ -154,11 +167,15 @@ add_action( 'wp_enqueue_scripts', function () {
 // the legacy bridge above so future component work does not require adding more
 // specificity to forms-unify.css.
 add_action( 'wp_enqueue_scripts', function () {
+	if ( ! lisun_is_adjusted_ui_page() && ! is_singular( 'products' ) ) {
+		return;
+	}
 	$path = get_theme_file_path( 'css/captcha-row-convergence.css' );
+	$dependencies = lisun_is_adjusted_ui_page() ? array( 'lisun-components-unified' ) : array();
 	wp_enqueue_style(
 		'lisun-captcha-row-convergence',
 		get_theme_file_uri( 'css/captcha-row-convergence.css' ),
-		array( 'lisun-components-unified' ),
+		$dependencies,
 		file_exists( $path ) ? filemtime( $path ) : false,
 		'all'
 	);
