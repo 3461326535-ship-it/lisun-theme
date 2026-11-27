@@ -33,7 +33,7 @@ if ( $is_zh_contact && '' === $contact_qq ) {
     <meta name="description" content="<?php echo get_field('description');?>">
     <meta name="keywords" content="<?php echo get_field('keywords');?>">
 	<?php // 2026-11-16 12:01 CST: Refresh only the Chinese contact CSS URL; retain the established English cache key and output. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261127-production-parity5' ) ); ?>" type="text/css" media="all" />
+	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261127-production-parity6' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php echo wp_head();?>
 	<style>
@@ -169,10 +169,19 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
 	<?php if ( ! $is_zh_contact ) : ?>
 	<style>
 	@media only screen and (max-width: 768px) {
+		html body .formwrap div.wpforms-container-full .wpforms-form .wpforms-field-layout-columns {
+			display: block !important;
+			width: 100% !important;
+			margin-left: 0 !important;
+			margin-right: 0 !important;
+		}
 		html body .formwrap div.wpforms-container-full .wpforms-form .wpforms-field-layout-columns > .wpforms-layout-column-50 {
-			flex: 0 0 100% !important;
+			display: block !important;
 			width: 100% !important;
 			max-width: 100% !important;
+			margin: 0 !important;
+			padding-left: 0 !important;
+			padding-right: 0 !important;
 		}
 		html body .formwrap div.wpforms-container-full .wpforms-form .wpforms-layout-column-50 input { width: 100% !important; max-width: 100% !important; }
 	}
