@@ -642,6 +642,6 @@
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/products-s.js?20220213"></script>
 
-<script src="/wp-content/themes/lisun/js/products-detail.js?20261028-cn-detail-form3"></script>
+<script src="/wp-content/themes/lisun/js/products-detail.js?20261127-product-form-prod2"></script>
 
     <?php get_footer(); ?>

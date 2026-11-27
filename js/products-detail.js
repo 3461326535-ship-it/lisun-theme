@@ -247,30 +247,19 @@
         });
     })(jQuery);
 
-    /* Keep the product form's captcha and submit button in the production layout. */
+    /* Match the unchanged production product form DOM: submit is nested in
+     * the captcha field, not split into a theme-specific outer wrapper. */
     (function($) {
         $(function() {
-            $('.message_form .wpforms-form').each(function() {
+            $('.product_info .message_form .wpforms-form').each(function() {
                 var $form = $(this);
                 var $captcha = $form.find('.wpforms-field-captcha').first();
-                var $submitContainer = $form.find('.wpforms-submit-container').first();
-                var $fieldContainer = $form.find('.wpforms-field-container').first();
-                if (!$captcha.length || !$submitContainer.length || !$fieldContainer.length) return;
+                var $submit = $form.find('.wpforms-submit-container').first();
+                if (!$captcha.length || !$submit.length) return;
 
-                /* Keep the production sibling structure idempotently even
-                 * when server rendering initially nests submit in captcha. */
                 var $row = $captcha.closest('.captcha-submit-row');
-                if (!$row.length) {
-                    $submitContainer.detach();
-                    $captcha.wrap('<div class="captcha-submit-row"></div>');
-                    $row = $captcha.parent();
-                }
-                if (!$submitContainer.parent().is($row)) {
-                    $row.append($submitContainer);
-                }
-                if (!$row.parent().is($fieldContainer)) {
-                    $fieldContainer.append($row);
-                }
+                $submit.detach().appendTo($captcha);
+                if ($row.length) $captcha.unwrap();
             });
         });
     })(jQuery);
