@@ -2104,6 +2104,7 @@ html body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpfo
 html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form input:not([type="hidden"]),
 html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form button.wpforms-submit {
     font-size: 12px !important;
+    line-height: 15.6px !important;
 }
 html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
     line-height: 34px !important;
@@ -2121,6 +2122,7 @@ html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-
     html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav { gap: 3px !important; }
     html:lang(zh) .product_info .right_col_scroll .right_header_sticky .tab_nav { gap: 2px !important; }
     .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+        padding: 6px !important;
         font-size: 11px !important;
     }
     .product_info .saswp-g-review-panel .saswp-rv-img > img {
@@ -2131,7 +2133,7 @@ html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-
         min-height: 50px !important;
         max-height: 50px !important;
     }
-    .product_info .right_col_scroll .rich_text :is(td, th) {
+    html body .product_info .right_col_scroll .switch_item .rich_text table tbody tr :is(td, th) {
         font-size: 12px !important;
         line-height: 16.8px !important;
     }
