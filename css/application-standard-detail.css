@@ -242,6 +242,12 @@
 	line-height: 1.45;
 	text-decoration: none;
 }
+.application_info .detail-sidebar-product span,
+.standards_info .detail-sidebar-product span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
 .application_info .detail-sidebar-product img,
 .standards_info .detail-sidebar-product img {
 	display: block;
