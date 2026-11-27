@@ -1695,7 +1695,7 @@
             height: 30px !important;
             min-height: 30px !important;
             box-sizing: border-box !important;
-            font-size: var(--font-size-content) !important;
+            font-size: 13px !important;
             line-height: 30px !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -1750,7 +1750,10 @@
             #wpforms-9600 button#wpforms-submit-9600 {
                 width: 60px !important;
                 max-width: 60px !important;
-                font-size: var(--size-xs) !important;
+                font-size: 12px !important;
+            }
+            #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-equation {
+                font-size: 12px !important;
             }
         }
 
