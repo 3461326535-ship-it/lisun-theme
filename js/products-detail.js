@@ -251,7 +251,7 @@
      * the captcha field, not split into a theme-specific outer wrapper. */
     (function($) {
         $(function() {
-            $('.product_info .message_form .wpforms-form').each(function() {
+            $('.product_info .message_form .wpforms-form, .product_info .leave_form .wpforms-form').each(function() {
                 var $form = $(this);
                 var $captcha = $form.find('.wpforms-field-captcha').first();
                 var $submit = $form.find('.wpforms-submit-container').first();
