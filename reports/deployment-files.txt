@@ -4,6 +4,7 @@ archive-products.php
 archive-standards.php
 css/application-standard-detail.css
 css/archive-layout.css
+css/captcha-row-convergence.css
 css/case-archive.css
 css/case-detail-tabs.css
 css/detail-shared.css

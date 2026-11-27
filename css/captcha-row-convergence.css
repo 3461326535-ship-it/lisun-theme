@@ -1,0 +1,104 @@
+@charset "UTF-8";
+/*
+ * Shared narrow-form captcha row.
+ *
+ * The equation and answer belong to one flexible group; Submit owns a stable
+ * 64px column. This removes the page-specific 52/56/77/98px button variants,
+ * lets the answer use all remaining width, and keeps every control 34px high.
+ */
+html body :is(.left_wrap.sidebar, .case-sticky-sidebar, .product_info .left_col_sticky) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body :is(.left_wrap.sidebar, .case-sticky-sidebar, .product_info .left_col_sticky) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: 2px !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body :is(.left_wrap.sidebar, .case-sticky-sidebar, .product_info .left_col_sticky) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math input {
+    flex: 1 1 72px !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    box-sizing: border-box !important;
+}
+
+html body :is(.left_wrap.sidebar, .case-sticky-sidebar, .product_info .left_col_sticky) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-submit-container,
+html body :is(.left_wrap.sidebar, .case-sticky-sidebar, .product_info .left_col_sticky) :is(#wpforms-9600, #wpforms-8855) .captcha-submit-row > .wpforms-submit-container {
+    display: flex !important;
+    flex: 0 0 64px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    box-sizing: border-box !important;
+}
+
+html body :is(.left_wrap.sidebar, .case-sticky-sidebar, .product_info .left_col_sticky) :is(#wpforms-9600, #wpforms-8855) :is(.wpforms-field-captcha.wpforms-field, .captcha-submit-row) button.wpforms-submit {
+    display: flex !important;
+    flex: 0 0 64px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    font-size: 13px !important;
+    line-height: 34px !important;
+    white-space: nowrap !important;
+    border-radius: 34px !important;
+    box-sizing: border-box !important;
+}
+
+/* Product forms use an outer .captcha-submit-row. Give its captcha group the
+ * remaining width exactly as the archive/detail form structure does. */
+html body :is(#wpforms-9600, #wpforms-8855) .captcha-submit-row {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+html body :is(#wpforms-9600, #wpforms-8855) .captcha-submit-row > .wpforms-field-captcha {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
