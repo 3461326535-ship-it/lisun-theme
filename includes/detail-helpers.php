@@ -763,7 +763,7 @@ if ( ! function_exists( 'lisun_detail_assets' ) ) {
 		// 2026-11-17 15:18 CST: Bust cache for the 25px English mobile SNS-to-title spacing.
 		// 2026-11-25 12:05 CST: Bust cache for the standards/applications table line-height (production uses normal).
 		// 2026-11-25 14:12 CST: Bust cache for the standards/applications table cell padding (12px 0 10px like production).
-		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=20261126-convergence1' ) . '" media="all" />' . "\n";
+		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=20261127-font-parity1' ) . '" media="all" />' . "\n";
 		// 2026-11-12 11:22 CST: Refresh the English-news legacy video click handler; its selector is news-only.
 		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=20' ) . '"></script>' . "\n";
 		echo '<script src="' . esc_url( $base . '/js/application-standard-tabs.js?v=1' ) . '" defer></script>' . "\n";

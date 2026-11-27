@@ -32,7 +32,7 @@ html:lang(en) .editorial_detail_tabs .case_title_info h1 {
     font-size: 20px !important;
     font-weight: 400 !important;
     line-height: 22px !important;
-    text-align: center !important;
+    text-align: start !important;
 }
 
 html:lang(en) .editorial_detail_tabs .rich_text,

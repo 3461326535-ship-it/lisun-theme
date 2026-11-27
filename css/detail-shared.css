@@ -123,7 +123,7 @@ html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-con
 #tab-content .rich_text .table-scroll-container::-webkit-scrollbar-track{background:#f0f0f0;border-radius:4px}
 #tab-content .rich_text .table-scroll-container::-webkit-scrollbar-thumb{background:#c0c0c0;border-radius:4px}
 #tab-content .rich_text .table-scroll-container::-webkit-scrollbar-thumb:hover{background:#a0a0a0}
-#tab-content .rich_text .table-scroll-container table{width:100%;min-width:100%;border-collapse:collapse;border-spacing:0;font-size:13px !important;line-height:1.5;margin:0}
+#tab-content .rich_text .table-scroll-container table{width:100%;min-width:100%;border-collapse:collapse;border-spacing:0;font-size:13px !important;line-height:normal;margin:0}
 #tab-content .rich_text .table-scroll-container table thead{background:#f5f7fa}
 #tab-content .rich_text .table-scroll-container table th,#tab-content .rich_text .table-scroll-container table td{padding:8px 10px;text-align:left;border-bottom:1px solid #e8e8e8;white-space:normal;word-break:break-word;vertical-align:middle;min-width:90px}
 #tab-content .rich_text .table-scroll-container table tr th,#tab-content .rich_text .table-scroll-container table tr td,#tab-content .rich_text .table-scroll-container table tr td p{font-size:13px !important}
@@ -462,7 +462,7 @@ html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-con
     .detail_tabs .related_grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .detail_tabs .related_grid{grid-template-columns:1fr}
     .detail_tabs .tab_nav a{gap:3px}
-    .detail_tabs .tab_nav li{padding:6px 8px!important;font-size:11px!important}
+    .detail_tabs .tab_nav li{padding:6px 8px!important;font-size:14px!important;line-height:normal!important}
     .detail_tabs .tab-icon{width:13px;height:13px}
     .detail_tabs .related_applications .application_item{align-items:flex-start;gap:12px;padding:14px}
     .detail_tabs .related_applications .application_thumb{width:96px;max-width:96px;aspect-ratio:4 / 3}
