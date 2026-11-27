@@ -70,7 +70,7 @@ $standard_related_tabs = array_values(
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
 	<?php // 2026-11-11 14:18 CST: Bust standard detail typography/card-flow fixes; product detail assets are independent. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261127-inline-products1" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261127-inline-products2" media="all">
 </head>
 <body>
 	<?php require_once 'nav.php'; ?>

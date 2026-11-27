@@ -214,13 +214,21 @@
 
 .application_info .inline-related-products,
 .standards_info .inline-related-products {
+	display: block !important;
+	clear: both;
+	width: 100%;
 	margin: 28px 0 0;
 	padding: 0;
 	border: 0;
 	background: transparent;
+	box-sizing: border-box;
 }
 .application_info .inline-related-products h2,
 .standards_info .inline-related-products h2 {
+	display: block !important;
+	float: none !important;
+	clear: both;
+	width: 100% !important;
 	margin: 0 0 16px;
 	color: #222;
 	font-size: 18px;
