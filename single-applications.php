@@ -44,15 +44,6 @@ $application_related_tabs = lisun_normalize_detail_related_tabs(
 	$application_related_tabs,
 	array( 'products', 'standards', 'cases', 'news' )
 );
-// Products belong directly below the article, not in the sidebar or a separate tab.
-$application_related_tabs = array_values(
-	array_filter(
-		$application_related_tabs,
-		function ( $tab ) {
-			return 'products' !== lisun_infer_related_post_type( $tab['name'] . ' ' . $tab['label'] );
-		}
-	)
-);
 ?>
 <!doctype html>
 <html lang="<?php echo esc_attr( $single_application_is_zh ? 'zh-CN' : 'en' ); ?>">
@@ -70,7 +61,7 @@ $application_related_tabs = array_values(
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
 	<?php // 2026-11-11 14:18 CST: Bust application detail typography/card-flow fixes; product detail assets are independent. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261127-inline-products2" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/application-standard-detail.css' ) ); ?>?20261127-module-products1" media="all">
 </head>
 <body>
 	<?php require_once 'nav.php'; ?>
@@ -129,6 +120,7 @@ $application_related_tabs = array_values(
 							<?php $application_title = get_field( 'application-title', $application_id ); ?>
 							<?php if ( $application_title ) : ?><h2><?php echo wp_kses_post( $application_title ); ?></h2><?php endif; ?>
 							<?php echo lisun_lazy_content( get_field( 'application-text', $application_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php lisun_render_inline_related_products( get_field( 'res-products', $application_id ) ); ?>
 
 							<?php if ( have_rows( 'add-application-content', $application_id ) ) : ?>
 								<?php while ( have_rows( 'add-application-content', $application_id ) ) : the_row(); ?>
@@ -136,11 +128,11 @@ $application_related_tabs = array_values(
 									<?php $section_content = get_sub_field( 'application-text2' ); ?>
 									<?php if ( $section_title ) : ?><h2><?php echo wp_kses_post( $section_title ); ?></h2><?php endif; ?>
 									<?php if ( $section_content ) : ?><?php echo lisun_lazy_content( $section_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php endif; ?>
+									<?php lisun_render_inline_related_products( get_sub_field( 'res-products2' ) ); ?>
 								<?php endwhile; ?>
 							<?php endif; ?>
 							<div class="detail_tags"><?php the_tags( $single_application_is_zh ? '标签：' : 'Tags：', ' , ', '' ); ?></div>
 						</div>
-						<?php lisun_render_inline_related_products( $application_product_ids ); ?>
 					</div>
 
 					<?php foreach ( $application_related_tabs as $application_related_tab ) : ?>

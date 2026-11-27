@@ -223,18 +223,6 @@
 	background: transparent;
 	box-sizing: border-box;
 }
-.application_info .inline-related-products h2,
-.standards_info .inline-related-products h2 {
-	display: block !important;
-	float: none !important;
-	clear: both;
-	width: 100% !important;
-	margin: 0 0 16px;
-	color: #222;
-	font-size: 18px;
-	font-weight: 600;
-	line-height: 1.4;
-}
 .application_info .inline-related-products-grid,
 .standards_info .inline-related-products-grid {
 	display: grid;

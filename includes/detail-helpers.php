@@ -519,24 +519,23 @@ if ( ! function_exists( 'lisun_render_related_tab_panel' ) ) {
 }
 
 if ( ! function_exists( 'lisun_render_inline_related_products' ) ) {
-	/** Render products as part of the article flow, directly below its body. */
+	/** Render a module's selected products directly after that module's body. */
 	function lisun_render_inline_related_products( $product_ids ) {
 		$product_ids = lisun_normalize_related_ids( $product_ids );
 		if ( ! $product_ids ) {
 			return;
 		}
 		?>
-		<section class="inline-related-products" aria-label="<?php echo esc_attr( lisun_theme_text( 'Related Products' ) ); ?>">
-			<h2><?php echo esc_html( lisun_theme_text( 'Related Products' ) ); ?></h2>
+		<div class="inline-related-products">
 			<div class="inline-related-products-grid">
 				<?php foreach ( $product_ids as $product_id ) : ?>
 					<a class="inline-related-product" href="<?php echo esc_url( get_permalink( $product_id ) ); ?>">
 						<img src="<?php echo esc_url( lisun_render_related_image( $product_id ) ); ?>" alt="<?php echo esc_attr( get_the_title( $product_id ) ); ?>" width="400" height="400" loading="lazy" decoding="async">
-						<span><?php echo esc_html( get_the_title( $product_id ) ); ?></span>
+						<span><?php echo esc_html( trim( get_field( 'product-no', $product_id ) . ' ' . get_the_title( $product_id ) ) ); ?></span>
 					</a>
 				<?php endforeach; ?>
 			</div>
-		</section>
+		</div>
 		<?php
 	}
 }
