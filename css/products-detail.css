@@ -2018,3 +2018,44 @@
             font-size: 13px !important;
             line-height: 18.2px !important;
         }
+
+/* The product detail layout is frozen to production. WPForms markup differs
+ * between the test and production plugin builds, so normalize only this form. */
+.product_info .message_form .wpforms-form input:not([type="hidden"]),
+.product_info .message_form .wpforms-form button.wpforms-submit {
+    font-size: 13px !important;
+}
+.product_info .message_form .wpforms-field-captcha {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin-bottom: 18px !important;
+}
+.product_info .message_form .wpforms-field-captcha .wpforms-captcha-math {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+}
+.product_info .message_form .wpforms-field-captcha .wpforms-captcha-math input,
+.product_info .message_form .wpforms-field-captcha .wpforms-submit-container,
+.product_info .message_form .wpforms-field-captcha button.wpforms-submit {
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    line-height: 30px !important;
+}
+@media (min-width: 768px) and (max-width: 970px) {
+    .product_info .message_form .wpforms-field-captcha :is(.wpforms-captcha-equation, .wpforms-captcha-math span),
+    .product_info .message_form .wpforms-field-captcha button.wpforms-submit {
+        font-size: 12px !important;
+    }
+}

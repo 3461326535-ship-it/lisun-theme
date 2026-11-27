@@ -9,16 +9,14 @@ $contact_weixin = is_array( $contact_weixin ) ? $contact_weixin : array();
 $contact_qq = (string) get_field( 'qq', 425 );
 
 // Match the Chinese production contact block when legacy ACF fields are empty.
-if ( $is_zh_contact ) {
-    if ( empty( $contact_weixin['wechat_text2'] ) ) {
-        $contact_weixin['wechat_text2'] = '18917996096';
-    }
-    if ( empty( $contact_weixin['wechat2'] ) ) {
-        $contact_weixin['wechat2'] = '/wp-content/uploads/2026/04/国内业务员微信二维码-Rachel.jpg';
-    }
-    if ( '' === $contact_qq ) {
-        $contact_qq = '3403366755';
-    }
+if ( empty( $contact_weixin['wechat_text2'] ) ) {
+    $contact_weixin['wechat_text2'] = $is_zh_contact ? '18917996096' : '+8618117273997';
+}
+if ( empty( $contact_weixin['wechat2'] ) ) {
+    $contact_weixin['wechat2'] = '/wp-content/uploads/2026/04/国内业务员微信二维码-Rachel.jpg';
+}
+if ( $is_zh_contact && '' === $contact_qq ) {
+    $contact_qq = '3403366755';
 }
 ?>
 <!doctype html>
@@ -35,7 +33,7 @@ if ( $is_zh_contact ) {
     <meta name="description" content="<?php echo get_field('description');?>">
     <meta name="keywords" content="<?php echo get_field('keywords');?>">
 	<?php // 2026-11-16 12:01 CST: Refresh only the Chinese contact CSS URL; retain the established English cache key and output. ?>
-	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261116-contact-tablet-messaging2' ) ); ?>" type="text/css" media="all" />
+	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'contact.css', $is_zh_contact ? '20261116-zh-tablet-messaging1' : '20261127-production-parity3' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php echo wp_head();?>
 	<style>
@@ -170,36 +168,8 @@ div.wpforms-container-full .wpforms-form .wpforms-field-captcha .wpforms-error{
 	</style>
 	<?php if ( ! $is_zh_contact ) : ?>
 	<style>
-	/* 2026-11-11 15:47 CST: Keep the English mobile captcha input and submit button on one aligned row, including 320px screens. */
 	@media only screen and (max-width: 768px) {
-		.formwrap .wpforms-form {
-			position: relative !important;
-		}
-		.formwrap .wpforms-field-captcha .wpforms-captcha-math input {
-			width: 70px !important;
-			max-width: 70px !important;
-			height: 38px !important;
-		}
-		.formwrap div.wpforms-container-full .wpforms-form .wpforms-submit-container {
-			position: absolute !important;
-			right: 0 !important;
-			bottom: 4px !important;
-			float: none !important;
-			clear: none !important;
-			width: 98px !important;
-			height: 38px !important;
-			padding: 0 !important;
-			margin: 0 !important;
-			text-align: right !important;
-		}
-		.formwrap div.wpforms-container-full .wpforms-form .wpforms-submit-container button.wpforms-submit {
-			position: static !important;
-			top: auto !important;
-			width: 98px !important;
-			height: 38px !important;
-			line-height: 38px !important;
-			margin: 0 !important;
-		}
+		.formwrap .wpforms-layout-column-50 { width: 100% !important; }
 	}
 	</style>
 	<?php endif; ?>
