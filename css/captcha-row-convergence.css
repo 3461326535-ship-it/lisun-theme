@@ -117,8 +117,13 @@ html body :is(.left_wrap.sidebar .message_form, .case-sticky-sidebar) :is(#wpfor
 }
 
 /* Product detail did not change layout. Keep its original production contract
- * instead of forcing the archive component onto it: nested one-row structure,
+ * instead of forcing the archive component onto it: 105px message field,
+ * nested one-row structure,
  * 80×30 controls, 18px above (textarea margin) and 18px below the row. */
+html body .product_info .message_form :is(#wpforms-9600, #wpforms-8855) form:is(#wpforms-form-9600, #wpforms-form-8855) textarea {
+    height: 105px !important;
+    min-height: 105px !important;
+}
 html body .product_info .message_form :is(#wpforms-9600, #wpforms-8855) form:is(#wpforms-form-9600, #wpforms-form-8855) .wpforms-field-captcha.wpforms-field {
     display: flex !important;
     flex-flow: row nowrap !important;
