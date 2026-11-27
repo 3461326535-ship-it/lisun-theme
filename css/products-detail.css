@@ -2074,4 +2074,36 @@ html body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpfo
     .product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
         font-size: 12px !important;
     }
+    html:lang(zh) .product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
+        font-size: 10px !important;
+        line-height: 34px !important;
+    }
+}
+
+/* Frozen product-detail typography: retain the production values rather than
+   inheriting the redesigned editorial-detail component scale. */
+.product_info .saswp-g-review-panel .saswp-glg-review-body p {
+    font-size: 16px !important;
+    line-height: 25.6px !important;
+}
+html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form input:not([type="hidden"]),
+html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form button.wpforms-submit {
+    font-size: 12px !important;
+}
+html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
+    line-height: 34px !important;
+}
+@media (min-width: 414px) and (max-width: 1023px) {
+    .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+        font-size: 12px !important;
+    }
+}
+@media (max-width: 413px) {
+    .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+        font-size: 11px !important;
+    }
+    .product_info .right_col_scroll .rich_text :is(td, th) {
+        font-size: 12px !important;
+        line-height: 16.8px !important;
+    }
 }
