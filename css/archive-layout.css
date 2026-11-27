@@ -571,3 +571,7 @@ html:lang(zh) .left_right_wrap > .content_wrap > .right_wrap > .pagination > .na
     font-size: 13px;
     line-height: 23px;
 }
+html:lang(en) .standards_archive_info .archive_intro,
+html:lang(en) .standards_archive_info .archive_intro :is(p, li, span) {
+    letter-spacing: 0.2px;
+}
