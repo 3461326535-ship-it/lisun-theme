@@ -77,7 +77,8 @@ class CDP {
     })
   };
   const S = (m, p) => sess.raw(m, p);
-  await S('Page.enable'); await S('Runtime.enable');
+  await S('Page.enable'); await S('Runtime.enable'); await S('Network.enable');
+  await S('Network.setCacheDisabled', { cacheDisabled: true });
 
   const out = fs.createWriteStream(OUT, { flags: 'w' });
   let n = 0, fails = 0;

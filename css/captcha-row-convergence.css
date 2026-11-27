@@ -97,10 +97,7 @@ html body :is(.left_wrap.sidebar, .case-sticky-sidebar, .product_info .left_col_
 
 /* Legacy page styles target both the form ID and button ID with !important.
  * Match that specificity here so every archive/detail page gets the same box. */
-html body #wpforms-9600 :is(.wpforms-field-captcha, .captcha-submit-row) button#wpforms-submit-9600,
-html body #wpforms-9600 :is(.wpforms-field-captcha, .captcha-submit-row) button#wpforms-submit-8855,
-html body #wpforms-8855 :is(.wpforms-field-captcha, .captcha-submit-row) button#wpforms-submit-9600,
-html body #wpforms-8855 :is(.wpforms-field-captcha, .captcha-submit-row) button#wpforms-submit-8855 {
+html body :is(.left_wrap.sidebar .message_form, .case-sticky-sidebar, .product_info .left_col_sticky .message_form) :is(#wpforms-9600, #wpforms-8855) :is(.wpforms-field-captcha.wpforms-field, .captcha-submit-row) button:is(#wpforms-submit-9600, #wpforms-submit-8855) {
     display: flex !important;
     flex: 0 0 60px !important;
     align-items: center !important;
