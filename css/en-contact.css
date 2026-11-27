@@ -803,10 +803,9 @@ textarea {
 .address_info .content_wrap .list p.address {
     width: 100%;
 }
-.address_info .content_wrap .list:first-child p.address { width:100%;}
-/* Email addresses are longer than the legacy 50% metadata column. Give every
- * office email its own row so the link stays inside its icon/text container. */
-.address_info .content_wrap .list p.email { width:100%; overflow-wrap:anywhere;}
+.address_info .content_wrap .list:first-child p.address,
+.address_info .content_wrap .list:first-child p.email { width:100%; }
+.address_info .content_wrap .list p.email a { overflow-wrap:anywhere; }
 .address_info .content_wrap .list:first-child p.wechat, .address_info .content_wrap .list:first-child p.qq {
     display: block;
 }
