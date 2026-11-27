@@ -155,7 +155,7 @@ html body .product_info :is(#wpforms-9600, #wpforms-8855) .captcha-submit-row bu
 /* Product detail puts the row immediately above the content divider. Preserve
  * a modest rhythm instead of either the old large empty block or no breathing
  * room at all. */
-html body .product_info .message_form :is(#wpforms-9600, #wpforms-8855) .captcha-submit-row {
+html body .product_info .message_form :is(#wpforms-9600, #wpforms-8855) form:is(#wpforms-form-9600, #wpforms-form-8855) .captcha-submit-row {
     margin-top: 12px !important;
     margin-bottom: 18px !important;
 }
