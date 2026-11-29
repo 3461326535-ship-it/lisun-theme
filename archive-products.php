@@ -14,6 +14,7 @@ lisun_render_archive_page(
 		'heading'          => 'Products',
 		'document_title'   => 'LISUN is the Leader in Lighting and Electrical Test Instruments.',
 		'description'      => "LISUN's main products are LED Test Instruments, Goniophotometer, Integrating Sphere, Surge Generator, EMI Receiver, Environmental Chamber, IP Waterproof Tester, Dustproof Test Chamber, Temperature Chamber.",
+		'keywords'         => 'Goniophotometer, Integrating Sphere, Surge Generator, EMI Receiver, Environmental Chamber.',
 		// Keep the archive stylesheet cache-busted after the shared theme split;
 		// otherwise browsers can retain the pre-split 3.7KB archive-only CSS and
 		// render the navigation/logo without the production base rules.

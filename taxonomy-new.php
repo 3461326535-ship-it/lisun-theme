@@ -17,6 +17,7 @@
  <title> <?php  wp_title(''); ?></title>
 
     <meta name="description" content="<?php echo esc_attr(get_field('description', 'term_' . $term->term_id)); ?> <?php wp_title(''); ?>">
+    <meta name="keywords" content="<?php echo esc_attr(get_field('keywords', 'term_' . $term->term_id)); ?> <?php wp_title(''); ?>">
 
 <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'news.css', '20261022-theme-parity1' ) ); ?>" type="text/css" media="all" />
 

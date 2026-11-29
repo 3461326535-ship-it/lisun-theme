@@ -6,8 +6,9 @@
     <meta name="viewport" content="<?php echo esc_attr( $single_product_is_zh ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width, initial-scale=1' ); ?>">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
-    <title><?php if ( ! $single_product_is_zh && get_field('product-no') ) { echo esc_html(get_field('product-no')) . ' - '; } if (get_field('title')) { echo esc_html(get_field('title')); } else { wp_title(''); } echo " - " . esc_html(get_bloginfo('name')); ?></title>
+    <title><?php if (get_field('title')) { echo esc_html(get_field('title')); } else { wp_title(''); } echo " - " . esc_html(get_bloginfo('name')); ?></title>
     <meta name="description" content="<?php echo esc_attr(get_field('description')); ?>">
+    <meta name="keywords" content="<?php echo esc_attr(get_field('keywords')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'products-s.css', '20261022-2' ) ); ?>" type="text/css" media="all" />
     <?php // 2026-11-11 14:57 CST: Bust the product-detail stylesheet cache for captcha/submit top alignment. ?>
     <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261127-font-parity4" type="text/css" media="all" /> <?php // 2026-11-13 11:24 CST: Refresh English product-detail tablet SNS wrapping. ?>
