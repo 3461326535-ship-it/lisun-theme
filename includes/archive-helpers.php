@@ -122,50 +122,67 @@ function lisun_render_archive_page( $args ) {
 		$archive_intro = ( 'zh' === lisun_theme_language() && null !== $args['intro_zh'] )
 			? $args['intro_zh']
 			: $args['intro'];
-		?>
-<!doctype html>
-		<html lang="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'zh-cmn-Hans' : 'en' ); ?>">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
-	<link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
-	<title><?php if ( $args['document_title_exact'] && $args['document_title'] ) : ?><?php echo esc_html( $args['document_title'] ); ?><?php elseif ( 'zh' === lisun_theme_language() ) : ?><?php wp_title( '' ); ?> - <?php echo esc_html( get_bloginfo( 'name' ) ); ?><?php else : ?><?php echo esc_html( $args['document_title'] ); ?> <?php wp_title( '' ); ?><?php endif; ?></title>
-	<?php
-	$description_content = trim( $args['description'] . ( $args['append_description_context'] ? ' ' . ( $args['description_suffix'] ? $args['description_suffix'] : wp_title( '', false ) ) : '' ) );
-	$keywords_content    = trim( $args['keywords'] . ( $args['append_keywords_context'] ? ' ' . ( $args['keywords_suffix'] ? $args['keywords_suffix'] : wp_title( '', false ) ) : '' ) );
-	?>
-	<?php if ( 'zh' !== lisun_theme_language() && $args['keywords'] ) : ?>
-		<meta name="keywords" content="<?php echo esc_attr( $keywords_content ); ?>">
-	<?php endif; ?>
-	<meta name="description" content="<?php echo esc_attr( $description_content ); ?>">
-	<?php if ( 'zh' === lisun_theme_language() && $args['keywords'] ) : ?>
-		<meta name="keywords" content="<?php echo esc_attr( $keywords_content ); ?>">
-	<?php endif; ?>
-	<?php if ( $args['base_stylesheet'] ) : ?>
-		<link rel="stylesheet" href="<?php echo esc_url( $args['base_stylesheet'] ); ?>" media="all">
-	<?php endif; ?>
-	<?php if ( $args['stylesheet'] ) : ?>
-		<?php
-		$archive_stylesheet_path  = (string) $args['stylesheet'];
-		$archive_stylesheet_name  = basename( (string) parse_url( $archive_stylesheet_path, PHP_URL_PATH ) );
-		$archive_stylesheet_query = (string) parse_url( $archive_stylesheet_path, PHP_URL_QUERY );
-		// The archive CSS files are deployed independently of WordPress' page
-		// cache.  When no explicit query is supplied, use the active theme file
-		// mtime so browsers cannot keep the pre-split legacy stylesheet.
-		if ( '' === $archive_stylesheet_query ) {
-			$archive_asset_name = ( 'zh' === lisun_theme_language() ) ? $archive_stylesheet_name : 'en-' . $archive_stylesheet_name;
-			$archive_asset_path = get_theme_file_path( 'css/' . $archive_asset_name );
-			$archive_stylesheet_query = file_exists( $archive_asset_path ) ? 'v' . filemtime( $archive_asset_path ) : '20261023-archive-css1';
+		$is_zh               = ( 'zh' === lisun_theme_language() );
+		$html_lang           = $is_zh ? 'zh-cmn-Hans' : 'en';
+		$description_content = trim( $args['description'] . ( $args['append_description_context'] ? ' ' . ( $args['description_suffix'] ? $args['description_suffix'] : wp_title( '', false ) ) : '' ) );
+		$keywords_content    = trim( $args['keywords'] . ( $args['append_keywords_context'] ? ' ' . ( $args['keywords_suffix'] ? $args['keywords_suffix'] : wp_title( '', false ) ) : '' ) );
+		if ( $args['document_title_exact'] && $args['document_title'] ) {
+			$document_title = $args['document_title'];
+		} elseif ( $is_zh ) {
+			$document_title = trim( wp_title( '', false ) . ' - ' . get_bloginfo( 'name' ) );
+		} else {
+			$document_title = trim( $args['document_title'] . ' ' . wp_title( '', false ) );
+		}
+
+		$archive_stylesheet_url = '';
+		if ( $args['stylesheet'] ) {
+			$archive_stylesheet_path  = (string) $args['stylesheet'];
+			$archive_stylesheet_name  = basename( (string) parse_url( $archive_stylesheet_path, PHP_URL_PATH ) );
+			$archive_stylesheet_query = (string) parse_url( $archive_stylesheet_path, PHP_URL_QUERY );
+			// When no explicit query is supplied, use the active theme file mtime.
+			if ( '' === $archive_stylesheet_query ) {
+				$archive_asset_name      = $is_zh ? $archive_stylesheet_name : 'en-' . $archive_stylesheet_name;
+				$archive_asset_path      = get_theme_file_path( 'css/' . $archive_asset_name );
+				$archive_stylesheet_query = file_exists( $archive_asset_path ) ? 'v' . filemtime( $archive_asset_path ) : '20261023-archive-css1';
+			}
+			$archive_stylesheet_url = lisun_theme_css_url( $archive_stylesheet_name, $archive_stylesheet_query );
 		}
 		?>
-		<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( $archive_stylesheet_name, $archive_stylesheet_query ) ); ?>" media="all">
-	<?php endif; ?>
-	<?php if ( $args['post_stylesheet'] ) : ?>
-		<link rel="stylesheet" href="<?php echo esc_url( $args['post_stylesheet'] ); ?>" media="all">
-	<?php endif; ?>
-	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
-	<?php wp_head(); ?>
+<!doctype html>
+
+<html lang="<?php echo esc_attr( $html_lang ); ?>">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+
+    <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
+
+    <title><?php echo esc_html( $document_title ); ?></title>
+
+<?php if ( ! $is_zh && $args['keywords'] ) : ?>
+    <meta name="keywords" content="<?php echo esc_attr( $keywords_content ); ?>">
+<?php endif; ?>
+    <meta name="description" content="<?php echo esc_attr( $description_content ); ?>">
+<?php if ( $is_zh && $args['keywords'] ) : ?>
+    <meta name="keywords" content="<?php echo esc_attr( $keywords_content ); ?>">
+<?php endif; ?>
+<?php if ( $args['base_stylesheet'] ) : ?>
+    <link rel="stylesheet" href="<?php echo esc_url( $args['base_stylesheet'] ); ?>" media="all">
+<?php endif; ?>
+<?php if ( $archive_stylesheet_url ) : ?>
+    <link rel="stylesheet" href="<?php echo esc_url( $archive_stylesheet_url ); ?>" media="all">
+<?php endif; ?>
+<?php if ( $args['post_stylesheet'] ) : ?>
+    <link rel="stylesheet" href="<?php echo esc_url( $args['post_stylesheet'] ); ?>" media="all">
+<?php endif; ?>
+    <script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
+
+<?php wp_head(); ?>
 </head>
 <body>
 	<?php require get_template_directory() . '/nav.php'; ?>
