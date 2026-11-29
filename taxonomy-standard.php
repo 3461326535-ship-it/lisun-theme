@@ -9,8 +9,12 @@ $term         = get_queried_object();
 $term_id      = isset( $term->term_id ) ? (int) $term->term_id : 0;
 $description  = $term_id ? get_field( 'description', 'term_' . $term_id ) : '';
 $archive_text = $term_id ? get_field( 'archieve_description', 'term_' . $term_id ) : '';
-$seo_title    = $term_id ? get_field( 'title', 'term_' . $term_id ) : '';
-$keywords     = $term_id ? get_field( 'keywords', 'term_' . $term_id ) : '';
+$raw_seo_title = $term_id ? get_field( 'title', 'term_' . $term_id ) : '';
+$is_zh         = ( 'zh' === lisun_theme_language() );
+$seo_title     = $is_zh
+	? trim( ( $raw_seo_title ? $raw_seo_title : wp_title( '', false ) ) . ' - ' . get_bloginfo( 'name' ) )
+	: $raw_seo_title;
+$keywords      = $term_id ? get_field( 'keywords', 'term_' . $term_id ) : '';
 
 lisun_render_archive_page(
 	array(
@@ -19,8 +23,10 @@ lisun_render_archive_page(
 		'document_title_exact'    => (bool) $seo_title,
 		'description'             => $description,
 		'description_suffix'      => $seo_title,
+		'append_description_context' => ! $is_zh,
 		'keywords'                => $keywords,
 		'keywords_suffix'         => $seo_title,
+		'append_keywords_context' => ! $is_zh,
 		'base_stylesheet'         => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-convergence1',
 		// 2026-11-11 11:56 CST: Give the English standards taxonomy its isolated form-alignment hook and cache key.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.

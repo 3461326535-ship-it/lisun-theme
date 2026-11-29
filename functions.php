@@ -91,6 +91,13 @@ add_filter( 'wp_resource_hints', 'remove_dns_prefetch', 10, 2 );
 
 add_filter( 'rank_math/sitemap/enable_caching', '__return_false');
 
+// Chinese templates already emit their authored ACF description before
+// wp_head(). Suppress Rank Math's second meta-description tag while retaining
+// its Open Graph/Twitter output and the staging robots policy.
+add_filter( 'rank_math/frontend/description', function ( $description ) {
+	return ( function_exists( 'lisun_theme_language' ) && 'zh' === lisun_theme_language() ) ? '' : $description;
+} );
+
 add_filter('xmlrpc_enabled', '__return_false');
 require_once get_template_directory() . '/includes/class-optimised-page-speed.php';
 
