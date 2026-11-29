@@ -16,11 +16,19 @@ Checked: document title, meta description, meta keywords, robots, canonical, pre
 - Restored Chinese taxonomy title/description/keywords behavior from the legacy Chinese templates.
 - Suppressed the duplicate Rank Math meta-description on Chinese pages while keeping Open Graph/Twitter output.
 - Added `NewsArticle` for News details and `TechArticle` for Cases, Applications and Standards details; Product/Video/FAQ and archive ItemList schema remain intact.
+- Restored the production archive-head contracts: English uses `title → keywords → description`, Chinese uses `title → description → keywords`; the shared viewport matches production and Chinese archive pages use `lang="zh-cmn-Hans"`.
+
+## Structural classification
+
+- Deliberate theme differences remain on redesigned archives: the test theme splits the legacy monolithic stylesheet into shared/detail/archive assets and adds custom JSON-LD. Removing those nodes merely to match the production node count would break the approved redesign or remove structured data.
+- Environment/plugin differences remain: WordPress, Rank Math and WPForms versions/configuration add core/plugin assets and metadata. Test `noindex` causes Rank Math to omit canonical and pagination links.
+- Production itself has defects which were not copied: the Chinese Applications archive emits invalid `<title1>` markup, and several production routes have incomplete canonical/robots output. Production was treated as read-only.
+- The Chinese standard-taxonomy audit path returns a genuine 404 on both sites and is recorded as an invalid representative route rather than a template failure.
 
 ## Final verification
 
 - 45/45 routes fetched successfully; no audit errors.
-- 45/45 have exactly one `<title>` and no duplicate meta description.
+- 45/45 have exactly one `<title>` and exactly one meta description; no duplicate title or description remains.
 - All valid content templates have keywords. The only routes without keywords are the same exceptional/non-content routes as production: English Thank-you/Search/404 and Chinese Search/404. The sampled Chinese standard taxonomy URL is a real 404 and is not counted as a content-template failure.
 - 45/45 retain Open Graph, Twitter Card and JSON-LD output.
 - Both test sites intentionally remain `nofollow, noindex` on all sampled routes. Consequently Rank Math suppresses canonical and pagination prev/next on the test environments. This staging indexing policy was not changed; it must be switched only as part of an explicitly approved production launch/configuration action.
