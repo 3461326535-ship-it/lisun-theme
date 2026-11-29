@@ -124,16 +124,23 @@ function lisun_render_archive_page( $args ) {
 			: $args['intro'];
 		?>
 <!doctype html>
-		<html lang="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'zh-CN' : 'en' ); ?>">
+		<html lang="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'zh-cmn-Hans' : 'en' ); ?>">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="<?php echo esc_attr( 'zh' === lisun_theme_language() ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width, initial-scale=1' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
 	<link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
 	<title><?php if ( $args['document_title_exact'] && $args['document_title'] ) : ?><?php echo esc_html( $args['document_title'] ); ?><?php elseif ( 'zh' === lisun_theme_language() ) : ?><?php wp_title( '' ); ?> - <?php echo esc_html( get_bloginfo( 'name' ) ); ?><?php else : ?><?php echo esc_html( $args['document_title'] ); ?> <?php wp_title( '' ); ?><?php endif; ?></title>
-	<meta name="description" content="<?php echo esc_attr( trim( $args['description'] . ( $args['append_description_context'] ? ' ' . ( $args['description_suffix'] ? $args['description_suffix'] : wp_title( '', false ) ) : '' ) ) ); ?>">
-	<?php if ( $args['keywords'] ) : ?>
-		<meta name="keywords" content="<?php echo esc_attr( trim( $args['keywords'] . ( $args['append_keywords_context'] ? ' ' . ( $args['keywords_suffix'] ? $args['keywords_suffix'] : wp_title( '', false ) ) : '' ) ) ); ?>">
+	<?php
+	$description_content = trim( $args['description'] . ( $args['append_description_context'] ? ' ' . ( $args['description_suffix'] ? $args['description_suffix'] : wp_title( '', false ) ) : '' ) );
+	$keywords_content    = trim( $args['keywords'] . ( $args['append_keywords_context'] ? ' ' . ( $args['keywords_suffix'] ? $args['keywords_suffix'] : wp_title( '', false ) ) : '' ) );
+	?>
+	<?php if ( 'zh' !== lisun_theme_language() && $args['keywords'] ) : ?>
+		<meta name="keywords" content="<?php echo esc_attr( $keywords_content ); ?>">
+	<?php endif; ?>
+	<meta name="description" content="<?php echo esc_attr( $description_content ); ?>">
+	<?php if ( 'zh' === lisun_theme_language() && $args['keywords'] ) : ?>
+		<meta name="keywords" content="<?php echo esc_attr( $keywords_content ); ?>">
 	<?php endif; ?>
 	<?php if ( $args['base_stylesheet'] ) : ?>
 		<link rel="stylesheet" href="<?php echo esc_url( $args['base_stylesheet'] ); ?>" media="all">
