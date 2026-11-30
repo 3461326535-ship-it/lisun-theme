@@ -25,6 +25,16 @@ Checked: document title, meta description, meta keywords, robots, canonical, pre
 - Production itself has defects which were not copied: the Chinese Applications archive emits invalid `<title1>` markup, and several production routes have incomplete canonical/robots output. Production was treated as read-only.
 - The Chinese standard-taxonomy audit path returns a genuine 404 on both sites and is recorded as an invalid representative route rather than a template failure.
 
+## 2023 theme source alignment
+
+The English title/description/keywords source logic was additionally checked against `20231217TB修复老表单和WEBP最后版本_CnsFh.tar.gz` and aligned as follows:
+
+- Product taxonomy: ACF term `title` first, falling back to `wp_title`; description and keywords are the raw ACF term values with no appended archive title.
+- Application and Standard taxonomies: ACF term title first, fallback to `wp_title`, then site name; description and keywords remain raw ACF values.
+- News taxonomy: ACF term title first; the historical concatenation behavior for description/keywords is retained exactly.
+- English Products, Applications, Standards, Cases and News archives retain their 2023 fixed copy and punctuation, without later-added title suffixes in description/keywords.
+- English homepage and all detail/static templates retain their 2023 ACF field sources. The Chinese site keeps its established Chinese-theme behavior rather than inheriting English fixed archive copy.
+
 ## Final verification
 
 - 45/45 routes fetched successfully; no audit errors.
