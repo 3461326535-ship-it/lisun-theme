@@ -755,12 +755,12 @@
                 "tagId": "240",
                 "name": "Consent – Cookie settings + withdrawal",
                 "type": "html",
-                "notes": "Always-visible Cookie settings link reopens the Zaraz consent panel (withdraw as easy as give, GDPR Art. 7(3)). On withdrawal revokes fbq and reloads if UET/Metrica were loaded.",
+                "notes": "Footer Cookie settings link reopens the Zaraz consent panel. Floating link creation removed; withdrawal behavior remains unchanged.",
                 "parameter": [
                     {
                         "type": "TEMPLATE",
                         "key": "html",
-                        "value": "<script>\n(function () {\n  if (window.__lisunCookieLink) return;\n  window.__lisunCookieLink = true;\n  var ANALYTICS = 'uzbE', ADVERTISING = 'Encx';\n\n  function openPrefs(e) {\n    if (e) e.preventDefault();\n    if (window.zaraz && zaraz.consent) zaraz.consent.modal = true;\n  }\n\n  // Any link on the site with href=\"#cookie-settings\" or class \"lisun-cookie-settings\" reopens the consent panel\n  document.addEventListener('click', function (e) {\n    var a = e.target && e.target.closest && e.target.closest('a[href=\"#cookie-settings\"], .lisun-cookie-settings');\n    if (a) openPrefs(e);\n  });\n\n  // Floating \"Cookie settings\" link, always visible, so withdrawing is as easy as giving consent (GDPR Art. 7(3))\n  function addLink() {\n    if (document.querySelector('.lisun-cookie-settings')) return;\n    var a = document.createElement('a');\n    a.href = '#cookie-settings';\n    a.className = 'lisun-cookie-settings';\n    a.textContent = 'Cookie settings';\n    a.setAttribute('aria-label', 'Open cookie settings to change or withdraw consent');\n    a.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#fff;color:#0b2545;border:1px solid #cbd5e1;border-radius:16px;padding:5px 12px;font:13px/1.2 Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.12);text-decoration:none';\n    document.body.appendChild(a);\n  }\n  if (document.body) addLink(); else document.addEventListener('DOMContentLoaded', addLink);\n\n  // On withdrawal: stop Meta immediately; reload so already-loaded UET / Metrica scripts stop running.\n  // Google tags + UET consent are updated by the Consent Mode template (Consent – Update – Zaraz).\n  document.addEventListener('zarazConsentChoicesUpdated', function () {\n    var ads = zaraz.consent.get(ADVERTISING) === true;\n    var an = zaraz.consent.get(ANALYTICS) === true;\n    if (!ads && typeof window.fbq === 'function') fbq('consent', 'revoke');\n    if ((!ads && window.__lisunUetLoaded) || (!an && window.__lisunYmInit)) {\n      setTimeout(function () { location.reload(); }, 400);\n    }\n  });\n})();\n</script>\n"
+                        "value": "<script>\n(function () {\n  if (window.__lisunCookieLink) return;\n  window.__lisunCookieLink = true;\n  var ANALYTICS = 'uzbE', ADVERTISING = 'Encx';\n\n  function openPrefs(e) {\n    if (e) e.preventDefault();\n    if (window.zaraz && zaraz.consent) zaraz.consent.modal = true;\n  }\n\n  // Any link on the site with href=\"#cookie-settings\" or class \"lisun-cookie-settings\" reopens the consent panel\n  document.addEventListener('click', function (e) {\n    var a = e.target && e.target.closest && e.target.closest('a[href=\"#cookie-settings\"], .lisun-cookie-settings');\n    if (a) openPrefs(e);\n  });\n\n\n  // On withdrawal: stop Meta immediately; reload so already-loaded UET / Metrica scripts stop running.\n  // Google tags + UET consent are updated by the Consent Mode template (Consent – Update – Zaraz).\n  document.addEventListener('zarazConsentChoicesUpdated', function () {\n    var ads = zaraz.consent.get(ADVERTISING) === true;\n    var an = zaraz.consent.get(ANALYTICS) === true;\n    if (!ads && typeof window.fbq === 'function') fbq('consent', 'revoke');\n    if ((!ads && window.__lisunUetLoaded) || (!an && window.__lisunYmInit)) {\n      setTimeout(function () { location.reload(); }, 400);\n    }\n  });\n})();\n</script>\n"
                     },
                     {
                         "type": "BOOLEAN",
@@ -773,7 +773,6 @@
                     "2147479553"
                 ],
                 "tagFiringOption": "ONCE_PER_LOAD",
-                "paused": true,
                 "consentSettings": {
                     "consentStatus": "NOT_NEEDED"
                 }
