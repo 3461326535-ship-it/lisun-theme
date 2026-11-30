@@ -27,7 +27,7 @@ lisun_render_archive_page(
 		'base_stylesheet'  => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-convergence1',
 		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
-		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261124-en-card-rhythm2' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
+		'post_stylesheet'  => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261130-font-parity1' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
 		'script'           => '/wp-content/themes/lisun/js/products.js',
 		'wrapper_class'    => 'product_info',
 		'post_type'       => 'products',

@@ -575,3 +575,12 @@ html:lang(en) .standards_archive_info .archive_intro,
 html:lang(en) .standards_archive_info .archive_intro :is(p, li, span) {
     letter-spacing: 0.2px;
 }
+
+/* English product taxonomy/archive production renders its introductory copy at
+   14px/28px. Keep this page-family override separate: application and standard
+   archive descriptions retain their own production-matched typography. */
+html:lang(en) .left_right_wrap.product_info > .content_wrap > .archive_intro,
+html:lang(en) .left_right_wrap.product_info > .content_wrap > .archive_intro :is(p, li, span) {
+    font-size: 14px !important;
+    line-height: 28px !important;
+}
