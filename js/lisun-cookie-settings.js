@@ -8,6 +8,23 @@
 
     var analyticsConsent = 'uzbE';
     var advertisingConsent = 'Encx';
+    var footerLink = document.querySelector('.copyright .lisun-cookie-settings');
+
+    function consentApiIsReady() {
+        return !!(window.zaraz && window.zaraz.consent && window.zaraz.consent.APIReady);
+    }
+
+    function showFooterLink() {
+        if (footerLink && consentApiIsReady()) {
+            footerLink.style.display = '';
+        }
+    }
+
+    if (consentApiIsReady()) {
+        showFooterLink();
+    } else {
+        document.addEventListener('zarazConsentAPIReady', showFooterLink, { once: true });
+    }
 
     document.addEventListener('click', function (event) {
         var link = event.target && event.target.closest && event.target.closest('a[href="#cookie-settings"], .lisun-cookie-settings');
