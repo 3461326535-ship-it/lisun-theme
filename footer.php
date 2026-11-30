@@ -82,7 +82,7 @@
                 <a class="footer-beian" href="https://beian.miit.gov.cn" rel="nofollow" target="_blank"><img src="/wp-content/themes/lisun/img/huizhang.png" alt=""> <span>沪ICP备12017902号-2</span></a>
             </div>
         <?php endif; ?>
-        <p class="copyright"><?php if ( $footer_is_zh ) : ?>© 2003-2022 上海力汕 版权所有 <?php else : ?>&copy; 2003-<?php echo date('Y'); ?>&nbspLISUN&nbsp;&nbsp;|&nbsp;&nbsp;<a style="color: #ffffff;" href="https://blog.lisungroup.com/" target="_blank">&nbsp;Blog&nbsp;</a> | <a style="color: #ffffff;" href="/privacy-policy.html" target="_blank">&nbsp;&nbsp;Privacy</a><?php endif; ?></p>
+        <p class="copyright"><?php if ( $footer_is_zh ) : ?>© 2003-2022 上海力汕 版权所有 <?php else : ?>&copy; 2003-<?php echo date('Y'); ?>&nbspLISUN&nbsp;&nbsp;|&nbsp;&nbsp;<a class="lisun-cookie-settings" style="color: #ffffff;" href="#cookie-settings" aria-label="Open cookie settings to change or withdraw consent">&nbsp;Cookie settings&nbsp;</a> | <a style="color: #ffffff;" href="/privacy-policy.html" target="_blank">&nbsp;&nbsp;Privacy</a><?php endif; ?></p>
         <div class="clearfix"></div>
     </div>
 </div>
@@ -94,7 +94,8 @@
 <script>window.dataLayer = window.dataLayer || [];</script>
 <script src="/wp-content/themes/lisun/js/lisun-attribution-consent.js?v=1"></script>
 <?php if ( ! $footer_is_zh ) : ?>
-<!-- 2026-11-16 17:42 CST: Chinese production does not start the active GTM container; keep GTM on English only so its Tawk and cookie-settings Custom HTML tags are never requested or created on Chinese pages. -->
+<script src="/wp-content/themes/lisun/js/lisun-cookie-settings.js?v=20261130-footer1"></script>
+<!-- 2026-11-16 17:42 CST: Chinese production does not start the active GTM container; keep GTM on English only. -->
 <!-- Google Tag Manager (GTM-KN5GCNW) -->
 <script>
 (function(w,d,s,l,i){
