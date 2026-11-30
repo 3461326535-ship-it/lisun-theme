@@ -94,7 +94,7 @@
 <script>window.dataLayer = window.dataLayer || [];</script>
 <script src="/wp-content/themes/lisun/js/lisun-attribution-consent.js?v=1"></script>
 <?php if ( ! $footer_is_zh ) : ?>
-<script src="/wp-content/themes/lisun/js/lisun-cookie-settings.js?v=20261130-footer1"></script>
+<script src="/wp-content/themes/lisun/js/lisun-cookie-settings.js?v=20261130-footer2"></script>
 <!-- 2026-11-16 17:42 CST: Chinese production does not start the active GTM container; keep GTM on English only. -->
 <!-- Google Tag Manager (GTM-KN5GCNW) -->
 <script>

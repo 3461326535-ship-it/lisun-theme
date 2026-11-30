@@ -1,10 +1,10 @@
 (function () {
     'use strict';
 
-    if (window.__lisunCookieLink) {
+    if (window.__lisunCookieFooterLink) {
         return;
     }
-    window.__lisunCookieLink = true;
+    window.__lisunCookieFooterLink = true;
 
     var analyticsConsent = 'uzbE';
     var advertisingConsent = 'Encx';
@@ -16,8 +16,17 @@
         }
 
         event.preventDefault();
-        if (window.zaraz && window.zaraz.consent) {
-            window.zaraz.consent.modal = true;
+
+        function openPreferences() {
+            if (window.zaraz && window.zaraz.consent) {
+                window.zaraz.consent.modal = true;
+                return true;
+            }
+            return false;
+        }
+
+        if (!openPreferences()) {
+            document.addEventListener('zarazConsentAPIReady', openPreferences, { once: true });
         }
     });
 
