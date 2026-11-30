@@ -1,0 +1,19 @@
+@charset "UTF-8";
+/*
+ * WPForms placeholder typography contract.
+ *
+ * Product-detail forms are the visual baseline on both sites: their rendered
+ * placeholders are 13px at desktop, tablet and mobile widths. Keep every
+ * WPForms placeholder on that same scale without changing the field's own
+ * font size, dimensions, padding or page-family layout.
+ */
+html body #wpforms-9600#wpforms-9600 form.wpforms-form input::placeholder,
+html body #wpforms-9600#wpforms-9600 form.wpforms-form textarea::placeholder,
+html body #wpforms-8855#wpforms-8855 form.wpforms-form input::placeholder,
+html body #wpforms-8855#wpforms-8855 form.wpforms-form textarea::placeholder,
+html body .wpforms-container input::placeholder,
+html body .wpforms-container textarea::placeholder,
+html body form.wpforms-form input::placeholder,
+html body form.wpforms-form textarea::placeholder {
+    font-size: 13px !important;
+}

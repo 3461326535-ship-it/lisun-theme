@@ -188,6 +188,20 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 }, 1000 );
 
+// Keep placeholder typography identical to the 13px product-detail baseline on
+// every page that renders WPForms. This changes only ::placeholder text; each
+// page family retains its existing field dimensions, padding and input value size.
+add_action( 'wp_enqueue_scripts', function () {
+	$path = get_theme_file_path( 'css/wpforms-placeholder-unify.css' );
+	wp_enqueue_style(
+		'lisun-wpforms-placeholder-unified',
+		get_theme_file_uri( 'css/wpforms-placeholder-unify.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 1001 );
+
 // 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
 // plugin styles there while keeping them available on the pages that use them.
 add_action( 'wp_enqueue_scripts', function () {
