@@ -1,23 +1,71 @@
 @charset "UTF-8";
 /*
- * WPForms placeholder typography contract.
+ * WPForms control typography parity with production.
  *
- * Product-detail forms are the visual baseline on both sites: their rendered
- * fields and placeholders are 13px at desktop, tablet and mobile widths.
- * Keep every WPForms text control on that same scale without changing field
- * dimensions, padding or page-family layout.
+ * Measured live (Chrome, 1280/768/400), production renders the narrow enquiry
+ * form at three different sizes depending on the page family, so a single
+ * global size can only ever be wrong somewhere:
+ *
+ *   English: product detail + archives 13px, application/standard/case/news
+ *            detail, catalog, privacy, search 14px, contact 13px.
+ *   Chinese: product family and the cases archive 12px, everything else 14px.
+ *
+ * Only font-size is set. Control dimensions, padding, line-height and layout
+ * are untouched.
  */
-html body #wpforms-9600#wpforms-9600 form.wpforms-form input,
-html body #wpforms-9600#wpforms-9600 form.wpforms-form textarea,
-html body #wpforms-8855#wpforms-8855 form.wpforms-form input,
-html body #wpforms-8855#wpforms-8855 form.wpforms-form textarea,
-html body #wpforms-9600#wpforms-9600 form.wpforms-form input::placeholder,
-html body #wpforms-9600#wpforms-9600 form.wpforms-form textarea::placeholder,
-html body #wpforms-8855#wpforms-8855 form.wpforms-form input::placeholder,
-html body #wpforms-8855#wpforms-8855 form.wpforms-form textarea::placeholder,
-html body .wpforms-container input::placeholder,
-html body .wpforms-container textarea::placeholder,
-html body form.wpforms-form input::placeholder,
-html body form.wpforms-form textarea::placeholder {
+
+/* ---------------------------------------------------------------- English */
+/* Archives and product taxonomy share the product-detail 13px control scale.
+   The standards taxonomy is excluded: its production form renders 14px. */
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-9600#wpforms-9600 input,
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-9600#wpforms-9600 textarea,
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-9600#wpforms-9600 input::placeholder,
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-9600#wpforms-9600 textarea::placeholder,
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-8855#wpforms-8855 input,
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-8855#wpforms-8855 textarea,
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-8855#wpforms-8855 input::placeholder,
+html:lang(en) body .left_right_wrap:not(.standards_archive_info) .archive_form_wrap #wpforms-8855#wpforms-8855 textarea::placeholder {
     font-size: 13px !important;
+}
+
+/* The product-detail message box kept a desktop 14px override that the inputs
+   did not share; production renders all seven controls at 13px. */
+html:lang(en) body .product_info .message_form #wpforms-9600#wpforms-9600 textarea,
+html:lang(en) body .product_info .message_form #wpforms-9600#wpforms-9600 textarea::placeholder {
+    font-size: 13px !important;
+}
+
+/* ----------------------------------------------------------------- Chinese */
+/* Default: 14px, matching the Chinese detail, catalog, privacy, contact and
+   search templates. */
+html:lang(zh) body #wpforms-9600#wpforms-9600 input,
+html:lang(zh) body #wpforms-9600#wpforms-9600 textarea,
+html:lang(zh) body #wpforms-9600#wpforms-9600 input::placeholder,
+html:lang(zh) body #wpforms-9600#wpforms-9600 textarea::placeholder,
+html:lang(zh) body #wpforms-8855#wpforms-8855 input,
+html:lang(zh) body #wpforms-8855#wpforms-8855 textarea,
+html:lang(zh) body #wpforms-8855#wpforms-8855 input::placeholder,
+html:lang(zh) body #wpforms-8855#wpforms-8855 textarea::placeholder {
+    font-size: 14px !important;
+}
+
+/* Product family and the cases archive render 12px on the Chinese production
+   site; keep that page-scoped exception after the default above. */
+html:lang(zh) body .product_info #wpforms-9600#wpforms-9600 input,
+html:lang(zh) body .product_info #wpforms-9600#wpforms-9600 textarea,
+html:lang(zh) body .product_info #wpforms-9600#wpforms-9600 input::placeholder,
+html:lang(zh) body .product_info #wpforms-9600#wpforms-9600 textarea::placeholder,
+html:lang(zh) body .product_info #wpforms-8855#wpforms-8855 input,
+html:lang(zh) body .product_info #wpforms-8855#wpforms-8855 textarea,
+html:lang(zh) body .product_info #wpforms-8855#wpforms-8855 input::placeholder,
+html:lang(zh) body .product_info #wpforms-8855#wpforms-8855 textarea::placeholder,
+html:lang(zh) body .case-sticky-sidebar #wpforms-9600#wpforms-9600 input,
+html:lang(zh) body .case-sticky-sidebar #wpforms-9600#wpforms-9600 textarea,
+html:lang(zh) body .case-sticky-sidebar #wpforms-9600#wpforms-9600 input::placeholder,
+html:lang(zh) body .case-sticky-sidebar #wpforms-9600#wpforms-9600 textarea::placeholder,
+html:lang(zh) body .case-sticky-sidebar #wpforms-8855#wpforms-8855 input,
+html:lang(zh) body .case-sticky-sidebar #wpforms-8855#wpforms-8855 textarea,
+html:lang(zh) body .case-sticky-sidebar #wpforms-8855#wpforms-8855 input::placeholder,
+html:lang(zh) body .case-sticky-sidebar #wpforms-8855#wpforms-8855 textarea::placeholder {
+    font-size: 12px !important;
 }
