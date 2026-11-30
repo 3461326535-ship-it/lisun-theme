@@ -10,7 +10,7 @@
     <title><?php $term = get_queried_object();
 		
         $title = get_field('title', 'term_' . $term->term_id);
-        if ($title) echo esc_html($title);
+        if ($title) echo esc_html( $title . ' - ' . get_bloginfo( 'name' ) );
         else wp_title('');
         //echo " - " . get_bloginfo('name'); ?></title>
 	<?php 

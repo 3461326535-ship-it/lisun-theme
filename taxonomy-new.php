@@ -20,7 +20,7 @@
         $seo_title = wp_title( '', false );
     }
     ?>
-    <title><?php echo esc_html( 'zh' === lisun_theme_language() ? wp_title( '', false ) : $seo_title ); ?></title>
+    <title><?php $display_title = 'zh' === lisun_theme_language() ? wp_title( '', false ) : ( get_field( 'title', 'term_' . $term->term_id ) ? $seo_title . ' - ' . get_bloginfo( 'name' ) : $seo_title ); echo esc_html( $display_title ); ?></title>
 
     <meta name="description" content="<?php echo esc_attr( get_field( 'description', 'term_' . $term->term_id ) . ( 'zh' === lisun_theme_language() ? ' ' . wp_title( '', false ) : $seo_title ) ); ?>">
     <meta name="keywords" content="<?php echo esc_attr( get_field( 'keywords', 'term_' . $term->term_id ) . ( 'zh' === lisun_theme_language() ? ' ' . wp_title( '', false ) : $seo_title ) ); ?>">

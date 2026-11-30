@@ -13,10 +13,9 @@ $term_id     = isset( $term->term_id ) ? (int) $term->term_id : 0;
 $description   = $term_id ? get_field( 'description', 'term_' . $term_id ) : '';
 $raw_seo_title = $term_id ? get_field( 'title', 'term_' . $term_id ) : '';
 $is_zh         = ( 'zh' === lisun_theme_language() );
-$seo_title     = $raw_seo_title ? $raw_seo_title : wp_title( '', false );
-if ( $is_zh ) {
-	$seo_title = trim( $seo_title . ' - ' . get_bloginfo( 'name' ) );
-}
+$seo_title     = $raw_seo_title
+	? trim( $raw_seo_title . ' - ' . get_bloginfo( 'name' ) )
+	: wp_title( '', false );
 $keywords      = $term_id ? get_field( 'keywords', 'term_' . $term_id ) : '';
 
 lisun_render_archive_page(
