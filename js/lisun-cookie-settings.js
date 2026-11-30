@@ -8,15 +8,15 @@
 
     var analyticsConsent = 'uzbE';
     var advertisingConsent = 'Encx';
-    var footerLink = document.querySelector('.copyright .lisun-cookie-settings');
+    var footerItem = document.querySelector('.copyright .lisun-cookie-settings-item');
 
     function consentApiIsReady() {
         return !!(window.zaraz && window.zaraz.consent && window.zaraz.consent.APIReady);
     }
 
     function showFooterLink() {
-        if (footerLink && consentApiIsReady()) {
-            footerLink.style.display = '';
+        if (footerItem && consentApiIsReady()) {
+            footerItem.style.display = '';
         }
     }
 
