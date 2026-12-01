@@ -84,17 +84,15 @@ if ( ! isset( $_COOKIE[ 'views' . $news_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 			<?php
 			lisun_detail_sidebar(
 				array(
-					'wrapper_class'     => 'left_col_sticky left_wrap sidebar',
-					'product_inner_wrap' => true,
 					'image_field'    => 'news-image',
 					'fallback_image' => '/wp-content/themes/lisun/img/default-450x300.png',
-					'form_style'     => 'product',
+					'form_style'     => 'sidebar',
 					'form_title'     => '留言询盘',
 				)
 			);
 			?>
 
-			<div class="right_col_scroll right_wrap detail_tabs news_detail_tabs">
+			<div class="right_wrap detail_tabs news_detail_tabs">
 				<div class="news_title_info">
 					<div class="news_meta">
 						<span class="time fa"><?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?></span>

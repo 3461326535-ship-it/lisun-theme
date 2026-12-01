@@ -80,8 +80,6 @@ $application_related_tabs = lisun_normalize_detail_related_tabs(
 			<?php
 			lisun_detail_sidebar(
 				array(
-					'wrapper_class'     => 'left_col_sticky left_wrap sidebar',
-					'product_inner_wrap' => true,
 					'image_field'    => 'application-image',
 					'fallback_image' => '/wp-content/themes/lisun/img/default-450x300.png',
 					'form_style'     => 'product',
@@ -90,7 +88,7 @@ $application_related_tabs = lisun_normalize_detail_related_tabs(
 			);
 			?>
 
-			<div class="right_col_scroll right_wrap detail_tabs application_detail_tabs">
+			<div class="right_wrap detail_tabs application_detail_tabs">
 				<div class="application_title_info">
 					<h1><?php the_title(); ?></h1>
 				</div>
