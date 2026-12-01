@@ -202,6 +202,24 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 }, 1001 );
 
+// Keep the four editorial detail families on the same desktop/tablet sidebar
+// grid as Product detail. Mobile remains governed by each template's existing
+// single-column rules.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! is_singular( array( 'applications', 'standards', 'cases', 'news' ) ) ) {
+		return;
+	}
+
+	$path = get_theme_file_path( 'css/detail-sidebar-convergence.css' );
+	wp_enqueue_style(
+		'lisun-detail-sidebar-convergence',
+		get_theme_file_uri( 'css/detail-sidebar-convergence.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 1002 );
+
 // 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
 // plugin styles there while keeping them available on the pages that use them.
 add_action( 'wp_enqueue_scripts', function () {

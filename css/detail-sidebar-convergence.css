@@ -1,0 +1,121 @@
+@charset "UTF-8";
+/*
+ * Detail sidebar convergence
+ *
+ * Applications, Standards, Cases and News use the Product detail page as the
+ * two-column geometry reference. This file only applies while the reference
+ * page itself is two-column (>= 768px); mobile stacking remains untouched.
+ */
+@media (min-width: 768px) {
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap {
+        display: flex !important;
+        flex-flow: row nowrap !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 1320px !important;
+        margin: 0 auto !important;
+        padding: 0 20px !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+    }
+
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap {
+        order: 1 !important;
+        position: sticky !important;
+        top: 110px !important;
+        width: 30% !important;
+        min-width: 256px !important;
+        max-width: 336px !important;
+        flex: 0 0 30% !important;
+        align-self: flex-start !important;
+        padding: 20px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .right_wrap.right_wrap {
+        order: 2 !important;
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Product detail keeps the ShareThis rail on one row when its sidebar has
+     * desktop room. Give the four sibling detail templates the same contract. */
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap .sns_share_wrap {
+        overflow: visible !important;
+    }
+}
+
+/* Product detail's <= 1440px contract: 24%, clamped to 220-280px. */
+@media (min-width: 1024px) and (max-width: 1440px) {
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap {
+        width: 24% !important;
+        min-width: 220px !important;
+        max-width: 280px !important;
+        flex: 0 0 24% !important;
+    }
+
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap .sns_share_wrap {
+        width: 300px !important;
+        max-width: none !important;
+    }
+
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap .sharethis-inline-share-buttons {
+        white-space: nowrap !important;
+    }
+}
+
+/* Product detail's tablet contract: fixed 240px rail beside flexible content. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap {
+        position: static !important;
+        width: 240px !important;
+        min-width: 240px !important;
+        max-width: 240px !important;
+        flex: 0 0 240px !important;
+        padding: 16px 20px 40px !important;
+    }
+}
