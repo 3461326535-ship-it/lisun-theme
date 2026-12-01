@@ -220,6 +220,23 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 }, 1002 );
 
+// Match captcha equation spacing and control widths to each language's live
+// Product-detail baseline on the four sibling detail families.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! is_singular( array( 'applications', 'standards', 'cases', 'news' ) ) ) {
+		return;
+	}
+
+	$path = get_theme_file_path( 'css/detail-captcha-parity.css' );
+	wp_enqueue_style(
+		'lisun-detail-captcha-parity',
+		get_theme_file_uri( 'css/detail-captcha-parity.css' ),
+		array( 'lisun-detail-sidebar-convergence' ),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 1003 );
+
 // 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
 // plugin styles there while keeping them available on the pages that use them.
 add_action( 'wp_enqueue_scripts', function () {
