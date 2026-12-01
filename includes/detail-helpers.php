@@ -597,15 +597,17 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 			'gallery_item_field' => 'product-image-item',
 			'show_image'         => true,
 			'form_style'         => 'sidebar',
+			'product_inner_wrap' => false,
 			'form_title'         => lisun_theme_text( 'Leave a Message' ),
 			'form_id'            => lisun_theme_form_id( 'message' ),
 		);
 		$args = wp_parse_args( $args, $defaults );
 
-		$is_gallery = ( '' !== $args['gallery_field'] );
+		$is_gallery           = ( '' !== $args['gallery_field'] );
+		$has_product_inner_wrap = $is_gallery || ! empty( $args['product_inner_wrap'] );
 		?>
 		<div class="<?php echo esc_attr( $args['wrapper_class'] ); ?>">
-			<?php if ( $is_gallery ) : ?>
+			<?php if ( $has_product_inner_wrap ) : ?>
 				<div class="right_wrap">
 			<?php endif; ?>
 
@@ -716,7 +718,14 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 				<?php if ( 'product' === $args['form_style'] ) : ?>
 					<div class="leave_form">
 						<h3><?php echo esc_html( $args['form_title'] ); ?></h3>
-						<?php echo do_shortcode( '[wpforms id="' . intval( $args['form_id'] ) . '"]' ); ?>
+						<?php
+						// Sibling detail pages opt into Product's visual wrapper but use a
+						// server-side DOM transform so captcha + Submit are correct before
+						// first paint. Product detail itself keeps its unchanged shortcode.
+						echo ! empty( $args['product_inner_wrap'] )
+							? lisun_sidebar_wpforms( $args['form_id'] )
+							: do_shortcode( '[wpforms id="' . intval( $args['form_id'] ) . '"]' );
+						?>
 					</div>
 				<?php else : ?>
 					<div class="formwrap">
@@ -734,7 +743,7 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 				</div>
 			<?php endif; ?>
 
-			<?php if ( $is_gallery ) : ?>
+			<?php if ( $has_product_inner_wrap ) : ?>
 				</div>
 			<?php endif; ?>
 		</div>

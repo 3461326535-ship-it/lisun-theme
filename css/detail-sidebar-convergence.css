@@ -43,6 +43,23 @@
         box-sizing: border-box !important;
     }
 
+    /* Product-equivalent inner rail around image, form and SNS. */
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap > .right_wrap {
+        position: static !important;
+        float: none !important;
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        transform: none !important;
+    }
+
     html body :is(
         .left_right_wrap.application_info,
         .left_right_wrap.standards_info,
@@ -83,23 +100,16 @@
         flex: 0 0 24% !important;
     }
 
+    /* Match Product's 125% inner rail rather than widening only SNS. The form,
+     * captcha row and share buttons therefore share one clipping boundary. */
     html body :is(
         .left_right_wrap.application_info,
         .left_right_wrap.standards_info,
         .left_right_wrap.case_info,
         .left_right_wrap.news_info
-    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap .sns_share_wrap {
-        width: 300px !important;
-        max-width: none !important;
-    }
-
-    html body :is(
-        .left_right_wrap.application_info,
-        .left_right_wrap.standards_info,
-        .left_right_wrap.case_info,
-        .left_right_wrap.news_info
-    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap .sharethis-inline-share-buttons {
-        white-space: nowrap !important;
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap > .right_wrap {
+        width: 125% !important;
+        overflow: hidden !important;
     }
 }
 

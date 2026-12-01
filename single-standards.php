@@ -80,15 +80,17 @@ $standard_related_tabs = lisun_normalize_detail_related_tabs(
 			<?php
 			lisun_detail_sidebar(
 				array(
+					'wrapper_class'     => 'left_col_sticky left_wrap sidebar',
+					'product_inner_wrap' => true,
 					'image_field'    => 'standards-image',
 					'fallback_image' => '/wp-content/themes/lisun/img/default-450x300.png',
-					'form_style'     => 'sidebar',
+					'form_style'     => 'product',
 					'form_title'     => lisun_theme_text( 'Leave a Message' ),
 				)
 			);
 			?>
 
-			<div class="right_wrap detail_tabs standards_detail_tabs">
+			<div class="right_col_scroll right_wrap detail_tabs standards_detail_tabs">
 				<div class="standards_title_info"><h1><?php the_title(); ?></h1></div>
 
 				<div class="right_header_sticky">

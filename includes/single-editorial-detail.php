@@ -95,15 +95,17 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 			<?php
 			lisun_detail_sidebar(
 				array(
+					'wrapper_class'     => 'left_col_sticky left_wrap sidebar',
+					'product_inner_wrap' => true,
 					'image_field'    => $lisun_editorial_detail['image_field'],
 					'fallback_image' => '/wp-content/themes/lisun/img/default-450x300.png',
-					'form_style'     => 'sidebar',
+					'form_style'     => 'product',
 					'form_title'     => lisun_theme_text( 'Leave a Message' ),
 				)
 			);
 			?>
 
-			<div class="right_wrap detail_tabs editorial_detail_tabs <?php echo esc_attr( $lisun_editorial_detail['tabs_class'] ); ?>">
+			<div class="right_col_scroll right_wrap detail_tabs editorial_detail_tabs <?php echo esc_attr( $lisun_editorial_detail['tabs_class'] ); ?>">
 				<div class="<?php echo esc_attr( $editorial_type === 'news' ? 'news_title_info' : 'case_title_info' ); ?>">
 					<div class="editorial_meta">
 						<span class="time fa"><?php echo esc_html( get_the_date( 'd M, Y' ) ); ?></span>

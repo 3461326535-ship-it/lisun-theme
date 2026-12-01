@@ -161,7 +161,7 @@ html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
     box-sizing: border-box !important;
 }
 
-/* 1001–1024px: exact Product-detail narrow-desktop contract. */
+/* 1001–1024px: both language branches use their compact Product contract. */
 @media (min-width: 1001px) and (max-width: 1024px) {
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math { gap: 2px !important; }
@@ -186,6 +186,23 @@ html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
     html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
         flex-basis: 48px !important; width: 48px !important; min-width: 48px !important; max-width: 48px !important; font-size: 10px !important;
+    }
+}
+
+/* English Product detail stays compact through the commonly reviewed 1200px
+ * viewport; Chinese returns to its 70px/77px desktop contract above 1024px. */
+@media (min-width: 1025px) and (max-width: 1250px) {
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math { gap: 2px !important; }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+        flex-basis: 65px !important; width: 65px !important; min-width: 65px !important; max-width: 65px !important; margin-left: 2px !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+        flex-basis: 56px !important; width: 56px !important; min-width: 56px !important; max-width: 56px !important; font-size: 12px !important;
     }
 }
 

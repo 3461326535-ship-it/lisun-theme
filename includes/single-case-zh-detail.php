@@ -83,15 +83,17 @@ if ( ! isset( $_COOKIE[ 'views' . $case_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 			<?php
 			lisun_detail_sidebar(
 				array(
+					'wrapper_class'     => 'left_col_sticky left_wrap sidebar',
+					'product_inner_wrap' => true,
 					'image_field'    => 'cases-image',
 					'fallback_image' => '/wp-content/themes/lisun/img/default-450x300.png',
-					'form_style'     => 'sidebar',
+					'form_style'     => 'product',
 					'form_title'     => '留言询盘',
 				)
 			);
 			?>
 
-			<div class="right_wrap detail_tabs case_detail_tabs">
+			<div class="right_col_scroll right_wrap detail_tabs case_detail_tabs">
 				<div class="case_title_info">
 					<div class="case_meta">
 						<span class="time fa"><?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?></span>
