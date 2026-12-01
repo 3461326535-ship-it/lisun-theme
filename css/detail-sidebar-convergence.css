@@ -118,6 +118,30 @@
 }
 
 /* Product detail's tablet contract: fixed 240px rail beside flexible content. */
+/* Chinese legacy detail sheets retain three independent vertical spacers after
+ * the SNS row on phones (sidebar padding, sidebar margin and detail padding).
+ * Product detail's visible SNS-to-title distance is 53px. Removing those
+ * legacy spacers leaves 60px consistently across all four families; the final
+ * -7px aligns the first title/meta line with Product without changing any
+ * image, form, share or content width. */
+@media (max-width: 767px) {
+    html:lang(zh) body .left_right_wrap.application_info.application_info > .content_wrap.content_wrap > .left_wrap.sidebar.left_wrap,
+    html:lang(zh) body .left_right_wrap.standards_info.standards_info > .content_wrap.content_wrap > .left_wrap.sidebar.left_wrap,
+    html:lang(zh) body .left_right_wrap.case_info.case_info > .content_wrap.content_wrap > .left_wrap.sidebar.left_wrap,
+    html:lang(zh) body .left_right_wrap.news_info.news_info > .content_wrap.content_wrap > .left_wrap.sidebar.left_wrap {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    html:lang(zh) body .left_right_wrap.application_info.application_info > .content_wrap.content_wrap > .right_wrap.detail_tabs.right_wrap,
+    html:lang(zh) body .left_right_wrap.standards_info.standards_info > .content_wrap.content_wrap > .right_wrap.detail_tabs.right_wrap,
+    html:lang(zh) body .left_right_wrap.case_info.case_info > .content_wrap.content_wrap > .right_wrap.detail_tabs.right_wrap,
+    html:lang(zh) body .left_right_wrap.news_info.news_info > .content_wrap.content_wrap > .right_wrap.detail_tabs.right_wrap {
+        padding-top: 0 !important;
+        margin-top: 53px !important;
+    }
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
     html body :is(
         .left_right_wrap.application_info,
