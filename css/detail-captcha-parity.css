@@ -234,11 +234,4 @@ html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
 @media (max-width: 767px) {
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input { margin-left: 8px !important; }
-
-    /* The Chinese Product detail uses a 12px content card inset on phones;
-     * two sibling families still carried 14px. Match Product exactly. */
-    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
-    .detail_tabs .tab_panel.active > .rich_text {
-        padding: 12px !important;
-    }
 }
