@@ -71,6 +71,7 @@
         width: auto !important;
         min-width: 0 !important;
         max-width: none !important;
+        padding-left: 20px !important;
         box-sizing: border-box !important;
     }
 
@@ -111,6 +112,18 @@
         width: 125% !important;
         overflow: hidden !important;
     }
+
+    /* Product reserves an 80px gutter because its 125% inner rail overhangs the
+     * 280px sidebar by 40px. Without the same gutter the form and image cover
+     * the right column. */
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .right_wrap.right_wrap {
+        padding-left: 80px !important;
+    }
 }
 
 /* Product detail's tablet contract: fixed 240px rail beside flexible content. */
@@ -127,5 +140,103 @@
         max-width: 240px !important;
         flex: 0 0 240px !important;
         padding: 16px 20px 40px !important;
+    }
+
+    /* Product's inner rail is 125% at this width too; without it the share
+     * buttons wrap differently from Product at the same viewport. */
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap > .right_wrap {
+        width: 125% !important;
+        overflow: hidden !important;
+    }
+
+    /* Product's tablet right column leaves the same 80px gap to the content
+     * card, because its 125% inner rail overhangs the 240px rail by 60px. */
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .right_wrap.right_wrap {
+        padding-left: 80px !important;
+    }
+}
+
+/*
+ * Mobile keeps Product's single-column composition. The legacy application /
+ * standards sheets pin .message_form to 300px, so the four sibling templates
+ * would otherwise render a visibly narrower form than Product on the same
+ * handset. Product's own contract is width:100% here; mirror it exactly and
+ * leave every other mobile rule (order, padding, captcha) untouched.
+ */
+@media (max-width: 767px) {
+    /* Product mobile uses a full-bleed content container (no side padding);
+     * the sibling sheets keep a 17px inset, which narrows every card. */
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) > .content_wrap.content_wrap.content_wrap > .left_wrap.sidebar.left_wrap > .right_wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        transform: none !important;
+    }
+
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) .message_form,
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) .message_form .leave_form,
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) .message_form .formwrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* Product's share rail spans the full mobile column. */
+    html body :is(
+        .left_right_wrap.application_info,
+        .left_right_wrap.standards_info,
+        .left_right_wrap.case_info,
+        .left_right_wrap.news_info
+    ) :is(.sns_share_wrap, .sharethis-inline-share-buttons) {
+        width: 100% !important;
+        max-width: 100% !important;
+        float: none !important;
     }
 }
