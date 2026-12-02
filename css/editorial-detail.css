@@ -53,6 +53,14 @@ html:lang(en) .editorial_detail_tabs .editorial_meta span {
     line-height: 22px;
 }
 
+/* Match the established detail metadata convention: every FontAwesome icon
+   keeps a 5px breathing space before its own text. Group-to-group spacing is
+   still controlled exclusively by .editorial_meta's existing column gap. */
+html:lang(en) .editorial_detail_tabs .editorial_meta .time::before,
+html:lang(en) .editorial_detail_tabs .editorial_meta .bar_char::before {
+    margin-right: 5px;
+}
+
 html:lang(en) .editorial_detail_tabs .detail_tags {
     clear: both;
     margin-top: 20px;
