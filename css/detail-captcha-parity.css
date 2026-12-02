@@ -189,6 +189,40 @@ html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
     }
 }
 
+/* 1025–1040px: iPad Pro 13 landscape has a 205px sibling-detail sidebar
+ * captcha track. Keep the full equation visible and separate all controls
+ * without changing the established 1024px or wider desktop contracts. */
+@media (min-width: 1025px) and (max-width: 1040px) {
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha.wpforms-field {
+        justify-content: flex-start !important;
+        gap: 2px !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math {
+        flex: 0 0 auto !important;
+        gap: 1px !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+        flex-basis: 64px !important;
+        width: 64px !important;
+        min-width: 64px !important;
+        max-width: 64px !important;
+        margin-left: 1px !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+        flex-basis: 48px !important;
+        width: 48px !important;
+        min-width: 48px !important;
+        max-width: 48px !important;
+        font-size: 11px !important;
+    }
+}
+
 /* 768–1000px: exact Product-detail tablet contract. */
 @media (min-width: 768px) and (max-width: 1000px) {
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
