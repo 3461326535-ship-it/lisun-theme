@@ -195,13 +195,12 @@ html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
 @media (min-width: 1025px) and (max-width: 1040px) {
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha.wpforms-field {
-        justify-content: flex-start !important;
-        gap: 2px !important;
+        justify-content: space-between !important;
+        gap: 0 !important;
     }
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math {
-        flex: 0 0 auto !important;
-        gap: 1px !important;
+        display: contents !important;
     }
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
@@ -209,17 +208,17 @@ html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
         width: 64px !important;
         min-width: 64px !important;
         max-width: 64px !important;
-        margin-left: 1px !important;
+        margin-left: 0 !important;
     }
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
     html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
     :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
-        flex-basis: 48px !important;
-        width: 48px !important;
-        min-width: 48px !important;
-        max-width: 48px !important;
-        font-size: 11px !important;
+        flex-basis: 56px !important;
+        width: 56px !important;
+        min-width: 56px !important;
+        max-width: 56px !important;
+        font-size: 12px !important;
     }
 }
 
