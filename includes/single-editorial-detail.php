@@ -138,7 +138,14 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 							$editorial_content = str_replace( 'src="https://www.youtube.com', 'srcc="https://www.youtube.com', $editorial_content );
 							$editorial_content = str_replace( 'src=', 'src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src=', $editorial_content );
 							$editorial_content = str_replace( 'srcc=', 'src=', $editorial_content );
-							echo $editorial_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							// The production news template passes ACF content through the_content;
+							// Easy TOC uses that filter to inject its Table of Contents. Historical
+							// case details output the field directly, so preserve that distinction.
+							if ( 'news' === $editorial_type ) {
+								echo apply_filters( 'the_content', $editorial_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							} else {
+								echo $editorial_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							}
 							?>
 							<div class="detail_tags"><?php the_tags( 'Tags: ', ' , ', '' ); ?></div>
 						</div>
