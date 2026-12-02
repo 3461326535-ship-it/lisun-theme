@@ -129,7 +129,17 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 				<div class="tab_panels">
 					<div class="tab_panel active" id="tab-content">
 						<div class="rich_text">
-							<?php echo lisun_lazy_content( get_field( $lisun_editorial_detail['content_field'], $editorial_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php
+							// Preserve the production news/case lazy-image markup exactly. In
+							// particular, do not URL-encode editor whitespace inside data-src:
+							// browsers trim it when loading, while %20 changes the resource and
+							// makes valid YouTube thumbnails return 404.
+							$editorial_content = get_field( $lisun_editorial_detail['content_field'], $editorial_id );
+							$editorial_content = str_replace( 'src="https://www.youtube.com', 'srcc="https://www.youtube.com', $editorial_content );
+							$editorial_content = str_replace( 'src=', 'src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src=', $editorial_content );
+							$editorial_content = str_replace( 'srcc=', 'src=', $editorial_content );
+							echo $editorial_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							?>
 							<div class="detail_tags"><?php the_tags( 'Tags: ', ' , ', '' ); ?></div>
 						</div>
 					</div>
