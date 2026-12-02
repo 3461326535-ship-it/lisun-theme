@@ -8,6 +8,10 @@ class optimisePageSpeed{
         define( 'LISUN_DIR_PATH', $dir_path );
         define( 'LISUN_DIR_URI',  $dir_uri  );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_custom_scripts' ) );
+        // Production English adds the .toc-heading marker; the Chinese site does not.
+        if ( 'zh' !== lisun_theme_language() ) {
+            add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_toc_heading_script' ), 20 );
+        }
     }
     /**
 		 * Enqueues the custom scripts and localizes script variables.
@@ -36,6 +40,24 @@ class optimisePageSpeed{
 			// The page-specific production stylesheets already contain the complete
 			// typography and layout rules. Do not add a second global TOC reset.
     }
+
+	/**
+	 * Mark rich-text headings when Easy TOC rendered a table of contents.
+	 *
+	 * The stylesheets pair `.toc-heading{display:block}` with the default
+	 * `.rich_text h*` rules, so without this class the headings inside a page
+	 * that has a TOC lose their block layout. Production runs the same snippet.
+	 */
+	public function enqueue_toc_heading_script() {
+		$inline_script = "
+		jQuery(document).ready(function($) {
+			if ($('#ez-toc-container').length) {
+				$('.rich_text h1, .rich_text h2, .rich_text h3, .rich_text h4, .rich_text h5, .rich_text h6').addClass('toc-heading');
+			}
+		});
+		";
+		wp_add_inline_script( 'jquery', $inline_script );
+	}
 
 }
 new optimisePageSpeed();
