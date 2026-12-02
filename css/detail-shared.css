@@ -276,6 +276,28 @@ html:lang(en) .application_detail_tabs #tab-content .rich_text .table-scroll-con
     object-fit:contain!important;
     margin:0!important;
 }
+/* 2026-12-02: The Chinese application body uses pdf-logo-100x100.jpg for the
+ * same downloadable-PDF thumbnail instead of pdf-download-ico.  Without this
+ * it inherits the 400px hero-image reservation and renders 400x400, while the
+ * production site keeps the 100px intrinsic size.  Scoped to Chinese so the
+ * English detail geometry stays byte-for-byte unchanged. */
+html:lang(zh) .application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption:has(img[src*="pdf-logo" i]),
+html:lang(zh) .application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption:has(img[data-src*="pdf-logo" i]),
+html:lang(zh) .application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption:has(img[srcset*="pdf-logo" i]){
+    width:100%!important;
+    min-height:0!important;
+}
+html:lang(zh) .application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption img[src*="pdf-logo" i],
+html:lang(zh) .application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption img[data-src*="pdf-logo" i],
+html:lang(zh) .application_info .right_wrap.detail_tabs .tab_panel.active .rich_text .wp-caption img[srcset*="pdf-logo" i]{
+    display:inline!important;
+    width:100px!important;
+    max-width:100%!important;
+    height:100px!important;
+    aspect-ratio:auto!important;
+    object-fit:fill!important;
+    margin:0!important;
+}
 .left_wrap.sidebar .message_form .formwrap{padding:14px 18px;border:1px solid #eaeaea;border-radius:4px;border-top:4px solid #08c;background:#fff}
 .left_wrap.sidebar .message_form .leave_form{padding:14px 18px 0;border:1px solid #eaeaea;border-radius:4px;border-top:4px solid #08c;background:#fff}
 .left_wrap.sidebar .message_form .formwrap h3,
