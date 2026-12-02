@@ -698,3 +698,70 @@ html body .right_header_sticky .tab_nav .tab-icon {
 html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field input {
     min-width: 48px !important;
 }
+
+/* 2026-12-02: Chinese archive/detail forms do not render the international
+ * telephone flag. Restore the ordinary field inset and remove WPForms' legacy
+ * 10px column gutters so the two-column rows share the textarea's edges.
+ * This section is deliberately language-scoped; English geometry is frozen. */
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-layout-columns {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-layout-columns > .wpforms-layout-column {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-layout-columns > .wpforms-layout-column input {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) input[type="tel"],
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-smart-phone-field {
+    padding-left: 10px !important;
+}
