@@ -82,7 +82,7 @@
                 <a class="footer-beian" href="https://beian.miit.gov.cn" rel="nofollow" target="_blank"><img src="/wp-content/themes/lisun/img/huizhang.png" alt=""> <span>沪ICP备12017902号-2</span></a>
             </div>
         <?php endif; ?>
-        <p class="copyright"><?php if ( $footer_is_zh ) : ?>© 2003-2022 上海力汕 版权所有 <?php else : ?>&copy; 2003-<?php echo date('Y'); ?>&nbspLISUN&nbsp;&nbsp;|&nbsp;&nbsp;<a style="color: #ffffff;" href="https://blog.lisungroup.com/" target="_blank">&nbsp;Blog&nbsp;</a> | <a style="color: #ffffff;" href="/privacy-policy.html" target="_blank">&nbsp;&nbsp;Privacy</a><?php endif; ?></p>
+        <p class="copyright"><?php if ( $footer_is_zh ) : ?>© 2003-2022 上海力汕 版权所有 <?php else : ?>&copy; 2003-<?php echo date('Y'); ?>&nbspLISUN<span class="lisun-cookie-settings-item" style="color: #ffffff;">&nbsp;&nbsp;|&nbsp;&nbsp;<a class="lisun-cookie-settings" style="color: #ffffff;" href="#cookie-settings" aria-label="Open cookie settings to change or withdraw consent">&nbsp;Cookie settings&nbsp;</a></span> | <a style="color: #ffffff;" href="/privacy-policy.html" target="_blank">&nbsp;&nbsp;Privacy</a><?php endif; ?></p>
         <div class="clearfix"></div>
     </div>
 </div>
