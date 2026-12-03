@@ -98,27 +98,13 @@
      container version still appends a floating duplicate to <body>; hide only
      that body-level copy so the footer link is not shown twice. -->
 <style>body > .lisun-cookie-settings{display:none !important}</style>
-<!-- 2026-11-16 17:42 CST: Chinese production does not start the active GTM container; keep GTM on English only so its Tawk and cookie-settings Custom HTML tags are never requested or created on Chinese pages. -->
-<!-- Google Tag Manager (GTM-KN5GCNW) -->
-<script>
-(function(w,d,s,l,i){
-  function loadGtm(){
-    if (w.__lisunGtmLoaded) return;
-    w.__lisunGtmLoaded = true;
-    w[l]=w[l]||[];
-    w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-    j.async=true;
-    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-    f.parentNode.insertBefore(j,f);
-  }
-  function scheduleGtm(){ setTimeout(loadGtm, 1500); }
-  if (d.readyState === 'complete') scheduleGtm();
-  else w.addEventListener('load', scheduleGtm, {once:true});
-})(window,document,'script','dataLayer','GTM-KN5GCNW');
-</script>
-<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-KN5GCNW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager -->
+<?php endif; ?>
+
+<?php if ( ! $footer_is_zh ) : ?>
+<!-- 2026-12-03: GTM (GTM-KN5GCNW) is loaded by the Stape / gtm-server-side plugin
+     through /lv/. The theme used to inject a second copy from this file, which
+     made the container boot twice (duplicate pageviews and a duplicated Cookie
+     settings tag). Production only has the plugin loader, so match it here. -->
 <?php endif; ?>
 
 <!-- 广告归因：GCLID 回注 WPForms _wpfuj 隐藏字段 -->
