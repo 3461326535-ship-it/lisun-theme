@@ -145,5 +145,3 @@ $application_related_tabs = lisun_normalize_detail_related_tabs(
 	</div>
 
 	<?php get_footer(); ?>
-</body>
-</html>

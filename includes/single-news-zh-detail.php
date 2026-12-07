@@ -128,5 +128,3 @@ if ( ! isset( $_COOKIE[ 'views' . $news_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 	</div>
 
 	<?php get_footer(); ?>
-</body>
-</html>

@@ -127,5 +127,3 @@ if ( ! isset( $_COOKIE[ 'views' . $case_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 	</div>
 
 	<?php get_footer(); ?>
-</body>
-</html>

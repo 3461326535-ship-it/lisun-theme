@@ -95,7 +95,7 @@
 <script src="/wp-content/themes/lisun/js/lisun-attribution-consent.js?v=1"></script>
 <?php if ( ! $footer_is_zh ) : ?>
 <!-- 2026-12-03: The footer link above is the canonical Cookie entry. GTM's older
-     container version still appends a floating duplicate to <body>; hide only
+     container version still appends a floating duplicate to the body element; hide only
      that body-level copy so the footer link is not shown twice. -->
 <style>body > .lisun-cookie-settings{display:none !important}</style>
 <?php endif; ?>

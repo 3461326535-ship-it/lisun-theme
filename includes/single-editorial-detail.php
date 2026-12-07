@@ -160,5 +160,3 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 	</div>
 
 	<?php get_footer(); ?>
-</body>
-</html>
