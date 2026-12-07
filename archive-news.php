@@ -86,7 +86,7 @@
 
                         <a class="list_img" href="<?php the_permalink(); ?>" title="<?php the_title(); ?>">
 
-                            <img alt="<?php the_title(); ?>" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="<?php echo esc_url($image['sizes']['medium']); ?>" />
+                            <?php if ( 0 === $lisun_query->current_post ) : ?><img alt="<?php the_title(); ?>" src="<?php echo esc_url($image['sizes']['medium']); ?>" loading="eager" fetchpriority="high" decoding="async" /><?php else : ?><img alt="<?php the_title(); ?>" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="<?php echo esc_url($image['sizes']['medium']); ?>" /><?php endif; ?>
 
                             <i class="light"></i>
 
