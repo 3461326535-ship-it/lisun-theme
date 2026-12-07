@@ -1,0 +1,82 @@
+@media screen and (max-width: 767px) {
+  #wpforms-9600 .wpforms-form { padding-bottom: 16px !important; }
+  #wpforms-9600 .wpforms-field-captcha.catalog-captcha-inline {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #wpforms-9600 .catalog-captcha-inline .wpforms-captcha-math { display: contents !important; }
+  #wpforms-9600 .catalog-captcha-inline .wpforms-captcha-equation {
+    flex: 0 0 auto !important;
+    order: 1 !important;
+    align-self: center !important;
+    position: static !important;
+    top: auto !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    line-height: 34px !important;
+  }
+  #wpforms-9600 .catalog-captcha-inline .wpforms-captcha-math span {
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    line-height: 34px !important;
+  }
+  #wpforms-9600 .catalog-captcha-inline .wpforms-captcha-math input {
+    flex: 0 0 98px !important;
+    order: 2 !important;
+    align-self: center !important;
+    width: 98px !important;
+    min-width: 98px !important;
+    max-width: 98px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+  }
+  #wpforms-9600 .catalog-captcha-inline .wpforms-submit-container {
+    display: flex !important;
+    flex: 0 0 98px !important;
+    order: 3 !important;
+    align-self: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 98px !important;
+    min-width: 98px !important;
+    max-width: 98px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    text-align: center !important;
+  }
+  #wpforms-9600 .catalog-captcha-inline .wpforms-submit-container .wpforms-submit {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 98px !important;
+    min-width: 98px !important;
+    max-width: 98px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 34px !important;
+    white-space: nowrap !important;
+    border-radius: 34px !important;
+    box-sizing: border-box !important;
+  }
+}
