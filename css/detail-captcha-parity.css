@@ -1,0 +1,253 @@
+@charset "UTF-8";
+/*
+ * Captcha geometry for the four sibling detail templates.
+ * English follows the live English Product detail; Chinese follows the live
+ * Chinese Product detail. Equation spacing, answer width and Submit dimensions
+ * are intentionally language-specific and responsive.
+ */
+
+/* Shared row mechanics — Product detail keeps its existing production rules. */
+html body :is(
+    .application_info,
+    .standards_info,
+    .case_info,
+    .news_info
+) :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha.wpforms-field {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 31px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body :is(
+    .application_info,
+    .standards_info,
+    .case_info,
+    .news_info
+) :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body :is(
+    .application_info,
+    .standards_info,
+    .case_info,
+    .news_info
+) :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha :is(
+    .wpforms-captcha-equation,
+    .wpforms-captcha-math span
+) {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    font-weight: 400 !important;
+    white-space: nowrap !important;
+}
+
+html body :is(
+    .application_info,
+    .standards_info,
+    .case_info,
+    .news_info
+) :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    box-sizing: border-box !important;
+}
+
+/* English Product-detail contract: 7px equation gap, 80×30 answer/Submit. */
+html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math {
+    gap: 3px !important;
+    height: 31px !important;
+}
+html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha :is(.wpforms-captcha-equation,.wpforms-captcha-math span) {
+    padding: 0 2px !important;
+    font-size: 13px !important;
+    line-height: 30px !important;
+}
+html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+    flex: 0 0 80px !important;
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    margin: 0 0 0 4px !important;
+    padding: 0 6px !important;
+    font-size: 13px !important;
+    line-height: 30px !important;
+    box-sizing: border-box !important;
+}
+html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+    flex: 0 0 80px !important;
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    line-height: 30px !important;
+    box-sizing: border-box !important;
+}
+
+/* Chinese Product-detail contract: 15px equation gap, 70px answer, 77px Submit. */
+html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math {
+    gap: 2px !important;
+    height: 28px !important;
+}
+html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha :is(.wpforms-captcha-equation,.wpforms-captcha-math span) {
+    padding: 0 1px !important;
+    font-size: 12px !important;
+    line-height: normal !important;
+}
+html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+    flex: 0 0 70px !important;
+    width: 70px !important;
+    min-width: 70px !important;
+    max-width: 70px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    margin: 0 0 0 13px !important;
+    padding: 0 6px !important;
+    font-size: 12px !important;
+    line-height: normal !important;
+    box-sizing: border-box !important;
+}
+html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+:is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+    flex: 0 0 77px !important;
+    width: 77px !important;
+    min-width: 77px !important;
+    max-width: 77px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 34px !important;
+    box-sizing: border-box !important;
+}
+
+/* 1001–1024px: exact Product-detail narrow-desktop contract. */
+@media (min-width: 1001px) and (max-width: 1024px) {
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math { gap: 2px !important; }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+        flex-basis: 65px !important; width: 65px !important; min-width: 65px !important; max-width: 65px !important; margin-left: 2px !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+        flex-basis: 56px !important; width: 56px !important; min-width: 56px !important; max-width: 56px !important; font-size: 12px !important;
+    }
+    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha :is(.wpforms-captcha-equation,.wpforms-captcha-math span) { font-size: 10px !important; }
+    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+        flex-basis: 55px !important; width: 55px !important; min-width: 55px !important; max-width: 55px !important; margin-left: 2px !important;
+    }
+    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+        flex-basis: 48px !important; width: 48px !important; min-width: 48px !important; max-width: 48px !important; font-size: 10px !important;
+    }
+}
+
+/* 1025–1040px: iPad Pro 13 landscape has a 205px sibling-detail sidebar
+ * captcha track. Keep the full equation visible and separate all controls
+ * without changing the established 1024px or wider desktop contracts. */
+@media (min-width: 1025px) and (max-width: 1040px) {
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha.wpforms-field {
+        justify-content: space-between !important;
+        gap: 0 !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math {
+        display: contents !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+        flex-basis: 64px !important;
+        width: 64px !important;
+        min-width: 64px !important;
+        max-width: 64px !important;
+        margin-left: 0 !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+        flex-basis: 56px !important;
+        width: 56px !important;
+        min-width: 56px !important;
+        max-width: 56px !important;
+        font-size: 12px !important;
+    }
+}
+
+/* 768–1000px: exact Product-detail tablet contract. */
+@media (min-width: 768px) and (max-width: 1000px) {
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math { gap: 2px !important; }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input {
+        flex-basis: 64px !important; width: 64px !important; min-width: 64px !important; max-width: 64px !important; margin-left: 2px !important;
+    }
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+        flex-basis: 60px !important; width: 60px !important; min-width: 60px !important; max-width: 60px !important; font-size: 12px !important;
+    }
+    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha :is(.wpforms-captcha-equation,.wpforms-captcha-math span) { font-size: 10px !important; }
+    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-submit-container,
+    html:lang(zh) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha button:is(#wpforms-submit-9600,#wpforms-submit-8855) {
+        flex-basis: 48px !important; width: 48px !important; min-width: 48px !important; max-width: 48px !important; font-size: 10px !important;
+    }
+}
+
+/* Mobile English Product detail increases only the equation-to-answer margin. */
+@media (max-width: 767px) {
+    html:lang(en) body :is(.application_info,.standards_info,.case_info,.news_info)
+    :is(#wpforms-9600#wpforms-9600#wpforms-9600, #wpforms-8855#wpforms-8855#wpforms-8855) .wpforms-field-captcha .wpforms-captcha-math input { margin-left: 8px !important; }
+}

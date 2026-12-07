@@ -6,16 +6,40 @@
     <meta name="viewport" content="<?php echo esc_attr( $single_product_is_zh ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width, initial-scale=1' ); ?>">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
-    <title><?php if ( ! $single_product_is_zh && get_field('product-no') ) { echo esc_html(get_field('product-no')) . ' - '; } if (get_field('title')) { echo esc_html(get_field('title')); } else { wp_title(''); } echo " - " . esc_html(get_bloginfo('name')); ?></title>
+    <title><?php if (get_field('title')) { echo esc_html(get_field('title')); } else { wp_title(''); } echo " - " . esc_html(get_bloginfo('name')); ?></title>
     <meta name="description" content="<?php echo esc_attr(get_field('description')); ?>">
+    <meta name="keywords" content="<?php echo esc_attr(get_field('keywords')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'products-s.css', '20261022-2' ) ); ?>" type="text/css" media="all" />
     <?php // 2026-11-11 14:57 CST: Bust the product-detail stylesheet cache for captcha/submit top alignment. ?>
-    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261113-en-tablet-sns1" type="text/css" media="all" /> <?php // 2026-11-13 11:24 CST: Refresh English product-detail tablet SNS wrapping. ?>
+    <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail.css' ) ); ?>?20261127-font-parity4" type="text/css" media="all" /> <?php // 2026-11-13 11:24 CST: Refresh English product-detail tablet SNS wrapping. ?>
     <?php if ( $single_product_is_zh ) : // 2026-11-12 10:47 CST: Keep the Chinese mobile stylesheet exclusive to Chinese output. ?>
         <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-cn-mobile.css' ) ); ?>?20261112-zh-only" type="text/css" media="all" />
     <?php else : // 2026-11-12 10:47 CST: Load the isolated English mobile parity layer only on English product details. ?>
         <link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/products-detail-en-mobile.css' ) ); ?>?20261112-1111" type="text/css" media="all" /> <?php // 2026-11-12 11:11 CST: Refresh mobile product-table scrolling. ?>
     <?php endif; ?>
+    <style>
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) input:not([type="hidden"]),
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) button.wpforms-submit { font-size:13px !important; }
+    <?php if ( $single_product_is_zh ) : ?>
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) input:not([type="hidden"]) {
+        font-size:12px !important;
+        line-height:15.6px !important;
+    }
+    html body .product_info :is(#wpforms-9600, #wpforms-8855) button.wpforms-submit { font-size:12px !important; }
+    <?php endif; ?>
+    @media (min-width:768px) and (max-width:970px) {
+        html body .product_info :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha :is(.wpforms-captcha-equation, button.wpforms-submit) { font-size:12px !important; }
+        <?php if ( $single_product_is_zh ) : ?>
+        html body .product_info :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha button.wpforms-submit { font-size:10px !important; }
+        <?php endif; ?>
+    }
+    @media (max-width:413px) {
+        html body .product_info #tab-specifications.rich_text table tbody tr :is(td, th) {
+            font-size:12px !important;
+            line-height:16.8px !important;
+        }
+    }
+    </style>
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
     <?php wp_head();?>
 </head>
@@ -58,10 +82,10 @@
                             <?php echo esc_html( lisun_theme_text( 'Specifications' ) ); ?>
                         </li>
                         <?php endif; ?>
-                        <?php if (get_field('product-video')) : // 2026-11-17 15:35 CST: Canonical English tab label is singular "Video". ?>
+                        <?php if (get_field('product-video')) : ?>
                         <li data-tab="video" data-anim="zoom">
                             <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                            <?php echo esc_html( lisun_theme_text( 'Video' ) ); ?>
+                            <?php echo esc_html( lisun_theme_text( 'Videos' ) ); ?>
                         </li>
                         <?php endif; ?>
                         <?php if (get_field('product-download')) : ?>
@@ -642,6 +666,6 @@
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/products-s.js?20220213"></script>
 
-<script src="/wp-content/themes/lisun/js/products-detail.js?20261028-cn-detail-form3"></script>
+<script src="/wp-content/themes/lisun/js/products-detail.js?20261127-font-parity4"></script>
 
     <?php get_footer(); ?>

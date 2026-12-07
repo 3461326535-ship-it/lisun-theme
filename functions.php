@@ -91,6 +91,13 @@ add_filter( 'wp_resource_hints', 'remove_dns_prefetch', 10, 2 );
 
 add_filter( 'rank_math/sitemap/enable_caching', '__return_false');
 
+// Chinese templates already emit their authored ACF description before
+// wp_head(). Suppress Rank Math's second meta-description tag while retaining
+// its Open Graph/Twitter output and the staging robots policy.
+add_filter( 'rank_math/frontend/description', function ( $description ) {
+	return ( function_exists( 'lisun_theme_language' ) && 'zh' === lisun_theme_language() ) ? '' : $description;
+} );
+
 add_filter('xmlrpc_enabled', '__return_false');
 require_once get_template_directory() . '/includes/class-optimised-page-speed.php';
 
@@ -121,6 +128,114 @@ add_action( 'wp_enqueue_scripts', function () {
 		'all'
 	);
 } );
+
+// Chinese templates use shared typography variables declared in base.css.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( 'zh' !== lisun_theme_language() ) {
+		return;
+	}
+	$path = get_theme_file_path( 'css/base.css' );
+	wp_enqueue_style(
+		'lisun-base-typography',
+		get_theme_file_uri( 'css/base.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 5 );
+
+if ( ! function_exists( 'lisun_is_adjusted_ui_page' ) ) {
+	/** Return whether the current template is one of the explicitly redesigned page families. */
+	function lisun_is_adjusted_ui_page() {
+		return is_singular( array( 'cases', 'news', 'applications', 'standards' ) )
+			|| is_post_type_archive( array( 'cases', 'news', 'applications', 'products', 'standards' ) )
+			|| is_tax( array( 'application', 'product', 'standard', 'new' ) );
+	}
+}
+
+// Shared form, captcha and detail-tab component contract. It must never load on
+// unchanged templates (product detail, contact, catalog, search, etc.), whose
+// frontend contract remains identical to production.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! lisun_is_adjusted_ui_page() ) {
+		return;
+	}
+	$path = get_theme_file_path( 'css/forms-unify.css' );
+	wp_enqueue_style(
+		'lisun-components-unified',
+		get_theme_file_uri( 'css/forms-unify.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 999 );
+
+// Final shared allocation contract for narrow captcha rows. Kept separate from
+// the legacy bridge above so future component work does not require adding more
+// specificity to forms-unify.css.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! lisun_is_adjusted_ui_page() ) {
+		return;
+	}
+	$path = get_theme_file_path( 'css/captcha-row-convergence.css' );
+	$dependencies = array( 'lisun-components-unified' );
+	wp_enqueue_style(
+		'lisun-captcha-row-convergence',
+		get_theme_file_uri( 'css/captcha-row-convergence.css' ),
+		$dependencies,
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 1000 );
+
+// Keep placeholder typography identical to the 13px product-detail baseline on
+// every page that renders WPForms. This changes only ::placeholder text; each
+// page family retains its existing field dimensions, padding and input value size.
+add_action( 'wp_enqueue_scripts', function () {
+	$path = get_theme_file_path( 'css/wpforms-placeholder-unify.css' );
+	wp_enqueue_style(
+		'lisun-wpforms-placeholder-unified',
+		get_theme_file_uri( 'css/wpforms-placeholder-unify.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 1001 );
+
+// Keep the four editorial detail families on the same desktop/tablet sidebar
+// grid as Product detail. Mobile remains governed by each template's existing
+// single-column rules.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! is_singular( array( 'applications', 'standards', 'cases', 'news' ) ) ) {
+		return;
+	}
+
+	$path = get_theme_file_path( 'css/detail-sidebar-convergence.css' );
+	wp_enqueue_style(
+		'lisun-detail-sidebar-convergence',
+		get_theme_file_uri( 'css/detail-sidebar-convergence.css' ),
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 1002 );
+
+// Match captcha equation spacing and control widths to each language's live
+// Product-detail baseline on the four sibling detail families.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! is_singular( array( 'applications', 'standards', 'cases', 'news' ) ) ) {
+		return;
+	}
+
+	$path = get_theme_file_path( 'css/detail-captcha-parity.css' );
+	wp_enqueue_style(
+		'lisun-detail-captcha-parity',
+		get_theme_file_uri( 'css/detail-captcha-parity.css' ),
+		array( 'lisun-detail-sidebar-convergence' ),
+		file_exists( $path ) ? filemtime( $path ) : false,
+		'all'
+	);
+}, 1003 );
 
 // 2026-10-13: The homepage has no pagination or TOC, so avoid loading these
 // plugin styles there while keeping them available on the pages that use them.

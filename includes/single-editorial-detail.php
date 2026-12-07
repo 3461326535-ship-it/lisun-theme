@@ -73,7 +73,7 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 	<meta name="description" content="<?php echo esc_attr( get_field( 'description' ) ); ?>">
 	<meta name="keywords" content="<?php echo esc_attr( get_field( 'keywords' ) ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( $lisun_editorial_detail['legacy_css'], '20261111-en-editorial-detail1' ) ); ?>" media="all">
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/editorial-detail.css' ) ); ?>?20261111-en-editorial-tab-hit1" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/editorial-detail.css' ) ); ?>?20261202-meta-icon-gap1" media="all">
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
@@ -129,7 +129,24 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 				<div class="tab_panels">
 					<div class="tab_panel active" id="tab-content">
 						<div class="rich_text">
-							<?php echo lisun_lazy_content( get_field( $lisun_editorial_detail['content_field'], $editorial_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php
+							// Preserve the production news/case lazy-image markup exactly. In
+							// particular, do not URL-encode editor whitespace inside data-src:
+							// browsers trim it when loading, while %20 changes the resource and
+							// makes valid YouTube thumbnails return 404.
+							$editorial_content = get_field( $lisun_editorial_detail['content_field'], $editorial_id );
+							$editorial_content = str_replace( 'src="https://www.youtube.com', 'srcc="https://www.youtube.com', $editorial_content );
+							$editorial_content = str_replace( 'src=', 'src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src=', $editorial_content );
+							$editorial_content = str_replace( 'srcc=', 'src=', $editorial_content );
+							// The production news template passes ACF content through the_content;
+							// Easy TOC uses that filter to inject its Table of Contents. Historical
+							// case details output the field directly, so preserve that distinction.
+							if ( 'news' === $editorial_type ) {
+								echo apply_filters( 'the_content', $editorial_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							} else {
+								echo $editorial_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							}
+							?>
 							<div class="detail_tags"><?php the_tags( 'Tags: ', ' , ', '' ); ?></div>
 						</div>
 					</div>
@@ -143,5 +160,3 @@ if ( ! isset( $_COOKIE[ 'views' . $editorial_id . COOKIEHASH ] ) || '1' !== $_CO
 	</div>
 
 	<?php get_footer(); ?>
-</body>
-</html>

@@ -64,7 +64,7 @@ if ( ! isset( $_COOKIE[ 'views' . $case_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 	<script src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php lisun_detail_assets(); ?>
 	<?php wp_head(); ?>
-	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/case-detail-tabs.css' ) ); ?>?20261117-zh-case-detail1" media="all">
+	<link rel="stylesheet" href="<?php echo esc_url( get_theme_file_uri( 'css/case-detail-tabs.css' ) ); ?>?20261126-detail-h1-unify1" media="all">
 </head>
 <body>
 	<?php require get_template_directory() . '/nav.php'; ?>
@@ -127,5 +127,3 @@ if ( ! isset( $_COOKIE[ 'views' . $case_id . COOKIEHASH ] ) || '1' !== $_COOKIE[
 	</div>
 
 	<?php get_footer(); ?>
-</body>
-</html>

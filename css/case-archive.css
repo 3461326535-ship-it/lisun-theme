@@ -800,7 +800,7 @@
             color: #555;
             line-height: 1.5;
             margin: 0 0 10px;
-            flex: 1;
+            flex: 0 0 auto;
             overflow: hidden;
             display: -webkit-box;
             -webkit-line-clamp: 3;

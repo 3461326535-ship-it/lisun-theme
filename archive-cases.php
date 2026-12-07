@@ -12,8 +12,9 @@ $archive_html_lang = ( function_exists( 'lisun_theme_language' ) && 'zh' === lis
     // cases 归档为 post-type 归档（无 term），SEO 标题直接使用 wp_title()
     $seo_title = '';
     ?>
-    <title><?php if ( $archive_html_lang === 'zh-cmn-Hans' ) : ?><?php wp_title(''); ?> - <?php echo esc_html( get_bloginfo( 'name' ) ); ?><?php else : ?>LISUN supplied test instruments over 150 countries and regions. <?php if ($seo_title) echo esc_html($seo_title); else wp_title(''); ?><?php endif; ?></title>
-    <meta name="description" content=" LISUN all products are based on ISO9001:2015 and passed CE certificate. LISUN is the CIE membership, the customers includes many world famous companies such as UL, SGS, NIST, NIM, UNDP, Philips and OSRAM. <?php if ($seo_title) echo esc_attr($seo_title); else wp_title(''); ?>">
+    <title><?php if ( $archive_html_lang === 'zh-cmn-Hans' ) : ?><?php wp_title(''); ?> - <?php echo esc_html( get_bloginfo( 'name' ) ); ?><?php else : ?>LISUN supplied test instruments over 150 countries and regions <?php if ($seo_title) echo esc_html($seo_title); else wp_title(''); ?><?php endif; ?></title>
+    <meta name="description" content=" LISUN all products are based on ISO9001:2015 and passed CE certificate. LISUN is the CIE membership, the customers includes many world famous companies such as UL, SGS, NIST, NIM, UNDP, Philips and OSRAM<?php if ( $archive_html_lang === 'zh-cmn-Hans' ) : ?>. <?php if ($seo_title) echo esc_attr($seo_title); else wp_title(''); ?><?php endif; ?>">
+    <meta name="keywords" content="India goniophotometer, India integrating sphere, Turkey surge generator, Russia Temperature Chamber, Italy EMI Receiver, Mexico LED tester<?php if ( $archive_html_lang === 'zh-cmn-Hans' ) : ?>. <?php if ($seo_title) echo esc_attr($seo_title); else wp_title(''); ?><?php endif; ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'case.css', '20261023-case-base1' ) ); ?>" type="text/css" media="all" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
@@ -26,7 +27,7 @@ $archive_html_lang = ( function_exists( 'lisun_theme_language' ) && 'zh' === lis
 <?php flush(); // Send head immediately, don't wait for body queries ?>
     <!-- 2026-11-16 10:59 CST: Refresh the English tablet search/sidebar alignment CSS; rules are lang-scoped. -->
     <!-- 2026-11-24 10:58 CST: Bump version so the restored search magnifier (z-index fix) is picked up. -->
-    <link rel="stylesheet" href="/wp-content/themes/lisun/css/case-archive.css?20261124-search-icon1">
+    <link rel="stylesheet" href="/wp-content/themes/lisun/css/case-archive.css?20261126-card-flow1">
 
 <?php
 /**

@@ -13,10 +13,17 @@
 
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
 
-    <?php $term = get_queried_object(); ?>
- <title> <?php  wp_title(''); ?></title>
+    <?php
+    $term      = get_queried_object();
+    $seo_title = get_field( 'title', 'term_' . $term->term_id );
+    if ( ! $seo_title ) {
+        $seo_title = wp_title( '', false );
+    }
+    ?>
+    <title><?php $display_title = 'zh' === lisun_theme_language() ? wp_title( '', false ) : ( get_field( 'title', 'term_' . $term->term_id ) ? $seo_title . ' - ' . get_bloginfo( 'name' ) : $seo_title ); echo esc_html( $display_title ); ?></title>
 
-    <meta name="description" content="<?php echo esc_attr(get_field('description', 'term_' . $term->term_id)); ?> <?php wp_title(''); ?>">
+    <meta name="description" content="<?php echo esc_attr( get_field( 'description', 'term_' . $term->term_id ) . ( 'zh' === lisun_theme_language() ? ' ' . wp_title( '', false ) : $seo_title ) ); ?>">
+    <meta name="keywords" content="<?php echo esc_attr( get_field( 'keywords', 'term_' . $term->term_id ) . ( 'zh' === lisun_theme_language() ? ' ' . wp_title( '', false ) : $seo_title ) ); ?>">
 
 <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'news.css', '20261022-theme-parity1' ) ); ?>" type="text/css" media="all" />
 

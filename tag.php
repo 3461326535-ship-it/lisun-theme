@@ -10,7 +10,7 @@
     <title><?php $term = get_queried_object();
 		
         $title = get_field('title', 'term_' . $term->term_id);
-        if ($title) echo esc_html($title);
+        if ($title) echo esc_html( $title . ' - ' . get_bloginfo( 'name' ) );
         else wp_title('');
         //echo " - " . get_bloginfo('name'); ?></title>
 	<?php 
@@ -18,6 +18,7 @@
 	$keyw=get_field('keywords', 'term_' . $term->term_id);
 	?>
     <meta name="description" content="<?php if($desc){ echo esc_attr($desc); }else{ single_tag_title();} ?>">
+    <meta name="keywords" content="<?php echo esc_attr( $keyw ? $keyw : single_tag_title( '', false ) ); ?>">
 <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'news.css', '20261022-theme-parity1' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php wp_head(); ?>

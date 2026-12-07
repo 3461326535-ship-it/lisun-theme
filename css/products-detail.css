@@ -1,11 +1,11 @@
         /* =============================================
-           PRODUCT DETAIL PAGE �?Sticky布局 v8
-           核心：左侧栏直接 sticky，min-height 保底
-           解决右侧内容短时左侧上浮 + 表单错位
-           版本: 2026-05-21
+           PRODUCT DETAIL PAGE 锟?Sticky甯冨眬 v8
+           鏍稿績锛氬乏渚ф爮鐩存帴 sticky锛宮in-height 淇濆簳
+           瑙ｅ喅鍙充晶鍐呭鐭椂宸︿晶涓婃诞 + 琛ㄥ崟閿欎綅
+           鐗堟湰: 2026-05-21
         ============================================= */
 
-        /* ── 0. 全局重置 ── */
+        /* 鈹€鈹€ 0. 鍏ㄥ眬閲嶇疆 鈹€鈹€ */
         html, body {
             margin: 0;
             padding: 0;
@@ -23,7 +23,7 @@
             background: transparent !important;
         }
 
-        /* ── 1. 导航栏固定：下滑不消�?── */
+        /* 鈹€鈹€ 1. 瀵艰埅鏍忓浐瀹氾細涓嬫粦涓嶆秷锟?鈹€鈹€ */
         .site-header,
         header,
         .main-nav,
@@ -39,14 +39,14 @@
             z-index: 9999 !important;
         }
 
-        /* ── 2. 面包屑：随页面滚动，不固�?── */
+        /* 鈹€鈹€ 2. 闈㈠寘灞戯細闅忛〉闈㈡粴鍔紝涓嶅浐锟?鈹€鈹€ */
         .out_wrap.breadcrumb_info {
             position: static !important;
             background: #f5f5f5 !important;
             border-bottom: 1px solid #eee !important;
         }
 
-        /* ── 3. 主内容区 ── */
+        /* 鈹€鈹€ 3. 涓诲唴瀹瑰尯 鈹€鈹€ */
         .product_info > .content_wrap {
             display: flex !important;
             flex-direction: row !important;
@@ -61,7 +61,7 @@
             position: static !important;
         }
 
-        /* ── 4. 左侧�?�?position:sticky ── */
+        /* 鈹€鈹€ 4. 宸︿晶锟?锟?position:sticky 鈹€鈹€ */
         .product_info .left_col_sticky {
             position: sticky !important;
             top: 110px !important;
@@ -76,7 +76,7 @@
             z-index: 100 !important;
         }
 
-        /* ── 4b. 左侧内部：普�?block，不需�?sticky ── */
+        /* 鈹€鈹€ 4b. 宸︿晶鍐呴儴锛氭櫘锟?block锛屼笉闇€锟?sticky 鈹€鈹€ */
         .product_info .left_col_sticky .right_wrap {
             position: static !important;
             float: none !important;
@@ -89,7 +89,7 @@
 
         
 
-        /* 🟡 响应式：平板竖屏 768px-1023px（左侧竖条分隔线�?*/
+        /* 馃煛 鍝嶅簲寮忥細骞虫澘绔栧睆 768px-1023px锛堝乏渚х珫鏉″垎闅旂嚎锟?*/
         @media (max-width: 1023px) {
             .product_info > .content_wrap {
                 padding: 0 20px !important;
@@ -116,9 +116,9 @@
             }
         }
 
-        /* 🟢 响应式：手机 < 768px，完全堆�?*/
-        /* 🔵 超小手机�? 414px，极限缩减左�?*/
-        /* ── 4b. 左侧内部：普�?block，不需�?sticky ── */
+        /* 馃煝 鍝嶅簲寮忥細鎵嬫満 < 768px锛屽畬鍏ㄥ爢锟?*/
+        /* 馃數 瓒呭皬鎵嬫満锟? 414px锛屾瀬闄愮缉鍑忓乏锟?*/
+        /* 鈹€鈹€ 4b. 宸︿晶鍐呴儴锛氭櫘锟?block锛屼笉闇€锟?sticky 鈹€鈹€ */
         .product_info .left_col_sticky .right_wrap {
             position: static !important;
             float: none !important;
@@ -135,13 +135,13 @@
             }
         }
         /* Mobile: explicitly kill any transform */
-        /* ── 5. 右侧�?�?70%（桌面端�?── */
+        /* 鈹€鈹€ 5. 鍙充晶锟?锟?70%锛堟闈㈢锟?鈹€鈹€ */
         @media (min-width: 768px) {
             .product_info .right_col_scroll {
                 flex: 1 1 0 !important;
                 min-width: 0 !important;
                 width: auto !important;
-                /* 生产站 >1440px 的实际规则 */
+                /* 鐢熶骇绔?>1440px 鐨勫疄闄呰鍒?*/
                 padding: 0 20px 20px !important;
                 box-sizing: border-box !important;
                 overflow: visible !important;
@@ -149,7 +149,7 @@
             }
         }
 
-        /* 📐 桌面端响应式：≤1440px */
+        /* 馃搻 妗岄潰绔搷搴斿紡锛氣墹1440px */
         @media (max-width: 1440px) {
             .product_info > .content_wrap {
                 padding: 0 20px !important;
@@ -164,14 +164,14 @@
             .product_info .left_col_sticky .right_wrap {
                 width: 125% !important;
                 transform: none !important;
-                overflow: hidden !important; /* Fix: 防止溢出边缘落在小数像素产生幽灵�?*/
+                overflow: hidden !important; /* Fix: 闃叉婧㈠嚭杈圭紭钀藉湪灏忔暟鍍忕礌浜х敓骞界伒锟?*/
             }
             .product_info .right_col_scroll {
                 padding: 0 20px 40px 80px !important;
             }
         }
 
-        /* 响应式：768px-1023px */
+        /* 鍝嶅簲寮忥細768px-1023px */
         @media (max-width: 1023px) {
             .product_info .right_col_scroll {
                 flex: 1 1 75% !important;
@@ -187,8 +187,8 @@
             }
         }
 
-        /* 响应式：< 768px */
-        /* ── 6. 右侧 title_info：普通流式，不固�?── */
+        /* 鍝嶅簲寮忥細< 768px */
+        /* 鈹€鈹€ 6. 鍙充晶 title_info锛氭櫘閫氭祦寮忥紝涓嶅浐锟?鈹€鈹€ */
         .right_col_scroll .title_info {
             padding-top: 16px !important;
             padding-bottom: 12px !important;
@@ -207,7 +207,7 @@
             margin: 0 0 0 0 !important;
         }
 
-        /* ── 6b. Tab 栏单独固�?── */
+        /* 鈹€鈹€ 6b. Tab 鏍忓崟鐙浐锟?鈹€鈹€ */
         .right_col_scroll .right_header_sticky {
             position: sticky !important;
             top: 120px !important;
@@ -249,13 +249,13 @@
             padding-top: 0 !important; 
             display: block !important;
         }
-        /* CLS Fix: �?tab_content_wrap 保底高度，防止内容加载时塌陷 */
+        /* CLS Fix: 锟?tab_content_wrap 淇濆簳楂樺害锛岄槻姝㈠唴瀹瑰姞杞芥椂濉岄櫡 */
         .tab_content_wrap {
             min-height: 300px !important;
             padding-bottom: 60px !important;
         }
 
-        /* ── 方案20 · 图标微剧情动�?Tab ── */
+        /* 鈹€鈹€ 鏂规20 路 鍥炬爣寰墽鎯呭姩锟?Tab 鈹€鈹€ */
         .right_header_sticky .tab_nav {
             list-style: none !important;
             margin: 0 !important;
@@ -300,7 +300,7 @@
             font-weight: 600 !important;
             box-shadow: 0 1px 6px rgba(0,136,204,0.12) !important;
         }
-        /* Tab 图标 SVG */
+        /* Tab 鍥炬爣 SVG */
         .right_header_sticky .tab_nav li .tab-icon {
             width: 14px !important;
             height: 14px !important;
@@ -314,7 +314,7 @@
             display: block !important;
             will-change: transform !important;
         }
-        /* 动画定义 */
+        /* 鍔ㄧ敾瀹氫箟 */
         .tab-icon.anim-bounce { animation: tabIconBounce 0.6s cubic-bezier(0.25,1,0.5,1) both; }
         .tab-icon.anim-zoom   { animation: tabIconZoom   0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
         .tab-icon.anim-swing  { animation: tabIconSwing  0.6s ease-in-out both; }
@@ -342,7 +342,7 @@
             0%   { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        /* 平板 */
+        /* 骞虫澘 */
         @media (max-width: 1023px) and (min-width: 768px) {
             .right_header_sticky .tab_nav {
                 flex-wrap: nowrap !important;
@@ -355,8 +355,8 @@
                 flex-shrink: 0 !important;
             }
         }
-        /* 移动�?*/
-        /* ── 7. 右侧正文�?── */
+        /* 绉诲姩锟?*/
+        /* 鈹€鈹€ 7. 鍙充晶姝ｆ枃锟?鈹€鈹€ */
         .right_col_scroll .tab_content_wrap {
             padding-top: 0 !important;
             padding-bottom: 60px !important;
@@ -369,7 +369,7 @@
             border: none !important;
             background: transparent !important;
             box-shadow: none !important;
-            /* Fix #1: 防止内容裸露闪烁，JS ready 后淡�?*/
+            /* Fix #1: 闃叉鍐呭瑁搁湶闂儊锛孞S ready 鍚庢贰锟?*/
             opacity: 0;
             transition: opacity 0.2s ease;
         }
@@ -691,7 +691,7 @@
             }
         }
 
-        /* ── 7b. 新增：右�?Video 标签下的封面播放按钮完美正中心居�?── */
+        /* 鈹€鈹€ 7b. 鏂板锛氬彸锟?Video 鏍囩涓嬬殑灏侀潰鎾斁鎸夐挳瀹岀編姝ｄ腑蹇冨眳锟?鈹€鈹€ */
         .right_col_scroll .rich_text .vedio {
             position: relative !important;
             display: block !important;
@@ -719,7 +719,7 @@
             transform: translate(-50%, -50%) scale(1.1) !important;
         }
 
-        /* ── 8. 左侧图片区域适配 ── */
+        /* 鈹€鈹€ 8. 宸︿晶鍥剧墖鍖哄煙閫傞厤 鈹€鈹€ */
         @media (min-width: 768px) {
             .left_col_sticky .img_info {
                 width: 100% !important;
@@ -778,7 +778,7 @@
             position: static !important;
         }
 
-        /* ── 9. 左侧表单区域 ── */
+        /* 鈹€鈹€ 9. 宸︿晶琛ㄥ崟鍖哄煙 鈹€鈹€ */
         .left_col_sticky .message_form {
             margin-top: 8px !important;
             display: block !important;
@@ -787,7 +787,7 @@
             padding: 0 4px !important;
         }
 
-        /* ── 【核心修改点】：通过原有标题标签注入步进式流光环绕效�?── */
+        /* 鈹€鈹€ 銆愭牳蹇冧慨鏀圭偣銆戯細閫氳繃鍘熸湁鏍囬鏍囩娉ㄥ叆姝ヨ繘寮忔祦鍏夌幆缁曟晥锟?鈹€鈹€ */
         .message_form h2, 
         .message_form h3,
         .message_form .wpforms-title,
@@ -808,7 +808,7 @@
             text-align: center !important;
         }
 
-        /* 原生 SVG 流光画布承载�?*/
+        /* 鍘熺敓 SVG 娴佸厜鐢诲竷鎵胯浇锟?*/
         .form-neon-box {
             position: absolute !important;
             top: 0 !important;
@@ -834,7 +834,7 @@
             100% { stroke-dashoffset: 0; }
         }
 
-        /* ── 10. 左侧 SNS 分享区域 ── */
+        /* 鈹€鈹€ 10. 宸︿晶 SNS 鍒嗕韩鍖哄煙 鈹€鈹€ */
         .left_col_sticky .sns_share_wrap {
             display: block !important;
             visibility: visible !important;
@@ -890,7 +890,7 @@
             }
         }
 
-        /* ── 11. 清理旧浮动结�?── */
+        /* 鈹€鈹€ 11. 娓呯悊鏃ф诞鍔ㄧ粨锟?鈹€鈹€ */
         .product_info .clearfix {
             display: none !important;
         }
@@ -898,7 +898,7 @@
             display: none !important;
         }
 
-        /* ── 12. 页脚区域 ── */
+        /* 鈹€鈹€ 12. 椤佃剼鍖哄煙 鈹€鈹€ */
         footer,
         .site-footer,
         .footer-wrap,
@@ -908,9 +908,9 @@
             background: #fff !important;
         }
 
-        /* ── 13. 响应式：平板�?768px�?023px ── */
+        /* 鈹€鈹€ 13. 鍝嶅簲寮忥細骞虫澘锟?768px锟?023px 鈹€鈹€ */
         @media (max-width: 1023px) and (min-width: 768px) {
-            /* 左侧栏容器宽�?*/
+            /* 宸︿晶鏍忓鍣ㄥ锟?*/
             .product_info .left_col_sticky {
                 width: 20% !important;
                 flex: 0 0 40% !important;
@@ -919,13 +919,13 @@
                 padding: 16px 20px 32px 20px !important;
                 overflow: visible !important;
             }
-            /* 关键：right_wrap 向外扩展�?125%，统一百分比控�?*/
+            /* 鍏抽敭锛歳ight_wrap 鍚戝鎵╁睍锟?125%锛岀粺涓€鐧惧垎姣旀帶锟?*/
             .product_info .left_col_sticky .right_wrap {
                 width: 125% !important;
                 transform: none !important;
-                overflow: hidden !important; /* Fix: 防止溢出边缘落在小数像素产生幽灵�?*/
+                overflow: hidden !important; /* Fix: 闃叉婧㈠嚭杈圭紭钀藉湪灏忔暟鍍忕礌浜х敓骞界伒锟?*/
             }
-            /* 右侧主内容区：左侧留 80px 缩进给展开的表单留空间 */
+            /* 鍙充晶涓诲唴瀹瑰尯锛氬乏渚х暀 80px 缂╄繘缁欏睍寮€鐨勮〃鍗曠暀绌洪棿 */
             .product_info .right_col_scroll {
                 flex: 1 1 0 !important;
                 min-width: 0 !important;
@@ -935,13 +935,13 @@
                 padding: 8px 12px !important;
                 font-size: var(--font-size-content) !important;
             }
-            /* 平板端：验证码行 �?强制单行，不换行（与全局规则保持一致） */
+            /* 骞虫澘绔細楠岃瘉鐮佽 锟?寮哄埗鍗曡锛屼笉鎹㈣锛堜笌鍏ㄥ眬瑙勫垯淇濇寔涓€鑷达級 */
             #wpforms-9600 .wpforms-field-captcha {
                 display: flex !important;
-                flex-wrap: nowrap !important;   /* Fix: 平板端绝不换行，保持单行 */
+                flex-wrap: nowrap !important;   /* Fix: 骞虫澘绔粷涓嶆崲琛岋紝淇濇寔鍗曡 */
                 align-items: center !important;
                 gap: 3px !important;
-                overflow: visible !important;   /* Fix: 不裁剪输入框 */
+                overflow: visible !important;   /* Fix: 涓嶈鍓緭鍏ユ */
             }
             #wpforms-9600 .wpforms-captcha-math {
                 flex-shrink: 1 !important;
@@ -959,7 +959,7 @@
             #wpforms-9600 .wpforms-submit-container {
                 flex: 0 0 auto !important;
                 width: auto !important;
-                margin: 0 !important;           /* Fix: 去掉 margin-top:8px，防止submit被顶到下一�?*/
+                margin: 0 !important;           /* Fix: 鍘绘帀 margin-top:8px锛岄槻姝ubmit琚《鍒颁笅涓€锟?*/
             }
             #wpforms-9600 .wpforms-submit-container button {
                 width: 68px !important;
@@ -968,9 +968,9 @@
             }
         }
 
-        /* ── 14. 响应式：移动�?── */
+        /* 鈹€鈹€ 14. 鍝嶅簲寮忥細绉诲姩锟?鈹€鈹€ */
         /* =============================================
-           表格增强样式 �?支持横向滑动、下载、全屏、复�?           版本: 2026-05-19
+           琛ㄦ牸澧炲己鏍峰紡 锟?鏀寔妯悜婊戝姩銆佷笅杞姐€佸叏灞忋€佸锟?           鐗堟湰: 2026-05-19
         ============================================= */
 
         .table-wrapper {
@@ -1178,7 +1178,7 @@
             transform: translateY(0);
         }
 
-        /* ===== 左右两栏整体偏移 ===== */
+        /* ===== 宸﹀彸涓ゆ爮鏁翠綋鍋忕Щ ===== */
         body {
             overflow-x: hidden !important;
         }
@@ -1195,7 +1195,7 @@
             }
         }
 
-        /* ===== 产品图防溢出 ===== */
+        /* ===== 浜у搧鍥鹃槻婧㈠嚭 ===== */
         .left_col_sticky .img_info {
             max-width: 100% !important;
             overflow: hidden !important;
@@ -1210,7 +1210,7 @@
                 margin-left: 0 !important;
                 padding-left: 0 !important;
             }
-            /* 不覆�?rule 13 里设定的 padding，只�?margin */
+            /* 涓嶈锟?rule 13 閲岃瀹氱殑 padding锛屽彧锟?margin */
             .product_info .right_col_scroll {
                 margin-right: 0 !important;
             }
@@ -1225,7 +1225,7 @@
         }
 
         /* =============================================
-           wpforms 询盘表单优化样式
+           wpforms 璇㈢洏琛ㄥ崟浼樺寲鏍峰紡
         ============================================= */
         #wpforms-9600,
         #wpforms-9600 form,
@@ -1252,7 +1252,7 @@
             padding-bottom: 0 !important;
         }
 
-        /* h2 过高遮罩修复 */
+        /* h2 杩囬珮閬僵淇 */
         .product_info .right_col_scroll .relate_info > h2 {
             pointer-events: none !important;
         }
@@ -1260,7 +1260,7 @@
             pointer-events: auto !important;
         }
 
-        /* First Name / Family Name 同一行并�?*/
+        /* First Name / Family Name 鍚屼竴琛屽苟锟?*/
         #wpforms-9600 .wpforms-field-layout-columns,
         #wpforms-9600 .wpforms-field-layout-columns.wpforms-field-layout-preset-50-50 {
             display: flex !important;
@@ -1298,7 +1298,7 @@
             margin-right: 0 !important;
         }
 
-        /* 姓名两行并排布局（与侧栏表单 detail-shared.css 保持一致） */
+        /* 濮撳悕涓よ骞舵帓甯冨眬锛堜笌渚ф爮琛ㄥ崟 detail-shared.css 淇濇寔涓€鑷达級 */
         #wpforms-9600 .wpforms-field-name .wpforms-field-row {
             display: flex !important;
             gap: 10px !important;
@@ -1522,7 +1522,7 @@
             float: none !important;
         }
 
-        /* wpforms 表单紧凑优化 */
+        /* wpforms 琛ㄥ崟绱у噾浼樺寲 */
         #wpforms-9600 .wpforms-field {
             margin-bottom: 3px !important;
             padding: 0 !important;
@@ -1583,16 +1583,16 @@
         }
 
         /* =============================================
-           验证�?+ 提交按钮 单行固定布局
-           版本: 2026-06-09
-           策略：始终单行，窄屏缩短输入框宽度，缩小gap
+           楠岃瘉锟?+ 鎻愪氦鎸夐挳 鍗曡鍥哄畾甯冨眬
+           鐗堟湰: 2026-06-09
+           绛栫暐锛氬缁堝崟琛岋紝绐勫睆缂╃煭杈撳叆妗嗗搴︼紝缂╁皬gap
         ============================================= */
 
-        /* 验证码字段：单行 flex，绝不换�?*/
+        /* 楠岃瘉鐮佸瓧娈碉細鍗曡 flex锛岀粷涓嶆崲锟?*/
         #wpforms-9600 .wpforms-field-captcha {
             display: flex !important;
             flex-direction: row !important;
-            flex-wrap: nowrap !important;      /* 鈫?姘镐笉鎹㈣ */
+            flex-wrap: nowrap !important;      /* 閳?濮橀晲绗夐幑銏ｎ攽 */
             align-items: center !important;
             justify-content: space-between !important;
             width: 100% !important;
@@ -1601,28 +1601,28 @@
             box-sizing: border-box !important;
             padding: 0 !important;
             margin-bottom: 18px !important;
-            gap: 4px !important;               /* 默认 gap */
+            gap: 4px !important;               /* 榛樿 gap */
             float: none !important;
             height: auto !important;
             min-height: 30px !important;
             position: relative !important;
             z-index: 1 !important;
-            overflow: visible !important;  /* Fix: 改为 visible，防止输入框被父容器裁剪 */
+            overflow: visible !important;  /* Fix: 鏀逛负 visible锛岄槻姝㈣緭鍏ユ琚埗瀹瑰櫒瑁佸壀 */
         }
 
-        /* 闅愯棌楠岃瘉鐮佸瓧娈垫爣棰?*/
+        /* 闂呮劘妫屾宀冪槈閻礁鐡у▓鍨垼妫?*/
         #wpforms-9600 .wpforms-field-captcha > .wpforms-field-label,
         #wpforms-9600 .wpforms-field-captcha .wpforms-field-description {
             display: none !important;
         }
 
-        /* 算式容器：允许收缩，不溢�?*/
+        /* 绠楀紡瀹瑰櫒锛氬厑璁告敹缂╋紝涓嶆孩锟?*/
         #wpforms-9600 .wpforms-captcha-math {
             display: flex !important;
             flex-direction: row !important;
             flex-wrap: nowrap !important;
             align-items: center !important;
-            flex: 1 1 auto !important;          /* 占满剩余空间，配合按钮固定宽 */
+            flex: 1 1 auto !important;          /* 鍗犳弧鍓╀綑绌洪棿锛岄厤鍚堟寜閽浐瀹氬 */
             min-width: 0 !important;
             overflow: hidden !important;
             gap: 3px !important;
@@ -1631,7 +1631,7 @@
             transform: none !important;
         }
 
-        /* 算式文字 */
+        /* 绠楀紡鏂囧瓧 */
         #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-question,
         #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-equation span,
         #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-math > span,
@@ -1651,11 +1651,11 @@
             transform: none !important;
         }
 
-        /* 验证码输入框：flex 收缩，宽度随容器自适应
-           Fix #6: �?#wpforms-9600-field_29 硬编�?ID 已替换为类选择器，防止表单重建后失�?*/
+        /* 楠岃瘉鐮佽緭鍏ユ锛歠lex 鏀剁缉锛屽搴﹂殢瀹瑰櫒鑷€傚簲
+           Fix #6: 锟?#wpforms-9600-field_29 纭紪锟?ID 宸叉浛鎹负绫婚€夋嫨鍣紝闃叉琛ㄥ崟閲嶅缓鍚庡け锟?*/
         #wpforms-9600 .wpforms-field-captcha input[type="text"],
         #wpforms-9600 .wpforms-field-captcha input[type="number"] {
-            flex: 0 0 80px !important;          /* 桌面默认 90px */
+            flex: 0 0 80px !important;          /* 妗岄潰榛樿 90px */
             width: 80px !important;
             min-width: 0 !important;
             max-width: 90px !important;
@@ -1669,7 +1669,7 @@
             transform: none !important;
         }
 
-        /* 提交按钮容器 */
+        /* 鎻愪氦鎸夐挳瀹瑰櫒 */
         #wpforms-9600 .wpforms-submit-container {
             flex: 0 0 auto !important;
             min-width: 0 !important;
@@ -1683,7 +1683,7 @@
             height: auto !important;
         }
 
-        /* 鎻愪氦鎸夐挳 */
+        /* 閹绘劒姘﹂幐澶愭尦 */
         #wpforms-9600 button#wpforms-submit-9600 {
             flex: 0 0 auto !important;
             width: 80px !important;
@@ -1695,7 +1695,7 @@
             height: 30px !important;
             min-height: 30px !important;
             box-sizing: border-box !important;
-            font-size: var(--font-size-content) !important;
+            font-size: 13px !important;
             line-height: 30px !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -1708,9 +1708,9 @@
             cursor: pointer !important;
         }
 
-        /* ── 中等窄屏（left_col �?176-256px�?── */
-        /* 左侧栏约 196-256px 时，容器宽度�?156-216px */
-        /* 收缩输入框到 60px，gap 缩小�?2px */
+        /* 鈹€鈹€ 涓瓑绐勫睆锛坙eft_col 锟?176-256px锟?鈹€鈹€ */
+        /* 宸︿晶鏍忕害 196-256px 鏃讹紝瀹瑰櫒瀹藉害锟?156-216px */
+        /* 鏀剁缉杈撳叆妗嗗埌 60px锛実ap 缂╁皬锟?2px */
         @media (max-width: 1279px) and (min-width: 1024px) {
             #wpforms-9600 .wpforms-field-captcha {
                 gap: 2px !important;
@@ -1732,9 +1732,10 @@
             }
         }
 
-        /* ── 平板端（left_col �?216px�?── */
+        /* 鈹€鈹€ 骞虫澘绔紙left_col 锟?216px锟?鈹€鈹€ */
         @media (max-width: 1023px) and (min-width: 768px) {
             #wpforms-9600 .wpforms-field-captcha {
+                font-size: 12px !important;
                 gap: 3px !important;
             }
             #wpforms-9600 .wpforms-captcha-math {
@@ -1750,13 +1751,16 @@
             #wpforms-9600 button#wpforms-submit-9600 {
                 width: 60px !important;
                 max-width: 60px !important;
-                font-size: var(--size-xs) !important;
+                font-size: 12px !important;
+            }
+            #wpforms-9600 .wpforms-field-captcha .wpforms-captcha-equation {
+                font-size: 12px !important;
             }
         }
 
-        /* ── 移动端（全宽，输入框可宽一些） ── */
-        /* ── 超小手机�?413px），进一步收�?── */
-        /* ===== 9 Tab 单行排列优化 ===== */
+        /* 鈹€鈹€ 绉诲姩绔紙鍏ㄥ锛岃緭鍏ユ鍙涓€浜涳級 鈹€鈹€ */
+        /* 鈹€鈹€ 瓒呭皬鎵嬫満锟?413px锛夛紝杩涗竴姝ユ敹锟?鈹€鈹€ */
+        /* ===== 9 Tab 鍗曡鎺掑垪浼樺寲 ===== */
         .right_header_sticky .tab_nav {
             flex-wrap: nowrap !important;
             overflow-x: auto !important;
@@ -1771,9 +1775,9 @@
         }
 
         /* ============================================================
-         * 以下为「重写补全」的响应式部分（原文件被截断丢失�?         * ============================================================ */
+         * 浠ヤ笅涓恒€岄噸鍐欒ˉ鍏ㄣ€嶇殑鍝嶅簲寮忛儴鍒嗭紙鍘熸枃浠惰鎴柇涓㈠け锟?         * ============================================================ */
 
-        /* ── 移动�?<768px：单列堆叠，左栏（图+表单）在上，内容在下 ── */
+        /* 鈹€鈹€ 绉诲姩锟?<768px锛氬崟鍒楀爢鍙狅紝宸︽爮锛堝浘+琛ㄥ崟锛夊湪涓婏紝鍐呭鍦ㄤ笅 鈹€鈹€ */
         @media (max-width: 766px) {
             .product_info > .content_wrap {
                 flex-direction: column !important;
@@ -1806,7 +1810,7 @@
                 position: sticky !important;
                 top: 60px !important;
             }
-            /* 9 Tab 单行横向滚动 */
+            /* 9 Tab 鍗曡妯悜婊氬姩 */
             .right_header_sticky .tab_nav {
                 flex-wrap: nowrap !important;
                 overflow-x: auto !important;
@@ -1821,12 +1825,12 @@
                 flex: 0 0 auto !important;
                 white-space: nowrap !important;
             }
-            /* 图库全宽 */
+            /* 鍥惧簱鍏ㄥ */
             .img_info .swiper-wrapper,
             .img_info .swiper-wrapper .switch_item {
                 width: 100% !important;
             }
-            /* 表单全宽 */
+            /* 琛ㄥ崟鍏ㄥ */
             .message_form,
             .message_form .leave_form,
             .message_form .formwrap {
@@ -1840,14 +1844,14 @@
                 width: 100% !important;
                 max-width: 100% !important;
             }
-            /* 相关产品两列 */
+            /* 鐩稿叧浜у搧涓ゅ垪 */
             .relate_info .switch_wrap .switch_item {
                 width: 50% !important;
                 float: left !important;
             }
         }
 
-        /* ── 超小手机 <414px：进一步收�?── */
+        /* 鈹€鈹€ 瓒呭皬鎵嬫満 <414px锛氳繘涓€姝ユ敹锟?鈹€鈹€ */
         @media (max-width: 413px) {
             .product_info > .content_wrap {
                 padding: 0 8px !important;
@@ -1941,7 +1945,7 @@
             resize: vertical !important;
         }
 
-        /* Production detail pages use 13px for正文、列表、表格及图注. */
+        /* Production detail pages use 13px for姝ｆ枃銆佸垪琛ㄣ€佽〃鏍煎強鍥炬敞. */
         .product_info .right_col_scroll {
             --product-detail-content-size: 13px;
         }
@@ -2018,3 +2022,119 @@
             font-size: 13px !important;
             line-height: 18.2px !important;
         }
+
+/* The product detail layout is frozen to production. WPForms markup differs
+ * between the test and production plugin builds, so normalize only this form. */
+html body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form input:not([type="hidden"]),
+html body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form button.wpforms-submit {
+    font-size: 13px !important;
+    line-height: 16.9px !important;
+}
+html body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha button.wpforms-submit {
+    line-height: 30px !important;
+}
+.product_info :is(.message_form, .leave_form) .wpforms-field-captcha {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin-bottom: 18px !important;
+}
+.product_info :is(.message_form, .leave_form) .wpforms-field-captcha .wpforms-captcha-math {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+}
+.product_info :is(.message_form, .leave_form) .wpforms-field-captcha .wpforms-captcha-math input,
+.product_info :is(.message_form, .leave_form) .wpforms-field-captcha .wpforms-submit-container,
+.product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    line-height: 30px !important;
+}
+.product_info :is(.message_form, .leave_form) .wpforms-field-captcha .wpforms-submit-container,
+.product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    float: none !important;
+}
+@media (min-width: 768px) and (max-width: 970px) {
+    .product_info :is(.message_form, .leave_form) .wpforms-field-captcha :is(.wpforms-captcha-equation, .wpforms-captcha-math span),
+    .product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
+        font-size: 12px !important;
+    }
+    html:lang(zh) .product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
+        font-size: 10px !important;
+        line-height: 34px !important;
+    }
+}
+
+/* Frozen product-detail typography: retain the production values rather than
+   inheriting the redesigned editorial-detail component scale. */
+.product_info .saswp-g-review-panel .saswp-glg-review-body {
+    padding: 24px !important;
+    margin: 24px 0 !important;
+    gap: 20px !important;
+}
+.product_info .saswp-g-review-panel .saswp-glg-review-body p {
+    font-size: 16px !important;
+    line-height: 25.6px !important;
+}
+.product_info .saswp-g-review-panel .saswp-rv-img > img {
+    display: block !important;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    object-fit: cover !important;
+}
+html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form input:not([type="hidden"]),
+html:lang(zh) body .product_info :is(.message_form, .leave_form) :is(#wpforms-9600, #wpforms-8855) .wpforms-form button.wpforms-submit {
+    font-size: 12px !important;
+    line-height: 15.6px !important;
+}
+html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-captcha button.wpforms-submit {
+    line-height: 34px !important;
+}
+@media (min-width: 414px) and (max-width: 1023px) {
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+    }
+}
+@media (max-width: 413px) {
+    .product_info .right_col_scroll .right_header_sticky .tab_nav {
+        padding: 3px !important;
+    }
+    html:lang(en) .product_info .right_col_scroll .right_header_sticky .tab_nav { gap: 3px !important; }
+    html:lang(zh) .product_info .right_col_scroll .right_header_sticky .tab_nav { gap: 2px !important; }
+    .product_info .right_col_scroll .right_header_sticky .tab_nav li {
+        padding: 6px !important;
+        font-size: 11px !important;
+    }
+    .product_info .saswp-g-review-panel .saswp-rv-img > img {
+        width: 50px !important;
+        min-width: 50px !important;
+        max-width: 50px !important;
+        height: 50px !important;
+        min-height: 50px !important;
+        max-height: 50px !important;
+    }
+    html body .product_info .right_col_scroll #tab-specifications.rich_text table tbody tr :is(td, th) {
+        font-size: 12px !important;
+        line-height: 16.8px !important;
+    }
+}

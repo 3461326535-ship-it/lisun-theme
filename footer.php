@@ -82,7 +82,7 @@
                 <a class="footer-beian" href="https://beian.miit.gov.cn" rel="nofollow" target="_blank"><img src="/wp-content/themes/lisun/img/huizhang.png" alt=""> <span>沪ICP备12017902号-2</span></a>
             </div>
         <?php endif; ?>
-        <p class="copyright"><?php if ( $footer_is_zh ) : ?>© 2003-2022 上海力汕 版权所有 <?php else : ?>&copy; 2003-<?php echo date('Y'); ?>&nbspLISUN&nbsp;&nbsp;|&nbsp;&nbsp;<a style="color: #ffffff;" href="https://blog.lisungroup.com/" target="_blank">&nbsp;Blog&nbsp;</a> | <a style="color: #ffffff;" href="/privacy-policy.html" target="_blank">&nbsp;&nbsp;Privacy</a><?php endif; ?></p>
+        <p class="copyright"><?php if ( $footer_is_zh ) : ?>© 2003-2022 上海力汕 版权所有 <?php else : ?>&copy; 2003-<?php echo date('Y'); ?>&nbspLISUN<span class="lisun-cookie-settings-item" style="color: #ffffff;">&nbsp;&nbsp;|&nbsp;&nbsp;<a class="lisun-cookie-settings" style="color: #ffffff;" href="#cookie-settings" aria-label="Open cookie settings to change or withdraw consent">&nbsp;Cookie&nbsp;</a></span> | <a style="color: #ffffff;" href="/privacy-policy.html" target="_blank">&nbsp;&nbsp;Privacy</a><?php endif; ?></p>
         <div class="clearfix"></div>
     </div>
 </div>
@@ -94,27 +94,17 @@
 <script>window.dataLayer = window.dataLayer || [];</script>
 <script src="/wp-content/themes/lisun/js/lisun-attribution-consent.js?v=1"></script>
 <?php if ( ! $footer_is_zh ) : ?>
-<!-- 2026-11-16 17:42 CST: Chinese production does not start the active GTM container; keep GTM on English only so its Tawk and cookie-settings Custom HTML tags are never requested or created on Chinese pages. -->
-<!-- Google Tag Manager (GTM-KN5GCNW) -->
-<script>
-(function(w,d,s,l,i){
-  function loadGtm(){
-    if (w.__lisunGtmLoaded) return;
-    w.__lisunGtmLoaded = true;
-    w[l]=w[l]||[];
-    w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-    j.async=true;
-    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-    f.parentNode.insertBefore(j,f);
-  }
-  function scheduleGtm(){ setTimeout(loadGtm, 1500); }
-  if (d.readyState === 'complete') scheduleGtm();
-  else w.addEventListener('load', scheduleGtm, {once:true});
-})(window,document,'script','dataLayer','GTM-KN5GCNW');
-</script>
-<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-KN5GCNW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager -->
+<!-- 2026-12-03: The footer link above is the canonical Cookie entry. GTM's older
+     container version still appends a floating duplicate to the body element; hide only
+     that body-level copy so the footer link is not shown twice. -->
+<style>body > .lisun-cookie-settings{display:none !important}</style>
+<?php endif; ?>
+
+<?php if ( ! $footer_is_zh ) : ?>
+<!-- 2026-12-03: GTM (GTM-KN5GCNW) is loaded by the Stape / gtm-server-side plugin
+     through /lv/. The theme used to inject a second copy from this file, which
+     made the container boot twice (duplicate pageviews and a duplicated Cookie
+     settings tag). Production only has the plugin loader, so match it here. -->
 <?php endif; ?>
 
 <!-- 广告归因：GCLID 回注 WPForms _wpfuj 隐藏字段 -->
@@ -124,32 +114,11 @@
 <script src="/wp-content/themes/lisun/js/lisun-conversion-tracking.js" defer></script>
 
 <?php if ( ! $footer_is_zh ) : ?>
-<!-- 2026-11-16 17:06 CST: Tawk belongs to the English site only; the Chinese production Baidu customer-service loader is in the language branch below. -->
-<!-- Tawk.to 在线客服 + 转化事件上报 dataLayer -->
-<script>
-window.addEventListener('load', function(){
-  setTimeout(function(){
-  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-  (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/5c3c4311361b3372892ff518/default';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
-  })();
-  },3000);
-}, {once:true});
-</script>
-<script>
-window.Tawk_API = window.Tawk_API || {};
-window.Tawk_API.onOfflineSubmit = function(data){
-  dataLayer.push({"event":"onOfflineSubmit","email":data.email});
-};
-window.Tawk_API.onChatStarted = function(){
-  dataLayer.push({"event":"onChatStarted"});
-};
-</script>
+<!-- 2026-12-03: Tawk.to is loaded and wired by the GTM container (GTM-KN5GCNW).
+     The theme used to load embed.tawk.to a second time and re-assign
+     onOfflineSubmit/onChatStarted, which both duplicated the widget request and
+     overwrote GTM's lead-forwarding handler. Production has no Tawk markup in
+     the page source, so match it and let GTM own the widget. -->
 <?php else : ?>
 <!-- 2026-11-16 17:06 CST: Match the Chinese production site's Baidu customer-service/analytics loader instead of the English Tawk widget. -->
 <script>
