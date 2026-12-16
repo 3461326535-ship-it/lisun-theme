@@ -20,7 +20,7 @@ lisun_render_archive_page(
 		// Keep the archive stylesheet cache-busted after the shared theme split;
 		// otherwise browsers can retain the pre-split 3.7KB archive-only CSS and
 		// render the navigation/logo without the production base rules.
-		'stylesheet'       => 'products.css?' . ( 'zh' === lisun_theme_language() ? '20261216-zh-archive-form1' : '20261023-archive-css2' ),
+		'stylesheet'       => 'products.css?' . ( 'zh' === lisun_theme_language() ? '20261216-zh-archive-form2' : '20261023-archive-css2' ),
 		// The shared sidebar helper renders the enquiry form on this archive;
 		// load its parity rules explicitly so the form and flex card grid do not
 		// fall back to unstyled browser defaults.

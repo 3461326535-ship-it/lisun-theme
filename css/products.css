@@ -340,3 +340,14 @@ html:lang(zh) body .left_right_wrap.product_info .archive_form_wrap .message_for
     height: 120px !important;
     min-height: 120px !important;
 }
+
+/* The product archive overrides also zeroed the right column top padding, which only
+   lined up while the enquiry form carried the detail-era -48px pull-up. The form now
+   starts at the shared archive offset, so give the card grid the same 48px top
+   padding as /applications/ and /standards/. Desktop only (the rule it overrides
+   lives in the >=1001px block of archive-layout.css). Chinese only. */
+@media (min-width: 1001px) {
+    html:lang(zh) .left_right_wrap.product_info > .content_wrap > .right_wrap:not(.archive_form_wrap) {
+        padding-top: 48px !important;
+    }
+}
