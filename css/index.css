@@ -1282,3 +1282,41 @@ html[lang|=ar] .top_info .content_wrap .tel {
 		transition:none
 	}
 }
+
+
+/* ================================================================
+ * 2026-12-16  Homepage Applications / Standards bottom alignment.
+ *
+ * The two columns share the same top line (h2). Their content lengths
+ * differ (three 180px app cards on the left, a shorter logo wall on the
+ * right), so the "View more" buttons ended on different baselines and
+ * the difference changed with viewport width (image scaling / wrapping).
+ *
+ * Make the two columns stretch to the same height and pin each button
+ * to the common bottom edge. The extra 44px of bottom padding keeps the
+ * flow height the button used to contribute (margin-top 14 + height 30)
+ * so the section height and everything below it stay where they were.
+ * Desktop only: at <=1000px the two columns stack.
+ * ================================================================ */
+@media (min-width: 1001px) {
+	.application_info .content_wrap {
+		display: flex;
+		justify-content: space-between;
+		align-items: stretch;
+	}
+	.application_info .content_wrap > .clearfix {
+		display: none !important;
+	}
+	.application_info .content_wrap .left_wrap,
+	.application_info .content_wrap .right_wrap {
+		float: none;
+		flex: 0 0 48%;
+		position: relative;
+		padding-bottom: 92px !important;
+	}
+	.application_info .content_wrap .more {
+		position: absolute;
+		bottom: 48px;
+		margin-top: 0;
+	}
+}
