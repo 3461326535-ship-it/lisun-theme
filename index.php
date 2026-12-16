@@ -43,7 +43,7 @@
     <?php endif; ?>
 
     <!-- 2026-11-11 11:55 CST: Bust English homepage CSS after restoring the production two-column tablet grid; Chinese key is unchanged. -->
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261023-home-parity1' : '20261111-en-home-product-grid2' ) ); ?>" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261216-banner-fade3' : '20261216-banner-fade3' ) ); ?>" type="text/css" media="all" />
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 
@@ -433,7 +433,7 @@ $application = get_field('home-application');
 
 
 
-    <script src="/wp-content/themes/lisun/js/index.js?20261024-hero-nav-pause3"></script>
+    <script src="/wp-content/themes/lisun/js/index.js?20261216-banner-fade3"></script>
 
 
 

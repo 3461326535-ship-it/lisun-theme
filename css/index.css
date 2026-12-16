@@ -606,16 +606,32 @@ html[lang|=ar] .top_info .content_wrap .tel {
 	padding-bottom:75%
 }
 }.banner_info {
-	overflow:hidden
+	overflow:hidden;
+	display:grid
 }
 .banner_info .switch_item {
-	float:left;
+	grid-area:1/1;
+	float:none;
 	width:100%;
 	height:auto;
-	display:none
+	display:block;
+	z-index:0;
+	opacity:0;
+	visibility:hidden;
+	pointer-events:none;
+	-webkit-transition:opacity 1.5s ease-in-out,visibility 0s linear 1.5s;
+	transition:opacity 1.5s ease-in-out,visibility 0s linear 1.5s
 }
 .banner_info .switch_item.active {
-	display:block
+	z-index:1;
+	opacity:1;
+	visibility:visible;
+	pointer-events:auto;
+	-webkit-transition:opacity 1.5s ease-in-out;
+	transition:opacity 1.5s ease-in-out
+}
+.banner_info > .clearfix {
+	display:none
 }
 .banner_info .switch_nav {
 	height:100%;
@@ -1258,4 +1274,11 @@ html[lang|=ar] .top_info .content_wrap .tel {
     display: block;
     float: left;
     white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.banner_info .switch_item,
+	.banner_info .switch_item.active {
+		transition:none
+	}
 }
