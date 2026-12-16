@@ -2670,10 +2670,12 @@ html[lang|=ar] .top_info .content_wrap .tel{
  * right), so the "View more" buttons ended on different baselines and
  * the difference changed with viewport width (image scaling / wrapping).
  *
- * Make the two columns stretch to the same height and pin each button
- * to the common bottom edge. The extra 44px of bottom padding keeps the
- * flow height the button used to contribute (margin-top 14 + height 30)
- * so the section height and everything below it stay where they were.
+ * Make both columns equal height and let each column's own grid rows
+ * absorb the spare height: align-content:space-between spreads it
+ * evenly over the gaps between heading / list / paragraph / button
+ * instead of parking it all above the button. The last row then lands
+ * on the same bottom edge in both columns while the spacing of every
+ * block stays even and in proportion.
  * Desktop only: at <=1000px the two columns stack.
  * ================================================================ */
 @media (min-width: 1001px) {
@@ -2689,12 +2691,25 @@ html[lang|=ar] .top_info .content_wrap .tel{
 	.application_info .content_wrap .right_wrap {
 		float: none;
 		flex: 0 0 48%;
-		position: relative;
-		padding-bottom: 92px !important;
+		display: grid;
+		align-content: space-between;
 	}
-	.application_info .content_wrap .more {
-		position: absolute;
-		bottom: 48px;
-		margin-top: 0;
+	.application_info .content_wrap .left_wrap {
+		grid-template-columns: repeat(3, 33.33%);
+	}
+	.application_info .content_wrap .right_wrap {
+		grid-template-columns: 1fr;
+	}
+	.application_info .content_wrap .left_wrap > *,
+	.application_info .content_wrap .right_wrap > * {
+		float: none;
+	}
+	.application_info .content_wrap .left_wrap > h2,
+	.application_info .content_wrap .left_wrap > p,
+	.application_info .content_wrap .left_wrap > .more {
+		grid-column: 1 / -1;
+	}
+	.application_info .content_wrap .left_wrap > .list {
+		width: auto;
 	}
 }
