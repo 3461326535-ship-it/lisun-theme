@@ -22,10 +22,11 @@
 }
 
 .news_info .right_wrap.detail_tabs { min-width: 0 !important; box-sizing: border-box !important; }
+/* 2026-12-18: Match English editorial metadata — left aligned, 14px/22px, 12px gaps, 6px below. */
 .news_info .news_title_info { width: 100% !important; margin: 0 0 18px !important; padding: 0 !important; text-align: start !important; }
 .news_info .news_title_info h1 { float: none !important; margin: 0 !important; padding: 0 !important; color: #0088cc !important; font-size: 20px !important; font-weight: 400 !important; line-height: 22px !important; text-align: start !important; }
-.news_info .news_meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin: 0 0 8px; color: #999; }
-.news_info .news_meta span { float: none !important; margin: 0 !important; color: #999 !important; font-size: 13px !important; }
+.news_info .news_meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 0 0 6px; color: #666; }
+.news_info .news_meta span { float: none !important; margin: 0 !important; color: #999 !important; font-size: 14px !important; line-height: 22px; }
 .news_info .news_meta .time:before { content: "\f073"; margin-right: 5px; }
 .news_info .news_meta .bar_char:before { content: "\f080"; margin-right: 5px; }
 .news_info .detail_tabs .right_header_sticky { margin: 0 0 18px !important; padding-top: 0 !important; }
@@ -39,6 +40,7 @@
 
 @media (max-width: 767px) {
 	.news_info .news_title_info h1 { font-size: 20px !important; }
+	.news_info .news_meta { gap: 0 8px; }
 	.news_info .detail_tabs .tab_panel.active > .rich_text,
 	.news_info .detail_tabs .tab_panel:not(#tab-content) { padding: 14px !important; }
 	.news_info .left_wrap.sidebar .message_form .wpforms-field-captcha { display: flex !important; align-items: center !important; gap: 8px !important; }
