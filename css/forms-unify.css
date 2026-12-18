@@ -1,0 +1,767 @@
+@charset "UTF-8";
+/* ============================================================================
+   2026-11-26 10:10 CST — 共享组件统一层（全站、中英双语、所有模板）
+   2026-11-26 13:10 CST — 从「WPForms 统一层」扩为「复用组件统一层」，
+   新增第 6 节 Tab 标签栏（详情页 tab 与产品详情 tab）。文件名沿用
+   forms-unify.css 以免动既有部署路径，内容是组件层，不只有表单。
+
+   背景
+   ----
+   同一张 wpforms-form-9600 在手机端各页面被 5 份页面级 CSS 各自改写，出现四套外观：
+     · 详情/归档页      input 37px / pad 5px 10px / 14px，按钮 80x30
+     · 案例归档侧栏     input 37px / pad 3px 8px  / 13px，按钮 52x24（11px）
+     · /e-catalog.html  input 45px / pad 6px 10px / 14px，按钮 98x34
+     · /contact-us.html input 38px / pad 6px 10px / 13px，按钮 98x38
+   另外 contact-extra.css 与 search-extra.css 在 ≤768 写死了
+   `.wpforms-field > * { max-width: 103% !important }`，输入框比字段盒宽 3%，
+   右边缘被 `.wpforms-field{overflow:hidden}` 裁掉，于是"边框看不见/左右不齐"。
+
+   做法
+   ----
+   一份组件规范，覆盖上面所有分叉，不再各页各写一套：
+     输入框  38px 高 / 6px 10px 内边距 / 14px 字 / 1px #ccc 边框 / 2px 圆角
+     文本域  120px 高，其余同上
+     按钮    98x34 / 14px / 34px 圆角 / #08c 底色
+     验证码  90px 宽，与按钮同一行
+   选择器带 `html body`，对 `#wpforms-9600`（英文站）、`#wpforms-8855`（中文站
+   产品详情）以及 `.wpforms-container-full`（将来新建的表单）各写一套，保证特异性
+   高于 products-detail.css 里的 `#wpforms-9600 …` / `#wpforms-8855 …` 与
+   case-archive.css 里的 `.case-sticky-sidebar …`，不受加载顺序影响。
+
+   改这一层就能全站生效；页面级 CSS 只保留布局（宽度、位置、侧栏约束），
+   不要再写控件的尺寸与字号。
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   1. 宽度：控件不得超出字段盒（修掉 103% 造成的右侧裁切）
+   ------------------------------------------------------------------------- */
+html body div.wpforms-container-full .wpforms-form .wpforms-field > *,
+html body #wpforms-9600 .wpforms-field > *,
+html body #wpforms-8855 .wpforms-field > * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+html body div.wpforms-container-full .wpforms-form .wpforms-field,
+html body div.wpforms-container-full .wpforms-form .wpforms-layout-column,
+html body #wpforms-9600 .wpforms-field,
+html body #wpforms-8855 .wpforms-field,
+html body #wpforms-9600 .wpforms-layout-column,
+html body #wpforms-8855 .wpforms-layout-column {
+    box-sizing: border-box !important;
+}
+
+/* ---------------------------------------------------------------------------
+   2. 输入控件：统一 38px / 6px 10px / 14px
+   ------------------------------------------------------------------------- */
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="text"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="email"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="tel"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="number"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="url"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="password"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="search"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field select,
+html body div.wpforms-container-full .wpforms-form .wpforms-field textarea,
+html body #wpforms-9600 .wpforms-field input[type="text"],
+html body #wpforms-8855 .wpforms-field input[type="text"],
+html body #wpforms-9600 .wpforms-field input[type="email"],
+html body #wpforms-8855 .wpforms-field input[type="email"],
+html body #wpforms-9600 .wpforms-field input[type="tel"],
+html body #wpforms-8855 .wpforms-field input[type="tel"],
+html body #wpforms-9600 .wpforms-field input[type="number"],
+html body #wpforms-8855 .wpforms-field input[type="number"],
+html body #wpforms-9600 .wpforms-field input[type="url"],
+html body #wpforms-8855 .wpforms-field input[type="url"],
+html body #wpforms-9600 .wpforms-field input[type="password"],
+html body #wpforms-8855 .wpforms-field input[type="password"],
+html body #wpforms-9600 .wpforms-field input[type="search"],
+html body #wpforms-8855 .wpforms-field input[type="search"],
+html body #wpforms-9600 .wpforms-field select,
+html body #wpforms-8855 .wpforms-field select,
+html body #wpforms-9600 .wpforms-field textarea,
+html body #wpforms-8855 .wpforms-field textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    color: #333 !important;
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+/* 电话号码前面有国旗图标，左侧留出图标位 */
+html body div.wpforms-container-full .wpforms-form .wpforms-field input[type="tel"],
+html body #wpforms-9600 .wpforms-field input[type="tel"],
+html body #wpforms-8855 .wpforms-field input[type="tel"] {
+    padding-left: 44px !important;
+}
+
+/* 文本域单独定高（输入框那条 38px 不适用） */
+html body div.wpforms-container-full .wpforms-form .wpforms-field textarea,
+html body #wpforms-9600 .wpforms-field textarea,
+html body #wpforms-8855 .wpforms-field textarea {
+    height: 120px !important;
+    min-height: 120px !important;
+    resize: vertical !important;
+}
+
+/* ---------------------------------------------------------------------------
+   3. 验证码输入框：定宽 90px，不占满整行
+   ------------------------------------------------------------------------- */
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha input[type="text"],
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha input[type="number"],
+html body #wpforms-9600 .wpforms-field-captcha input[type="text"],
+html body #wpforms-8855 .wpforms-field-captcha input[type="text"],
+html body #wpforms-9600 .wpforms-field-captcha input[type="number"],
+html body #wpforms-8855 .wpforms-field-captcha input[type="number"] {
+    width: 90px !important;
+    max-width: 90px !important;
+    min-width: 44px !important;
+    padding: 6px 10px !important;
+    /* 2026-11-26 12:20 CST：允许收缩。原来写 0 0 90px 不收缩，窄侧栏里
+       输入框把按钮挤出整行，只能靠「按钮换行」收场；用户要求必须同一行，
+       改成 0 1 auto：空间够时仍是 90px，不够时按需缩到 44px 为止。 */
+    flex: 0 1 auto !important;
+}
+
+/* ---------------------------------------------------------------------------
+   3b. 验证码算式文字（"5 + 1 =" 那一段）
+
+   2026-11-26 11:12 CST 实测（英文站，节点 #wpforms-9600-field_12-question）：
+     /e-catalog/ /contact-us/ /?s=      16px  行高 normal  盒高 21px
+     产品 / 案例 / 新闻详情              14px  行高 30px    盒高 31px
+     /cases/ 归档页 手机                 11px  行高 28px    盒高 29px
+
+   三套来源：WPForms 内置样式给 16px，详情页写 14px，归档页窄侧栏为省空间
+   写 11px。同一句话在三个页面三种大小，且行高跟着乱，和 38px 输入框对不齐。
+
+   统一到 14px / 行高 38px / 400：与输入框文字同档，行盒与输入框等高，
+   算式与框在同一条基线上。选择器带表单 ID，压得住各页 class 级规则。
+   ------------------------------------------------------------------------- */
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-math {
+    font-size: 14px !important;
+    line-height: 38px !important;
+    font-weight: 400 !important;
+    /* 算式容器在三个页面分别是 block / flex+2px / flex+3px，间距也因此不同。
+       统一 gap 为 0，间距只由下面 span 的 2px 内边距决定，各页一致。 */
+    gap: 0 !important;
+    column-gap: 0 !important;
+}
+
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-question,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-question,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-eq,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-eq,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-question,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-eq,
+html body div.wpforms-container-full .wpforms-form .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body #wpforms-9600.wpforms-container .wpforms-field-captcha.wpforms-field > span,
+html body #wpforms-8855.wpforms-container .wpforms-field-captcha.wpforms-field > span {
+    font-size: 14px !important;
+    line-height: 38px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   4. 提交按钮：统一 98x34 / 14px / 34px 圆角
+   ------------------------------------------------------------------------- */
+html body div.wpforms-container-full .wpforms-form button[type="submit"].wpforms-submit,
+html body div.wpforms-container-full .wpforms-form .wpforms-submit-container button.wpforms-submit,
+html body #wpforms-9600 button[type="submit"].wpforms-submit,
+html body #wpforms-8855 button[type="submit"].wpforms-submit,
+html body #wpforms-9600 .wpforms-submit-container button.wpforms-submit,
+html body #wpforms-8855 .wpforms-submit-container button.wpforms-submit,
+html body #wpforms-9600 button#wpforms-submit-9600,
+html body #wpforms-8855 button#wpforms-submit-9600 {
+    width: 98px !important;
+    max-width: 98px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 34px !important;
+    color: #fff !important;
+    background: #08c !important;
+    border: 0 !important;
+    border-radius: 34px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+/* 按钮外层容器不再自己定宽，避免和 98px 打架 */
+html body div.wpforms-container-full .wpforms-form .wpforms-submit-container,
+html body #wpforms-9600 .wpforms-submit-container,
+html body #wpforms-8855 .wpforms-submit-container {
+    box-sizing: border-box !important;
+}
+
+/* ---------------------------------------------------------------------------
+   4b. 窄侧栏：算式 / 验证码框 / 提交按钮同一行、同一高度
+
+   2026-11-26 12:20 CST：上一版为了不让控件重叠，把按钮换到了第二行，用户否掉
+   —— 生产站详情页三者本来就在一行（算式与输入框靠左、按钮靠右），而且侧栏
+   上方就有空间。要求：同一行；输入框与按钮上下沿对齐；算式在父容器垂直居中。
+
+   换行的真正原因不是宽度不够，而是 `.wpforms-captcha-math` 写了 flex:1 1 auto
+   把整行宽度吃光，按钮只能掉下去。实测：
+     案例详情 440   field 367px，math 撑满 367 → 按钮换行（282px 其实就够）
+     /cases/ 1280   field 254px，math 撑满     → 按钮换行
+   改回 0 1 auto、让输入框可收缩之后，一行放得下，不需要牺牲控件尺寸。
+
+   一行内的宽度分配（254px 侧栏最紧张）：
+     算式 "13 + 14 =" 86 + gap 4 + 输入框 62 + gap 4 + 按钮 98 = 254
+   下限保护：输入框 44px、按钮 60px，侧栏缩到 216px 时
+     86 + 4 + 44 + 4 + 60 = 198，仍然不换行。
+
+   高度：输入框与按钮同为 34px（按钮全站就是 34px），顶沿底沿对齐；
+   算式 line-height 34px + align-items:center，在父容器里垂直居中。
+
+   作用域只到三个窄侧栏容器；/e-catalog/、/contact-us/ 这类宽表单仍是
+   90px 输入框 + 38px 高，不受影响。
+   特异性说明：`:is(#wpforms-9600,#wpforms-8855)` 让每条都带 1 个 ID，
+   压得住 detail-shared.css 的 `#wpforms-9600 …`（1,3,0）、case-archive.css 的
+   `html body .case-sticky-sidebar …`（0,5,2）和 products-detail.css 的
+   `.captcha-submit-row …`（0,6,1）。
+   ------------------------------------------------------------------------- */
+html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field,
+html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    /* 2026-11-26 13:26 CST：gap 从 4px 收到 2px（生产站同值）。1024 端侧栏只有
+       199px，算式 74 + 输入框 62 + 按钮 56 + 两道 gap 刚好卡满，4px 会溢出 1px
+       压住按钮。 */
+    gap: 2px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 产品详情是另一种结构：.captcha-submit-row 是外层行，验证码字段和按钮是它的
+   两个子项。这一段不能写 width:100%，否则字段吃满整行，按钮又掉到第二行；
+   字段只占「算式 + 输入框」的内容宽，按钮靠 space-between 停在右端。 */
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    /* margin 必须是 0：detail-shared 给验证码字段留了 margin-bottom:18px，
+       在外层 flex 行里会把行高撑到 52px，两个子项被居中后错开 1px。 */
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 算式容器：从 flex:1 1 auto 改回 0 1 auto —— 这是按钮被迫换行的直接原因。
+   空间不足时它也能收缩，所以给 min-width:0。 */
+html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math,
+html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math,
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 1 auto !important;
+    /* 2026-11-26 14:20 CST: 4px -> 2px。971px 视口侧栏内容宽只有 197px，
+       算式 82 + gap 2 + 输入框 56 + gap 2 + 按钮 54 = 196 刚好放得下；
+       留着 4px 就是 200，输入框溢出算式容器压住按钮（实测重叠 3px）。 */
+    gap: 2px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    line-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    overflow: visible !important;
+}
+
+/* 算式文字：行高与控件同高，配合 align-items:center 就是垂直居中。
+   用后代选择器而不是 > span：算式里的数字/运算符是再嵌一层的 span
+   （span#…-question > span.n1 / span.cal / span.n2 / span.e），只写 > span
+   会漏掉它们，内层仍是 38px 行高，把算式撑成 38px 高、上下各溢出 2px。 */
+html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math span,
+html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation,
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-equation {
+    font-size: 14px !important;
+    line-height: 34px !important;
+    font-weight: 400 !important;
+    padding: 0 2px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* 验证码输入框：34px 高（与按钮同高），90px 为上限、60px 为下限，中间随行收缩。
+   2026-11-26 13:22 CST：下限试过 78/74，1024 端窄侧栏放不下（算式 70 + 输入框
+   + 按钮 ≥ 侧栏宽），出现输入框压按钮。生产站同一档位是 65px（`flex:0 0 65px`），
+   所以这里保持「按可用空间收缩、60px 兜底」，与生产站观感一致。 */
+html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field input,
+html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field input,
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field input {
+    flex: 0 1 auto !important;
+    /* 2026-11-26 13:52 CST：flex-grow 必须为 1。原来 0 1 auto 时收缩算得偏小，
+       剩下的 20px 变成算式与输入框之间的空隙（中文站 1024 端输入框只有 57px，
+       占位文字被裁），改成 1 1 90px 后余量先补到输入框，最多回到 90px。 */
+    flex: 1 1 90px !important;
+    width: 90px !important;
+    max-width: 90px !important;
+    min-width: 56px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    box-sizing: border-box !important;
+}
+
+/* 按钮容器：不抢宽度，靠 justify-content:space-between 推到右端 */
+html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-submit-container,
+html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-submit-container,
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-submit-container {
+    /* 容器负责拿宽度（原本 0 1 auto 时，容器宽由按钮内容决定，按钮再
+       flex-grow 也长不出去，永远停在 66px）。这里让容器 grow 到 98px、
+       不够时缩到 58px，按钮 100% 填满容器。 */
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    min-width: 54px !important;
+    max-width: 98px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    clear: none !important;
+    /* 页面里有 position:relative + top:0.6px 的微调，会让按钮比输入框低 1px，
+       上下沿就对不齐了；这里拉回文档流。 */
+    position: static !important;
+    top: auto !important;
+}
+
+/* 提交按钮：98px 优先，空间不足时可缩到 60px（"Submit" 文字 + 左右内边距） */
+html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field button.wpforms-submit,
+html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field button.wpforms-submit,
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field button.wpforms-submit {
+    /* 2026-11-26 13:05 CST：宽度交给 flex 分配——基准是文字宽，有富余就长到
+       98px，不够就缩到 58px。用户明确说按钮宽度可以变，只要不换行、不重叠；
+       生产站产品详情也是随栏宽收窄的按钮。
+       不用 clamp(60px,30%,98px)：百分比相对的是 .wpforms-submit-container
+       （宽度又由按钮决定），会绕成循环，实测总是落在下限。 */
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    font-size: 14px !important;
+    line-height: 34px !important;
+    border-radius: 34px !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+/* 2026-11-26 13:30 CST：中文站产品详情的 .captcha-submit-row 外层没有
+   `.product_info` 这层容器（父链是 .content_wrap > .left_col_sticky > .right_wrap
+   > .message_form），products-detail.css 里 .product_info 开头的规则全都不命中，
+   行容器退回默认的 flex-wrap:wrap —— 1024 端侧栏 199px 装不下就折成两行
+   （输入框在上、按钮在下，行高 74px）。实测 (0,2,2) 带 !important 也压不住，
+   必须上到 ID 级，所以这里用 #wpforms-9600 / #wpforms-8855 直接钉死单行。 */
+html body #wpforms-9600 .captcha-submit-row,
+html body #wpforms-8855 .captcha-submit-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    /* 2026-11-26 13:40 CST：products-detail.css 给行容器留了 6px 的字段间距，
+       1024 端侧栏 199px 时「算式 84 + 输入框 56 + 按钮 58 + 两处 6px」超出 5px，
+       按钮左沿压住输入框 1px。收到 2px，与生产站一致。 */
+    gap: 2px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+html body #wpforms-9600 .captcha-submit-row > .wpforms-field-captcha,
+html body #wpforms-8855 .captcha-submit-row > .wpforms-field-captcha {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 2px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    box-sizing: border-box !important;
+}
+
+/* 产品详情的中文站把按钮放在 .captcha-submit-row 这一层，不在 captcha 字段内，
+   这里补一条，作用相同：98px 优先、可缩到 60px、34px 高。 */
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .captcha-submit-row .wpforms-submit-container {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 58px !important;
+    max-width: 98px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    /* position:relative + top:0.6px 会让按钮比输入框低 1px，上下沿对不齐 */
+    position: static !important;
+    top: auto !important;
+}
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .captcha-submit-row button.wpforms-submit {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: 98px !important;
+    min-width: 58px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 8px !important;
+    line-height: 34px !important;
+    white-space: nowrap !important;
+}
+
+/* 产品详情页的 <style> 里有一份写死 `#wpforms-9600 button#wpforms-submit-9600
+   { width:98px; flex-shrink:0 }` 的内联规则（两份 ID，特异性 2,0,1），
+   上面那条 (1,x,x) 压不住。这里也写两个 ID，把宽度改成按栏宽自适应。 */
+html body #wpforms-9600.wpforms-container .captcha-submit-row button#wpforms-submit-9600,
+html body #wpforms-8855.wpforms-container .captcha-submit-row button#wpforms-submit-8855,
+html body #wpforms-8855.wpforms-container .captcha-submit-row button#wpforms-submit-9600 {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    line-height: 34px !important;
+    box-sizing: border-box !important;
+}
+
+/* 上面几条按钮规则是 (1,x,x)，压不过本节第 4 段的
+   `html body #wpforms-9600 button#wpforms-submit-9600`（2,0,3）以及
+   页面 <style> 里的同类规则——归档页实测按钮仍是 98px、比容器宽 7px，
+   向左压住输入框。这里把容器 ID 和按钮 ID 同时写进去（2 个真 ID，属性选择器
+   [id^=…] 只算 1 个 ID，压不住 2,0,1），宽度改回 100%，
+   由 .wpforms-submit-container 决定（58–98px 随栏宽伸缩）。 */
+html body #wpforms-9600 .wpforms-field-captcha.wpforms-field button#wpforms-submit-9600,
+html body #wpforms-9600 .wpforms-field-captcha.wpforms-field button#wpforms-submit-8855,
+html body #wpforms-8855 .wpforms-field-captcha.wpforms-field button#wpforms-submit-9600,
+html body #wpforms-8855 .wpforms-field-captcha.wpforms-field button#wpforms-submit-8855,
+html body #wpforms-9600 .captcha-submit-row button#wpforms-submit-9600,
+html body #wpforms-9600 .captcha-submit-row button#wpforms-submit-8855,
+html body #wpforms-8855 .captcha-submit-row button#wpforms-submit-9600,
+html body #wpforms-8855 .captcha-submit-row button#wpforms-submit-8855 {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    line-height: 34px !important;
+    border-radius: 34px !important;
+    box-sizing: border-box !important;
+}
+
+/* ---------------------------------------------------------------------------
+   5. 两列布局（First Name / Family Name）在手机端堆成单列时，
+      去掉列的左右内边距与负外边距，否则列内输入框比整行字段窄 20px，
+      右边缘对不齐。桌面仍保留 10px 列间距。
+   ------------------------------------------------------------------------- */
+@media screen and (max-width: 766px) {
+    /* display:block 是关键：只改 flex-basis 时，父容器若仍是 nowrap，
+       两个 100% 宽的列会并排溢出（/contact-us.html 的 Family Name 曾跑到
+       x=410..790）。改成 block 后自然堆叠，间距由 .wpforms-field 的 padding 提供。 */
+    html body div.wpforms-container-full .wpforms-form .wpforms-field-layout-columns,
+    html body #wpforms-9600 .wpforms-field-layout-columns,
+    html body #wpforms-8855 .wpforms-field-layout-columns {
+        display: block !important;
+        flex-wrap: wrap !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    html body div.wpforms-container-full .wpforms-form .wpforms-field-layout-columns > .wpforms-layout-column,
+    html body #wpforms-9600 .wpforms-field-layout-columns > .wpforms-layout-column,
+    html body #wpforms-8855 .wpforms-field-layout-columns > .wpforms-layout-column {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   6. Tab 标签栏（详情页复用组件）
+
+   改之前实测（英文站，同一套 tab_nav 标记）：
+     桌面 1280   产品详情 13px / li padding 8px 14px / lh normal / gap 4px
+                 案例·新闻 14px / li padding 0（padding 在 a 上）/ lh 16.8px
+                 应用·标准 14px / li padding 7px 14px / lh 16.8px
+     手机 440    产品 11px / li 27px 高，案例 11px / li 31px 高，应用 11px / li 29px 高
+   同一句 "Overview"，窄的一页 98px 宽、宽的一页 110px，且高度差 4px，肉眼可见。
+
+   两个根因：
+     · --font-size-detail-control 被引用 5 次却从未定义，var() 失效后字号退回
+       继承值——产品详情继承到 13px，其他页继承到 14px。已在 base.css 补上。
+     · 产品详情的 padding 写在 li 上，案例/新闻的写在 li > a 上（为了让整块
+       标签都是可点区域），两套写法互不相等。
+
+   统一做法：盒子（padding / 圆角 / 背景 / 字重）统一由 li 负责，标签里的 <a>
+   只负责可点区域——用一层绝对定位的 <a>::after 把点击范围铺满整个标签，
+   因此链接不带 padding，不会像负外边距那样与 li 的 padding 叠加，
+   五页的盒模型完全一致，整块标签仍然都能点。
+
+   排查过但不采用的写法：li > a 用等量负外边距撑满。实测应用页 li 29px、
+   案例页 31px、产品页 25px（负外边距把 a 的 border box 又算回 li 的 padding 里），
+   差异没消掉，还多了一层耦合。
+   ------------------------------------------------------------------------- */
+html body .detail_tabs .tab_nav,
+html body .right_header_sticky .tab_nav {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    list-style: none !important;
+    background: #f1f5f9 !important;
+    border-radius: 10px !important;
+    width: auto !important;
+    min-width: max-content !important;
+    box-sizing: border-box !important;
+}
+
+html body .detail_tabs .tab_nav > li,
+html body .right_header_sticky .tab_nav > li {
+    --tab-pad-y: 7px;
+    /* 横向 10px 而不是 14px：产品详情有 7 个标签，内容列在 1280 只有 877px，
+       14px 时整条 916px、最后一个标签被切在词中间（"Tech Article|s"）。
+       10px 时 860px，正好放下且不换行；五页仍用同一个值。 */
+    --tab-pad-x: 10px;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: var(--tab-pad-y) var(--tab-pad-x) !important;
+    /* 用字面值而不是 --font-size-detail-control：英文站不加载 base.css（那里只有
+       中文站需要的字号变量），变量缺失会让 font-size 退回继承值，tab 字号又跟着
+       页面环境走。字面值才能保证两站、五页都是同一档。 */
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 链接不带 padding（padding 只在 li），避免两处 padding 叠成双层；
+   ::after 绝对定位铺满整个标签，把可点区域还原到标签边缘。 */
+html body .detail_tabs .tab_nav > li > a,
+html body .right_header_sticky .tab_nav > li > a {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    /* 链接自己不带字号/行高，否则标签里包了 <a> 的页面会按 <a> 的行盒算高度，
+       比没有 <a> 的产品详情高出 4px（实测 29 vs 25）。 */
+    font: inherit !important;
+    line-height: inherit !important;
+    border-radius: 7px !important;
+    color: inherit !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+}
+
+/* 链接自身是定位元素（页面里有 z-index 规则依赖它），所以绝对定位的包含块是
+   <a> 而不是 <li>；用等量的负偏移把点击层撑到 li 的 padding 盒，
+   这样内边距区域点下去也命中链接，而布局不受影响。 */
+html body .detail_tabs .tab_nav > li > a::after,
+html body .right_header_sticky .tab_nav > li > a::after {
+    content: "" !important;
+    position: absolute !important;
+    top: calc(-1 * var(--tab-pad-y)) !important;
+    right: calc(-1 * var(--tab-pad-x)) !important;
+    bottom: calc(-1 * var(--tab-pad-y)) !important;
+    left: calc(-1 * var(--tab-pad-x)) !important;
+    border-radius: 7px !important;
+}
+
+html body .detail_tabs .tab_nav .tab-icon,
+html body .right_header_sticky .tab_nav .tab-icon {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0 !important;
+}
+
+@media screen and (max-width: 766px) {
+    html body .detail_tabs .tab_nav > li,
+    html body .right_header_sticky .tab_nav > li {
+        /* Preserve the legacy 14px label typography while keeping the
+           redesigned mobile hit target compact and usable. */
+        --tab-pad-y: 6px;
+        --tab-pad-x: 8px;
+        font-size: 14px !important;
+        line-height: normal !important;
+    }
+
+    html body .detail_tabs .tab_nav .tab-icon,
+    html body .right_header_sticky .tab_nav .tab-icon {
+        width: 13px !important;
+        height: 13px !important;
+    }
+}
+
+/* 2026-11-26 14:22 CST: 768–970px 详情页改单栏堆叠后（detail-shared.css 同区间规则），
+   表单从 178px 窄条变成 635px 满宽，验证码一行里算式和按钮会被 space-between 拉到两端、
+   中间空 300+px。这里让算式容器吃掉剩余宽度、输入框跟着长大，三个元素紧挨在一起铺满整行，
+   与其它 14px 输入框（Email / Company 满宽）观感统一。 */
+@media (min-width: 768px) and (max-width: 970px) {
+    html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math,
+    html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field .wpforms-captcha-math {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+
+    html body .left_wrap.sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field input,
+    html body .case-sticky-sidebar :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field input {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        max-width: 420px !important;
+        min-width: 72px !important;
+    }
+}
+
+/* 2026-11-26 14:35 CST: 产品详情（.product_info .left_col_sticky）1024 端侧栏最紧：
+   .captcha-submit-row 只有 195px，算式 66 + 2 + 输入框 56 + 2 + 按钮 58 = 184，
+   只剩 11px 余量；webfont 加载前算式按 74px 排版，输入框就压住按钮 3px（实测
+   116px² 重叠，3 次里偶发 1 次）。这里把该分支的输入框下限从 56 放开到 48，
+   留出 19px 余量，与生产站该档位 65px 定宽 + 可收缩的行为一致。 */
+html body .product_info .left_col_sticky .message_form :is(#wpforms-9600, #wpforms-8855) .wpforms-field-captcha.wpforms-field input {
+    min-width: 48px !important;
+}
+
+/* 2026-12-02: Chinese archive/detail forms do not render the international
+ * telephone flag. Restore the ordinary field inset and remove WPForms' legacy
+ * 10px column gutters so the two-column rows share the textarea's edges.
+ * This section is deliberately language-scoped; English geometry is frozen. */
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-layout-columns {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-layout-columns > .wpforms-layout-column {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-field-layout-columns > .wpforms-layout-column input {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) input[type="tel"],
+html:lang(zh) body :is(
+    .archive_form_wrap,
+    .application_info .left_wrap.sidebar .message_form,
+    .standards_info .left_wrap.sidebar .message_form,
+    .case_info .left_wrap.sidebar .message_form,
+    .news_info .left_wrap.sidebar .message_form
+) :is(#wpforms-9600, #wpforms-8855) .wpforms-smart-phone-field {
+    padding-left: 10px !important;
+}

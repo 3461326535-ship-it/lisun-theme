@@ -56,8 +56,9 @@ if ( ! function_exists( 'lisun_output_schema' ) ) {
 			}
 		}
 
-		// 文章（News）详情页
-		if ( is_singular( 'news' ) ) {
+		// Editorial details: mirror the production Article coverage. News is a
+		// NewsArticle; cases, applications and standards are technical articles.
+		if ( is_singular( array( 'news', 'cases', 'applications', 'standards' ) ) ) {
 			$schemas[] = lisun_article_schema();
 		}
 
@@ -531,8 +532,9 @@ if ( ! function_exists( 'lisun_article_schema' ) ) {
 			return null;
 		}
 
+		$post_type = get_post_type( $post_id );
 		$article = array(
-			'@type'            => 'BlogPosting',
+			'@type'            => ( 'news' === $post_type ? 'NewsArticle' : 'TechArticle' ),
 			'headline'         => get_the_title( $post_id ),
 			'url'              => get_permalink( $post_id ),
 			'mainEntityOfPage' => get_permalink( $post_id ),
@@ -547,13 +549,24 @@ if ( ! function_exists( 'lisun_article_schema' ) ) {
 			),
 		);
 
-		$image = lisun_schema_image_url( $post_id, 'news-image', 'large' );
+		$image_fields = array(
+			'news'         => 'news-image',
+			'cases'        => 'cases-image',
+			'applications' => 'application-image',
+			'standards'    => 'standards-image',
+		);
+		$content_fields = array(
+			'news'         => 'news-text',
+			'cases'        => 'cases-text',
+			'applications' => 'application-text',
+			'standards'    => 'standards-text',
+		);
+		$image = isset( $image_fields[ $post_type ] ) ? lisun_schema_image_url( $post_id, $image_fields[ $post_type ], 'large' ) : '';
 		if ( $image ) {
 			$article['image'] = $image;
 		}
 
-		// 描述：news-text 或 SEO description
-		$desc = lisun_schema_plain_text( get_field( 'news-text', $post_id ), 300 );
+		$desc = isset( $content_fields[ $post_type ] ) ? lisun_schema_plain_text( get_field( $content_fields[ $post_type ], $post_id ), 300 ) : '';
 		if ( ! $desc ) {
 			$desc = lisun_schema_plain_text( get_field( 'description', $post_id ), 300 );
 		}

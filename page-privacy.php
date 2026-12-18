@@ -16,7 +16,8 @@
         <?php if(get_field('title')){echo esc_html(get_field('title'));}else{wp_title('');}echo " - " . get_bloginfo('name');?>
     </title>
     <meta name="description" content="<?php echo esc_attr(get_field('description'));?>">
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'privacy.css', '20261022-theme-parity1' ) ); ?>" type="text/css" media="all" />
+    <meta name="keywords" content="<?php echo esc_attr(get_field('keywords')); ?>">
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'privacy.css', '20261202-zh-form-edge1' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php echo wp_head();?>
 </head>

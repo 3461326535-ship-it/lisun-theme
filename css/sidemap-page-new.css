@@ -1,3 +1,8 @@
+/* 2026-11-25 15:20 CST：这个文件原先全部用 var(--size-*) / var(--font-size-*)，
+   但英语站与中文站都没有加载定义这些变量的 base.css（en-*-base.css 均 404），var() 在
+   computed-value time 失效，整页回落到浏览器默认 16px；生产站 www.lisungroup.com 的
+   sitemap 是 14px 基准（13px 面包屑）。这里换成 base.css 里声明的字面值，
+   EN/CN 两个分支都回到 14px，与生产站一致。 */
 * {
   position: relative;
   margin: 0;
@@ -8,8 +13,8 @@
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   resize: none;
-  font-size: var(--size-md);
-  font-family: var(--font-base);
+  font-size: 14px;
+  font-family: "微软雅黑","Microsoft YaHei","HelveticaNeueLTStd-MdCn","Helvetica Neue",Helvetica,Arial,sans-serif;
   color: #333;
   list-style: none;
   vertical-align: bottom;
@@ -383,7 +388,7 @@ h6 {
   padding: 0 24px 0 12px;
   border-bottom: 1px solid #ededed;
   font-weight: normal;
-  font-size: var(--font-size-content);
+  font-size: 13px;
   width: 100%;
 }
 .nav_info .content_wrap .navigation .sub-menu .menu-item a:hover {
@@ -620,7 +625,7 @@ h6 {
   background: #f5f5f5;
   border-top: 1px solid #eaeaea;
   border-bottom: 1px solid #eaeaea;
-  font-size: var(--size-sm);
+  font-size: 14px;
   padding: 26px 0 18px 0;
 }
 .breadcrumb_info .content_wrap a {
@@ -638,7 +643,7 @@ h6 {
 .breadcrumb_info .content_wrap span,
 .breadcrumb_info .content_wrap h1 {
   float: left;
-  font-size: var(--size-sm);
+  font-size: 14px;
   color: #08c;
 }
 .leave_form {
@@ -652,7 +657,7 @@ h6 {
 .leave_form h3 {
   width: 100%;
   float: left;
-  font-size: var(--size-sm);
+  font-size: 14px;
   font-weight: 800;
 }
 .leave_form p {
@@ -664,7 +669,7 @@ h6 {
 .leave_form input {
   margin-top: 10px;
   float: left;
-  font-size: var(--font-size-content);
+  font-size: 13px;
   width: 49%;
   color: #666;
   border-radius: 4px;
@@ -683,7 +688,7 @@ h6 {
   float: left;
   margin-top: 10px;
   padding-top: 10px;
-  font-size: var(--font-size-content);
+  font-size: 13px;
   width: 100%;
   height: 140px;
   border: 1px solid #eaeaea;
@@ -753,7 +758,7 @@ textarea {
   width: 100%;
   float: left;
   padding-bottom: 80px;
-  font-size: var(--size-sm);
+  font-size: 14px;
   font-weight: 800;
 }
 .contact_info .content_wrap .left_wrap img {
@@ -775,7 +780,7 @@ textarea {
   border-bottom: 1px solid #e8e8e8;
 }
 .address_info .content_wrap .list h4 {
-  font-size: var(--font-size-emphasis);
+  font-size: 18px;
   font-weight: normal;
   padding-bottom: 24px;
   width: 100%;

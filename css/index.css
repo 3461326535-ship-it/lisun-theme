@@ -606,16 +606,32 @@ html[lang|=ar] .top_info .content_wrap .tel {
 	padding-bottom:75%
 }
 }.banner_info {
-	overflow:hidden
+	overflow:hidden;
+	display:grid
 }
 .banner_info .switch_item {
-	float:left;
+	grid-area:1/1;
+	float:none;
 	width:100%;
 	height:auto;
-	display:none
+	display:block;
+	z-index:0;
+	opacity:0;
+	visibility:hidden;
+	pointer-events:none;
+	-webkit-transition:opacity 1.5s ease-in-out,visibility 0s linear 1.5s;
+	transition:opacity 1.5s ease-in-out,visibility 0s linear 1.5s
 }
 .banner_info .switch_item.active {
-	display:block
+	z-index:1;
+	opacity:1;
+	visibility:visible;
+	pointer-events:auto;
+	-webkit-transition:opacity 1.5s ease-in-out;
+	transition:opacity 1.5s ease-in-out
+}
+.banner_info > .clearfix {
+	display:none
 }
 .banner_info .switch_nav {
 	height:100%;
@@ -1258,4 +1274,64 @@ html[lang|=ar] .top_info .content_wrap .tel {
     display: block;
     float: left;
     white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.banner_info .switch_item,
+	.banner_info .switch_item.active {
+		transition:none
+	}
+}
+
+
+/* ================================================================
+ * 2026-12-16  Homepage Applications / Standards bottom alignment.
+ *
+ * The two columns share the same top line (h2). Their content lengths
+ * differ (three 180px app cards on the left, a shorter logo wall on the
+ * right), so the "View more" buttons ended on different baselines and
+ * the difference changed with viewport width (image scaling / wrapping).
+ *
+ * Make both columns equal height and let each column's own grid rows
+ * absorb the spare height: align-content:space-between spreads it
+ * evenly over the gaps between heading / list / paragraph / button
+ * instead of parking it all above the button. The last row then lands
+ * on the same bottom edge in both columns while the spacing of every
+ * block stays even and in proportion.
+ * Desktop only: at <=1000px the two columns stack.
+ * ================================================================ */
+@media (min-width: 1001px) {
+	.application_info .content_wrap {
+		display: flex;
+		justify-content: space-between;
+		align-items: stretch;
+	}
+	.application_info .content_wrap > .clearfix {
+		display: none !important;
+	}
+	.application_info .content_wrap .left_wrap,
+	.application_info .content_wrap .right_wrap {
+		float: none;
+		flex: 0 0 48%;
+		display: grid;
+		align-content: space-between;
+	}
+	.application_info .content_wrap .left_wrap {
+		grid-template-columns: repeat(3, 33.33%);
+	}
+	.application_info .content_wrap .right_wrap {
+		grid-template-columns: 1fr;
+	}
+	.application_info .content_wrap .left_wrap > *,
+	.application_info .content_wrap .right_wrap > * {
+		float: none;
+	}
+	.application_info .content_wrap .left_wrap > h2,
+	.application_info .content_wrap .left_wrap > p,
+	.application_info .content_wrap .left_wrap > .more {
+		grid-column: 1 / -1;
+	}
+	.application_info .content_wrap .left_wrap > .list {
+		width: auto;
+	}
 }

@@ -41,6 +41,18 @@
 	}
 }
 
+@media (min-width: 971px) {
+	/* Match the unchanged production detail grid: 285px sidebar, remaining
+	 * width for the article instead of the convergence layer's 336px sidebar. */
+	html body .left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
+	html body .left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar {
+		width: 285px !important;
+		min-width: 285px !important;
+		max-width: 285px !important;
+		flex: 0 0 285px !important;
+	}
+}
+
 @media (min-width: 1251px) and (max-width: 1400px) {
 	.left_right_wrap.application_info > .content_wrap,
 	.left_right_wrap.standards_info > .content_wrap {
@@ -74,10 +86,12 @@
 	float: none !important;
 	margin: 0 !important;
 	padding: 0 !important;
-	color: #078bc9 !important;
+	color: #0088cc !important;
 	/* 2026-11-11 14:18 CST: Match the corresponding production application/standard H1, not the product-detail 14px rule. */
+	/* 2026-11-25 15:20 CST: Weight 500 -> 400. www.lisungroup.com and www.lisungroup.cn both
+	   render this detail H1 at 400 (20px / 22px); the 500 came from this override, not the page CSS. */
 	font-size: 20px !important;
-	font-weight: 500 !important;
+	font-weight: 400 !important;
 	line-height: 22px !important;
 	text-align: center !important;
 }
@@ -198,7 +212,63 @@
 	box-shadow: none !important;
 }
 
+.application_info .inline-related-products,
+.standards_info .inline-related-products {
+	display: block !important;
+	clear: both;
+	width: 100%;
+	margin: 0;
+	padding: 20px 0 18px;
+	border: 0;
+	background: transparent;
+	box-sizing: border-box;
+}
+.application_info .inline-related-products-grid,
+.standards_info .inline-related-products-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+}
+.application_info .inline-related-product,
+.standards_info .inline-related-product {
+	display: block;
+	min-width: 0;
+	color: #333;
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: center;
+	text-decoration: none;
+}
+.application_info .inline-related-product img,
+.standards_info .inline-related-product img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;
+	margin: 0 0 10px;
+	border: 1px solid #08c;
+	box-sizing: border-box;
+}
+.application_info .inline-related-product span,
+.standards_info .inline-related-product span {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+	.application_info .inline-related-products-grid,
+	.standards_info .inline-related-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 767px) {
+	/* All detail pages follow the unchanged product-detail mobile composition:
+	 * image/form sidebar first, then the article content. */
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .left_wrap.sidebar,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .left_wrap.sidebar { order: 1 !important; }
+	html body .out_wrap.left_right_wrap.application_info > .content_wrap > .right_wrap.detail_tabs,
+	html body .out_wrap.left_right_wrap.standards_info > .content_wrap > .right_wrap.detail_tabs { order: 2 !important; }
+
 	.application_info .application_title_info h1,
 	.standards_info .standards_title_info h1 {
 		font-size: 20px !important;

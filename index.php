@@ -17,13 +17,11 @@
 
     <link rel="shortcut icon" href="/wp-content/themes/lisun/img/favicon.ico">
 
-    <title><?php $home_title = get_field('title', 425); echo esc_html($home_title ? $home_title : get_bloginfo('name')); echo $home_is_zh ? ' - ' : ' - '; echo esc_html(get_bloginfo('name'));?></title>
+    <title><?php if ( $home_is_zh ) : ?><?php $home_title = get_field('title', 425); echo esc_html($home_title ? $home_title : get_bloginfo('name')); ?>-<?php echo esc_html(get_bloginfo('name')); ?><?php else : ?><?php echo esc_html( get_field( 'title', 425 ) ); ?> - <?php echo esc_html( get_bloginfo( 'name' ) ); ?><?php endif; ?></title>
 
     <meta name="description" content="<?php echo esc_attr(get_field('description',425));?>">
 
-    <?php if ( ! $home_is_zh ) : ?>
-    <meta name="keywords" content="<?php echo esc_attr(get_field('keywords',425));?>">
-    <?php endif; ?>
+    <meta name="keywords" content="<?php $home_keywords = get_field( 'keywords', 425 ); echo esc_attr( $home_keywords ? $home_keywords : ( $home_is_zh ? '分布光度计, 积分球, 雷击浪涌发生器, 光谱辐射度计, LED测试仪器, 传导辐射测试系统, 静电发生器, 环境试验设备, 防水测试仪, 防尘试验箱, 高低温湿热交变箱, 安规测试仪, 开关插座测试仪, 交直流电源' : '' ) ); ?>">
 
     <?php
     // 2026-10-13: Preload the first homepage banner so it can become the LCP resource immediately.
@@ -45,7 +43,7 @@
     <?php endif; ?>
 
     <!-- 2026-11-11 11:55 CST: Bust English homepage CSS after restoring the production two-column tablet grid; Chinese key is unchanged. -->
-    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261023-home-parity1' : '20261111-en-home-product-grid2' ) ); ?>" type="text/css" media="all" />
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'index.css', $home_is_zh ? '20261216-home-align2' : '20261216-home-align2' ) ); ?>" type="text/css" media="all" />
 
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 
@@ -435,7 +433,7 @@ $application = get_field('home-application');
 
 
 
-    <script src="/wp-content/themes/lisun/js/index.js?20261024-hero-nav-pause3"></script>
+    <script src="/wp-content/themes/lisun/js/index.js?20261216-banner-fade3"></script>
 
 
 

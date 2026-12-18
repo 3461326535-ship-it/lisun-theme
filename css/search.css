@@ -887,3 +887,31 @@ html[lang|=ar] .top_info .content_wrap .tel{
   line-height: 34px !important;
   cursor: pointer;
 }
+
+/* Chinese WPForms column parity: match every two-column row to the textarea
+   edges without changing the English search stylesheet. */
+.search_info .leave_form .wpforms-field-layout-columns {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+.search_info .leave_form .wpforms-field-layout-columns > .wpforms-layout-column {
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+.search_info .leave_form .wpforms-field-layout-columns > .wpforms-layout-column input {
+  width: 100% !important;
+  max-width: 100% !important;
+}

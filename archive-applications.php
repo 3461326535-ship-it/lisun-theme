@@ -12,12 +12,15 @@
 lisun_render_archive_page(
 	array(
 		'heading'         => 'Applications',
-		'document_title'  => 'LISUN supply LED lighting tester, automative testing and mobile tester.',
+		'document_title'  => 'zh' === lisun_theme_language() ? 'LISUN supply LED lighting tester, automative testing and mobile tester.' : 'LISUN supply LED lighting tester, automative testing and mobile tester',
 		'description'     => 'LISUN supply the Test Instruments and Solutions for LED lighting, Mobile and Network, Automotive Electronics, Household Applicances, Plug & Switch.',
-		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261023-archive-shared1',
+		'append_description_context' => 'zh' === lisun_theme_language(),
+		'keywords'        => 'zh' === lisun_theme_language() ? 'LED lighting tester, automative testing, mobile tester, home application tester.' : 'LED lighting tester, automative testing, mobile tester, home application tester',
+		'append_keywords_context' => 'zh' === lisun_theme_language(),
+		'base_stylesheet' => get_theme_file_uri( 'css/detail-shared.css' ) . '?20261126-convergence1',
 		// 2026-11-11 11:56 CST: Load English-scoped archive alignment fixes; Chinese selectors remain untouched.
 		// 2026-11-11 15:13 CST: Bust the archive layout cache for the English single-column mobile grid.
-		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261113-en-tablet-sns8' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
+		'post_stylesheet' => get_theme_file_uri( 'css/archive-layout.css' ) . ( 'zh' === lisun_theme_language() ? '?20261116-zh-mobile-cards1' : '?20261124-en-card-rhythm2' ), // 2026-11-16 12:01 CST: Refresh Chinese only; preserve the established English asset URL.
 		'stylesheet'      => 'application.css',
 		'script'          => '/wp-content/themes/lisun/js/application.js',
 		'wrapper_class'   => 'application_info',

@@ -86,9 +86,13 @@
     height: auto;
     z-index: 9999;
 }
+/* 2026-12-16: the two QR <img> tags carry inline style="display:none",
+   so the plain hover rule never showed them. !important lets hover win
+   and restores the same behaviour as the Chinese production site.
+   Chinese-only file: English loads css/en-nav.css. */
 .out_wrap.top_info .content_wrap .wechat1:hover .ewmimg,
 .out_wrap.top_info .content_wrap .wechat2:hover .ewmimg {
-    display: block;
+    display: block !important;
 }
 .out_wrap.top_info .content_wrap .tel:before {
     margin-right: 5px;

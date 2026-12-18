@@ -1,0 +1,60 @@
+@charset "UTF-8";
+/*
+ * WPForms control typography contract: one size per site, every page, every
+ * breakpoint.
+ *
+ * Measured on the live test sites, the same enquiry form rendered at 12px,
+ * 13px and 14px depending on which page template was loaded, because several
+ * stylesheets (forms-unify.css, detail-shared.css, products-detail.css,
+ * captcha-row-convergence.css, contact.css, case-archive.css) plus WPForms' own
+ * inline field styles each set a control font size with !important.
+ *
+ * Reference sizes come from each site's own product-detail form:
+ *   English  www.lisungroup.com      -> 13px on every field, all breakpoints
+ *   Chinese  www.lisungroup.cn       -> 12px on every field, all breakpoints
+ * Desktop, tablet and mobile all resolve to that one value.
+ *
+ * The repeated ID selectors are deliberate. Competing legacy rules reach
+ * two-ID specificity (for example the captcha row contract), so this file
+ * repeats the form container ID three times: it wins everywhere without
+ * touching those legacy files. Only font-size is set - control width, height,
+ * padding, line-height and layout are untouched.
+ */
+html body #wpforms-9600#wpforms-9600#wpforms-9600 input,
+html body #wpforms-9600#wpforms-9600#wpforms-9600 textarea,
+html body #wpforms-9600#wpforms-9600#wpforms-9600 input::placeholder,
+html body #wpforms-9600#wpforms-9600#wpforms-9600 textarea::placeholder,
+html body #wpforms-8855#wpforms-8855#wpforms-8855 input,
+html body #wpforms-8855#wpforms-8855#wpforms-8855 textarea,
+html body #wpforms-8855#wpforms-8855#wpforms-8855 input::placeholder,
+html body #wpforms-8855#wpforms-8855#wpforms-8855 textarea::placeholder {
+    font-size: 13px !important;
+}
+
+/* Safety net for any other WPForms instance (new form ID, embedded form). */
+html body .wpforms-container-full .wpforms-form .wpforms-field input,
+html body .wpforms-container-full .wpforms-form .wpforms-field textarea,
+html body .wpforms-container-full .wpforms-form .wpforms-field input::placeholder,
+html body .wpforms-container-full .wpforms-form .wpforms-field textarea::placeholder {
+    font-size: 13px !important;
+}
+
+/* Chinese follows its own product-detail scale: 12px everywhere. */
+html:lang(zh) body #wpforms-9600#wpforms-9600#wpforms-9600 input,
+html:lang(zh) body #wpforms-9600#wpforms-9600#wpforms-9600 textarea,
+html:lang(zh) body #wpforms-9600#wpforms-9600#wpforms-9600 input::placeholder,
+html:lang(zh) body #wpforms-9600#wpforms-9600#wpforms-9600 textarea::placeholder,
+html:lang(zh) body #wpforms-8855#wpforms-8855#wpforms-8855 input,
+html:lang(zh) body #wpforms-8855#wpforms-8855#wpforms-8855 textarea,
+html:lang(zh) body #wpforms-8855#wpforms-8855#wpforms-8855 input::placeholder,
+html:lang(zh) body #wpforms-8855#wpforms-8855#wpforms-8855 textarea::placeholder {
+    font-size: 12px !important;
+}
+
+html:lang(zh) body .wpforms-container-full .wpforms-form .wpforms-field input,
+html:lang(zh) body .wpforms-container-full .wpforms-form .wpforms-field textarea,
+html:lang(zh) body .wpforms-container-full .wpforms-form .wpforms-field input::placeholder,
+html:lang(zh) body .wpforms-container-full .wpforms-form .wpforms-field textarea::placeholder,
+html:lang(zh) body #wpforms-8855#wpforms-8855#wpforms-8855 #wpforms-8855-field_26 {
+    font-size: 12px !important;
+}
