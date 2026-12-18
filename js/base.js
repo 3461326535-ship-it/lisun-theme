@@ -121,6 +121,7 @@ $(function () {
     // visible sidebar cards from rendering as blank placeholders while
     // preserving lazy loading below the fold.
     visibleImgLazyload();
+    lisunInitShareThis();
 
 
     $(".m_search").click(function () {
@@ -179,6 +180,33 @@ $(function () {
     // visibleImgLazyload();
 
 });
+
+function lisunInitShareThis() {
+    if (!document.querySelector('.sharethis-inline-share-buttons')
+        || document.querySelector('script[data-lisun-sharethis]')) {
+        return;
+    }
+
+    var scriptEle = document.createElement("script");
+    scriptEle.type = "text/javascript";
+    scriptEle.async = true;
+    scriptEle.setAttribute("data-lisun-sharethis", "1");
+
+    // ShareThis keeps separate publisher profiles for the Chinese and
+    // English production sites. Select the same profile by public domain
+    // so the shared theme renders the same channels on both installations.
+    var lisunIsChineseSite = document.documentElement && /^zh(?:-|$)/i.test(document.documentElement.getAttribute("lang") || "")
+        || /(?:^|\.)lisungroup\.cn$/i.test(window.location.hostname);
+    var lisunShareThisProperty = lisunIsChineseSite ? "64aa9e5c1e26290019413db1" : "64852bedab7e090012d1dc72";
+    var lisunShareThisProduct = lisunIsChineseSite ? "sop" : "inline-share-buttons";
+    scriptEle.src = "//platform-api.sharethis.com/js/sharethis.js#property=" + lisunShareThisProperty + "&product=" + lisunShareThisProduct;
+
+    var body = document.getElementsByTagName("body")[0];
+    if (!body) {
+        return;
+    }
+    body.insertBefore(scriptEle, body.firstChild);
+}
 
 function visibleImgLazyload() {
 
@@ -250,29 +278,6 @@ function loadImage() {
         }
 
     });
-
-    if ($('.sharethis-inline-share-buttons').length) {
-
-        var scriptEle = document.createElement("script");
-
-        scriptEle.type = "text/javascript";
-
-        scriptEle.async = true;
-
-        // ShareThis keeps separate publisher profiles for the Chinese and
-        // English production sites. Select the same profile by public domain
-        // so the shared theme renders the same channels on both installations.
-        var lisunIsChineseSite = document.documentElement && /^zh(?:-|$)/i.test(document.documentElement.getAttribute("lang") || "")
-            || /(?:^|\.)lisungroup\.cn$/i.test(window.location.hostname);
-        var lisunShareThisProperty = lisunIsChineseSite ? "64aa9e5c1e26290019413db1" : "64852bedab7e090012d1dc72";
-        var lisunShareThisProduct = lisunIsChineseSite ? "sop" : "inline-share-buttons";
-        scriptEle.src = "//platform-api.sharethis.com/js/sharethis.js#property=" + lisunShareThisProperty + "&product=" + lisunShareThisProduct;
-
-        var x = document.getElementsByTagName("body")[0];
-
-        x.insertBefore(scriptEle, x.firstChild);
-
-    }
 
     $(".relate_info .switch_wrap .switch_nav a").height($(".relate_info .switch_wrap .switch_item img").height());
 
