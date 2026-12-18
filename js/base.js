@@ -121,7 +121,7 @@ $(function () {
     // visible sidebar cards from rendering as blank placeholders while
     // preserving lazy loading below the fold.
     visibleImgLazyload();
-    lisunInitShareThis();
+    lisunScheduleShareThis();
 
 
     $(".m_search").click(function () {
@@ -180,6 +180,31 @@ $(function () {
     // visibleImgLazyload();
 
 });
+
+var lisunShareThisScheduled = false;
+
+function lisunScheduleShareThis() {
+    if (lisunShareThisScheduled) {
+        return;
+    }
+    lisunShareThisScheduled = true;
+
+    var start = function () {
+        if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(lisunInitShareThis, { timeout: 2000 });
+        } else {
+            window.setTimeout(lisunInitShareThis, 200);
+        }
+    };
+
+    if (document.readyState === 'complete') {
+        window.setTimeout(start, 200);
+    } else {
+        window.addEventListener('load', start, { once: true });
+        // Guarantee initialization if a slow subresource delays the load event.
+        window.setTimeout(start, 3000);
+    }
+}
 
 function lisunInitShareThis() {
     if (!document.querySelector('.sharethis-inline-share-buttons')

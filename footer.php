@@ -89,7 +89,7 @@
 
 <div class="clearfix"></div>
 <!-- 2026-10-13: Defer non-critical footer scripts so they do not compete with the first render. -->
-<script type="text/javascript" src="/wp-content/themes/lisun/js/base.js?20261218-sharethis-once1"></script>
+<script type="text/javascript" src="/wp-content/themes/lisun/js/base.js?20261218-sharethis-idle1"></script>
 <!-- 广告归因：仅在 Zaraz 广告同意后写入 Cookie，并通知 GCLID 回注脚本 -->
 <script>window.dataLayer = window.dataLayer || [];</script>
 <script src="/wp-content/themes/lisun/js/lisun-attribution-consent.js?v=1"></script>
