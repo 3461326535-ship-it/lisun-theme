@@ -764,7 +764,8 @@ if ( ! function_exists( 'lisun_detail_assets' ) ) {
 		// 2026-11-25 12:05 CST: Bust cache for the standards/applications table line-height (production uses normal).
 		// 2026-11-25 14:12 CST: Bust cache for the standards/applications table cell padding (12px 0 10px like production).
 		// 2026-12-02: Bust cache for the Chinese pdf-logo caption thumbnail sizing.
-		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=20261202-zh-pdflogo2' ) . '" media="all" />' . "\n";
+		// 2026-12-18: Bust cache for the uniform square detail-cover ratio.
+		echo '<link rel="stylesheet" href="' . esc_url( $base . '/css/detail-shared.css?v=20261218-detail-cover-square1' ) . '" media="all" />' . "\n";
 		// 2026-11-12 11:22 CST: Refresh the English-news legacy video click handler; its selector is news-only.
 		echo '<script src="' . esc_url( $base . '/js/detail-shared.js?v=20' ) . '"></script>' . "\n";
 		echo '<script src="' . esc_url( $base . '/js/application-standard-tabs.js?v=1' ) . '" defer></script>' . "\n";

@@ -526,3 +526,19 @@ html:lang(zh) .application_info .right_wrap.detail_tabs .tab_panel.active .rich_
 @media(min-width:768px) and (max-width:1000px){.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:62px!important;flex:0 0 62px!important}.left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:65px!important}}
 @media(min-width:1023px) and (max-width:1100px){.left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:70px!important}}
 @media(min-width:1001px) and (max-width:1280px){.left_wrap.sidebar .message_form .wpforms-captcha-math input{width:68px!important;flex:0 0 68px!important}.left_wrap.sidebar .message_form .wpforms-submit,.left_wrap.sidebar .message_form button[type=submit].wpforms-submit{width:70px!important}}
+
+
+/* ================================================================
+ * 2026-12-18  Detail sidebar cover ratio.
+ *
+ * News / cases / applications / standards details use the same
+ * square cover frame as the product detail sidebar (products have
+ * their own copy of these two rules in products-detail.css).
+ * The frame ratio is controlled by one custom property so it can
+ * be adjusted in one place. object-fit:contain keeps the whole
+ * source photo visible instead of cropping the sides of 3:2 / 4:3
+ * originals; the white background matches the product-cover canvas.
+ * ================================================================ */
+:root{--lisun-detail-cover-ratio:1 / 1}
+.left_wrap.sidebar .img_info{aspect-ratio:var(--lisun-detail-cover-ratio,1 / 1)!important}
+.left_wrap.sidebar .img_info img{height:100%!important;object-fit:contain!important;background:#fff!important}

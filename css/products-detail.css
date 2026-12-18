@@ -2138,3 +2138,15 @@ html:lang(zh) body .product_info :is(.message_form, .leave_form) .wpforms-field-
         line-height: 16.8px !important;
     }
 }
+
+/* ================================================================
+ * 2026-12-18  Product detail cover ratio.
+ *
+ * The product gallery is the square-cover reference for the other
+ * detail templates (news / cases / applications / standards use the
+ * same custom property and rules in detail-shared.css). Keeping the
+ * ratio defined here on the gallery image makes mixed portrait and
+ * landscape uploads render in the same square frame.
+ * ================================================================ */
+:root{--lisun-detail-cover-ratio:1 / 1}
+.left_col_sticky .img_info .switch_item img{height:auto!important;aspect-ratio:var(--lisun-detail-cover-ratio,1 / 1)!important;object-fit:contain!important;background:#fff!important}
