@@ -224,7 +224,8 @@ if ( ! function_exists( 'lisun_get_same_tag_related_ids' ) ) {
 		$exclude = ( $post_type === get_post_type( $current_id ) ) ? array( $current_id ) : array();
 		return get_posts(
 			array(
-				'posts_per_page' => -1,
+				// Limit automatic matches only; editors' selections are merged separately.
+				'posts_per_page' => 10,
 				'post_type'      => $post_type,
 				'post_status'    => 'publish',
 				'fields'         => 'ids',
@@ -420,10 +421,17 @@ if ( ! function_exists( 'lisun_get_related_excerpt' ) ) {
 	 * @return string
 	 */
 	function lisun_get_related_excerpt( $post_id ) {
-		$excerpt = get_the_excerpt( $post_id );
-		if ( ! $excerpt ) {
-			$excerpt = wp_strip_all_tags( get_post_field( 'post_content', $post_id ) );
+		$related = get_post( $post_id );
+		if ( ! $related || ! is_post_publicly_viewable( $related ) || post_password_required( $related ) ) {
+			return '';
 		}
+
+		// Avoid running the_content filters for every card without a manual excerpt.
+		$excerpt = trim( $related->post_excerpt );
+		if ( '' === $excerpt ) {
+			$excerpt = $related->post_content;
+		}
+		$excerpt = wp_strip_all_tags( strip_shortcodes( $excerpt ), true );
 		return wp_trim_words( $excerpt, 26, '...' );
 	}
 }
