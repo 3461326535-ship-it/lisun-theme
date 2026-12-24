@@ -1,5 +1,8 @@
 /* ========== LISUN Navigation Mega Menu CSS ========== */
 :root {
+    /* Prevent iOS WebKit from enlarging text in wide tables. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     --lisun-primary: #0088cc;
     --lisun-primary-hover: #0077b3;
     --lisun-foreground: #111111;
