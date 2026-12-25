@@ -363,3 +363,8 @@ add_action( 'pre_get_posts', function ( $query ) {
 	$query->set( 'orderby', 'date' );
 	$query->set( 'order', 'DESC' );
 } );
+
+// Preload the icon font so breadcrumb glyphs do not swap in late and shift the page (CLS).
+add_action( 'wp_head', function () {
+	echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'fonts/fontawesome-webfont.woff2' ) ) . '?v=4.7.0" as="font" type="font/woff2" crossorigin>' . "\n";
+}, 1 ); // lisun_font_preload

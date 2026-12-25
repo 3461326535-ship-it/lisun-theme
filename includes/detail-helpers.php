@@ -658,7 +658,7 @@ if ( ! function_exists( 'lisun_detail_sidebar' ) ) {
 								if ( $num == 1 ) :
 									?>
 									<a class="switch_item imglist heightauto active" href="javascript:void(0)" data-src="<?php echo esc_url( $image['sizes']['large'] ); ?>">
-									<img src="<?php echo esc_url( $image['sizes']['medium_large'] ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" width="<?php echo esc_attr( $gal_w ); ?>" height="<?php echo esc_attr( $gal_h ); ?>" />
+									<img src="<?php echo esc_url( $image['sizes']['medium_large'] ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" width="<?php echo esc_attr( $gal_w ); ?>" height="<?php echo esc_attr( $gal_h ); ?>" loading="eager" fetchpriority="high" decoding="async" />
 								<?php else : ?>
 									<a class="switch_item imglist heightauto" href="javascript:void(0)" data-src="<?php echo esc_url( $image['sizes']['large'] ); ?>">
 									<img src="<?php echo esc_url( $image['sizes']['medium_large'] ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" width="<?php echo esc_attr( $gal_w ); ?>" height="<?php echo esc_attr( $gal_h ); ?>" />

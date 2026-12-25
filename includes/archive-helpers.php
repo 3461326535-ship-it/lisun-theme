@@ -215,7 +215,7 @@ function lisun_render_archive_page( $args ) {
 						?>
 						<div class="list">
 							<a<?php echo $args['link_class'] ? ' class="' . esc_attr( $args['link_class'] ) . '"' : ''; ?> href="<?php the_permalink(); ?>">
-								<img alt="<?php echo esc_attr( get_the_title() ); ?>" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="<?php echo esc_url( $image_url ); ?>">
+								<?php if ( 0 === $archive_query->current_post ) : ?><img alt="<?php echo esc_attr( get_the_title() ); ?>" src="<?php echo esc_url( $image_url ); ?>" loading="eager" fetchpriority="high" decoding="async"><?php else : ?><img alt="<?php echo esc_attr( get_the_title() ); ?>" src="data:image/png;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-src="<?php echo esc_url( $image_url ); ?>"><?php endif; ?>
 							</a>
 						<h3>
 								<a href="<?php the_permalink(); ?>">
