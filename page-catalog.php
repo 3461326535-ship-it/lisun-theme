@@ -17,6 +17,8 @@
     <meta name="keywords" content="<?php echo esc_attr(get_field('keywords')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'base.css', '20261023-base-font1' ) ); ?>" type="text/css" media="all" />
     <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'catalog.css', '20261023-catalog-footer3' ) ); ?>" type="text/css" media="all" />
+    <?php $lisun_catalog_captcha_css = get_theme_file_path( 'css/' . ( 'zh' === lisun_theme_language() ? '' : 'en-' ) . 'catalog-captcha-row.css' ); ?>
+    <link rel="stylesheet" href="<?php echo esc_url( lisun_theme_css_url( 'catalog-captcha-row.css', file_exists( $lisun_catalog_captcha_css ) ? filemtime( $lisun_catalog_captcha_css ) : '20261207' ) ); ?>" type="text/css" media="all" />
     <script type="text/javascript" src="/wp-content/themes/lisun/js/jquery-1.9.1.min.js"></script>
 	<?php echo wp_head();?>
 </head>
@@ -135,4 +137,5 @@
         </div>
     </div>
 
+    <script defer src="/wp-content/themes/lisun/js/catalog-captcha-row.js?<?php echo esc_attr( filemtime( get_theme_file_path( 'js/catalog-captcha-row.js' ) ) ); ?>"></script>
     <?php get_footer();?>
